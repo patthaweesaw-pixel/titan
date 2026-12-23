@@ -1,8 +1,8 @@
 /* Titan Spending — service worker
    หน้าแอป (index.html): ใช้ของใหม่จาก GitHub ก่อน ถ้าเน็ตช้า/ไม่มีเน็ต ใช้ของที่เก็บไว้ในเครื่อง
    ไอคอน/ไฟล์อื่นของแอป: ใช้ของในเครื่องก่อน · ข้อมูลการเงินไม่ถูกเก็บที่นี่ (ไปหลังบ้านโดยตรงเสมอ) */
-const CACHE = 'titan-shell-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'titan-shell-v2';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './titan-192.png', './titan-512.png', './titan-180.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="Titan">
   <meta name="mobile-web-app-capable" content="yes">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="titan-180.png">
   <meta name="theme-color" content="#FFF8F2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#140E0A" media="(prefers-color-scheme: dark)">
   <meta name="format-detection" content="telephone=no">
@@ -2007,7 +2007,7 @@ var titanMode = (function () {
 <!-- ============================ LOGIN ============================ -->
 <div id="loginPage">
   <div class="login-box">
-    <img src="https://lh3.googleusercontent.com/d/1JwdS01vsThOQAmfQU-YIPMFKzL7ap1Ei=w256" class="login-logo" alt="Titan">
+    <img src="https://patthaweesaw-pixel.github.io/titan/titan-512.png" class="login-logo" alt="Titan">
     <div class="login-title">Titan Spending</div>
     <div class="login-tag">บันทึกรายจ่าย · บัตรเครดิต · งบรายเดือน · ทรัพย์สิน</div>
 
@@ -2047,11 +2047,11 @@ var titanMode = (function () {
 </div>
 
 <!-- หน้าเปิดแอป (เฉพาะแอปบน GitHub) -->
-<div id="splash" class="hidden" aria-hidden="true"><img data-src="icon-512.png" alt=""><b>Titan Spending</b><small>การเงินบ้านเรา · Doe &amp; Pink</small><i class="bar"><i></i></i><span class="ver" id="splashVer"></span></div>
+<div id="splash" class="hidden" aria-hidden="true"><img data-src="titan-512.png" alt=""><b>Titan Spending</b><small>การเงินบ้านเรา · Doe &amp; Pink</small><i class="bar"><i></i></i><span class="ver" id="splashVer"></span></div>
 <!-- วิธีติดตั้งบน iPhone (เปิดจาก Safari ครั้งแรก) -->
 <div id="installGuide" class="hidden" role="dialog" aria-label="ติดตั้งบน iPhone">
   <div class="ig-card">
-    <img data-src="icon-192.png" alt="">
+    <img data-src="titan-512.png" alt="">
     <h3>ติดตั้ง Titan บน iPhone</h3>
     <p class="s">ทำครั้งเดียว ประมาณ 10 วินาที · เปิดเต็มจอเหมือนแอปจริง</p>
     <div class="ig-step"><span class="k">1</span>แตะปุ่มแชร์ด้านล่างของ Safari<span class="sym"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 11v8.5h14V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
@@ -2071,7 +2071,7 @@ var titanMode = (function () {
   <div class="wrap">
     <div class="appbar-inner">
       <div class="brand">
-        <img src="https://lh3.googleusercontent.com/d/1JwdS01vsThOQAmfQU-YIPMFKzL7ap1Ei=w256" class="brand-logo" alt="">
+        <img src="https://patthaweesaw-pixel.github.io/titan/titan-192.png" class="brand-logo" alt="">
         <div>
           <div class="brand-name">Titan Spending</div>
           <div class="brand-sub" id="appbarSub">รายจ่ายประจำ</div>
@@ -8109,8 +8109,8 @@ function prefetchPages() {
    - ไฟล์เดียวกันใช้ได้ทั้งใน Apps Script (google.script.run) และบน GitHub (เรียกหลังบ้านผ่าน doPost)
    - เข้าสู่ระบบด้วย Google → หลังบ้านตรวจกับ Google + เช็กอีเมลใน USERS → ได้เซสชัน 90 วัน (จำไว้ในเครื่อง)
    ============================================================ */
-const APP_VERSION = '5.2.0';
-const APP_NOTE = 'สีใหม่ ส้มพีช · ปุ่มสลับสว่าง/มืด';
+const APP_VERSION = '5.3.0';
+const APP_NOTE = 'โลโก้ใหม่ Titan เสกคาถา';
 const API_URL = 'https://script.google.com/macros/s/AKfycbw4z96Q9C6W16o_bqyQvCQDGS5zMUO0SDi92Il2j-mM2eEJJsGOjs6UYCX7MJGLpqDZ/exec';   // ลิงก์ /exec ของ Deployment "Titan app (GitHub)"
 const GOOGLE_CLIENT_ID = '473298709144-nfs9utf24dmoruofuf83gg2ou05cvtfv.apps.googleusercontent.com';
 const IS_GAS = !!(typeof google !== 'undefined' && google.script && google.script.run);
@@ -8142,7 +8142,7 @@ function pwaStart() {
   document.body.classList.add('is-app');
   $('authSection').classList.add('hidden');
   $('pwaAuth').classList.remove('hidden');
-  document.querySelectorAll('.login-logo, .brand-logo').forEach(img => { img.src = 'icon-192.png'; });
+  document.querySelectorAll('.login-logo, .brand-logo').forEach(img => { img.src = img.classList.contains('login-logo') ? 'titan-512.png' : 'titan-192.png'; });
   document.querySelectorAll('img[data-src]').forEach(img => { img.src = img.dataset.src; });
   $('splashVer').textContent = 'v' + APP_VERSION;
   pwaRegisterSW();
