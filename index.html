@@ -2,6 +2,8 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://patthaweesaw-pixel.github.io https://*.gstatic.com https://*.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,7 +15,6 @@
   <meta name="theme-color" content="#140E0A" media="(prefers-color-scheme: dark)">
   <meta name="format-detection" content="telephone=no">
 
-  <base target="_top">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -2997,16 +2998,20 @@ function okRes(res, prefix) {
   if (res && res.success === false) { toast((prefix || 'ทำรายการไม่สำเร็จ') + ': ' + (res.message || ''), 'err'); return false; }
   return true;
 }
+/* อีกคนแก้รายการเดียวกันไปก่อน: ให้เลือกว่าจะใช้ของใคร */
+function conflictSheet(res, detail) {
+  return confirmSheet('มีคนแก้รายการนี้ไปแล้ว', (res.message || '') + (detail ? '\n' + detail : ''), true, 'ใช้ที่ฉันแก้ (ทับ)', 'เปิดข้อมูลล่าสุด');
+}
 const READONLY_NOTE = (owner) => `👀 ดูอย่างเดียว — ข้อมูลของ ${owner} แก้ได้เฉพาะ ${owner}`;
 
-function confirmSheet(title, text, danger) {
+function confirmSheet(title, text, danger, yesText, noText) {
   return new Promise((resolve) => {
     const back = openSheet(`
       <h4>${esc(title)}</h4>
       <p style="white-space:pre-line;">${esc(text || '')}</p>
       <div class="acts">
-        <button class="btn ${danger ? 'btn-danger' : 'btn-amber'}" data-a="ok">ยืนยัน</button>
-        <button class="btn btn-quiet" data-a="no">ยกเลิก</button>
+        <button class="btn ${danger ? 'btn-danger' : 'btn-amber'}" data-a="ok">${esc(yesText || 'ยืนยัน')}</button>
+        <button class="btn btn-quiet" data-a="no">${esc(noText || 'ยกเลิก')}</button>
       </div>`);
     back.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-a]');
@@ -3027,7 +3032,7 @@ function openUserSheet() {
       <button class="btn btn-quiet" data-a="trash">🗑️ ถังขยะ (กู้คืนรายการที่ลบ)</button>
       <button class="btn btn-quiet" data-a="mail">✉️ ส่งอีเมลสรุปรายจ่ายประจำให้ฉัน (ทดสอบ)</button>
       <button class="btn btn-quiet" data-a="refresh">🔄 โหลดข้อมูลใหม่ทั้งหมด</button>
-      ${IS_GAS ? '' : '<button class="btn btn-ghost-danger" data-a="logout">↪︎ ออกจากระบบเครื่องนี้</button>'}
+      ${IS_GAS ? '' : '<button class="btn btn-quiet" data-a="others">📵 ออกจากระบบเครื่องอื่นทั้งหมด</button><button class="btn btn-ghost-danger" data-a="logout">↪︎ ออกจากระบบเครื่องนี้</button>'}
     </div>
     ${IS_GAS ? '' : `<p class="muted" style="text-align:center;font-size:.72rem;margin-top:10px;">Titan Spending v${esc(APP_VERSION)}</p>`}`);
   back.addEventListener('click', (e) => {
@@ -3039,6 +3044,7 @@ function openUserSheet() {
     if (b.dataset.a === 'trash') openTrashSheet();
     if (b.dataset.a === 'mail') sendTestMail();
     if (b.dataset.a === 'logout') pwaLogout();
+    if (b.dataset.a === 'others') pwaLogoutOthers();
     if (b.dataset.a === 'refresh') {
       loadPresets(); loadLogs(); loadCards();
       if (state.page === 'page2') loadBudgetData();
@@ -3130,6 +3136,12 @@ function snapLoad() {
 function snapSave(res) { try { localStorage.setItem(SNAP_KEY, JSON.stringify({ at: Date.now(), res: res })); } catch (_) {} }
 function snapClear() {   // สิทธิ์ถูกปฏิเสธ: ล้างข้อมูลทั้งหมดที่จำไว้ในเครื่อง (ไม่ให้ค้างบนเครื่องที่ไม่มีสิทธิ์)
   try { Object.keys(localStorage).forEach(k => { if (k.indexOf('titan.') === 0) localStorage.removeItem(k); }); } catch (_) {}
+}
+
+/* ออก/หมดเซสชัน: ล้างข้อมูลการเงินในเครื่อง แต่เก็บการตั้งค่าหน้าจอไว้ (ซ่อนยอด, มุมมองงบ) */
+function finClear() {
+  try { Object.keys(localStorage).forEach(k => { if (k === SNAP_KEY || k === EX_CARD_KEY || k.indexOf(PC_PREFIX) === 0) localStorage.removeItem(k); }); } catch (_) {}
+  Object.keys(PC_MEM).forEach(k => delete PC_MEM[k]);
 }
 
 function verifyGoogle(opts) {
@@ -3511,7 +3523,7 @@ function togglePresetManager() {
 
 function openPresetForm(rowId) {
   const p = rowId ? PRESETS.find(x => x.rowId === rowId) : null;
-  state.editPresetId = p ? p.rowId : '';
+  state.editPresetId = p ? p.rowId : ''; state.editPresetRev = p ? (p.rev || '') : '';
   $('presetFormTitle').innerText = p ? 'แก้ไขรายการประจำ' : 'เพิ่มรายการประจำ';
   $('presetSaveBtn').innerText = p ? 'อัปเดตรายการ' : 'บันทึกรายการประจำ';
   $('pName').value = p ? p.name : '';
@@ -3567,6 +3579,14 @@ function submitPreset() {
 
   const done = function (res) {
     btn.innerText = label; btn.disabled = false;
+    if (res && res.conflict) {
+      const id = state.editPresetId;
+      conflictSheet(res).then(mine => {
+        if (mine) { item.force = true; btn.disabled = true; RUN().withSuccessHandler(done).withFailureHandler(fail).updateFixedItem(id, item); }
+        else loadPresets(() => openPresetForm(id));
+      });
+      return;
+    }
     if (res && res.success) {
       toast(state.editPresetId ? 'อัปเดตรายการประจำแล้ว' : 'เพิ่มรายการประจำแล้ว', 'ok');
       closePresetForm();
@@ -3578,6 +3598,7 @@ function submitPreset() {
   if (state.editPresetId) {
     const keep = PRESETS.find(x => x.rowId === state.editPresetId);
     if (keep) item.active = keep.active !== false;
+    if (state.editPresetRev) item.rev = state.editPresetRev;
     RUN().withSuccessHandler(done).withFailureHandler(fail).updateFixedItem(state.editPresetId, item);
   } else {
     RUN().withSuccessHandler(done).withFailureHandler(fail).addFixedItem(item);
@@ -3590,7 +3611,7 @@ function togglePresetActive(rowId) {
   const item = Object.assign({}, p, { active: p.active === false });
   delete item.rowId;
   RUN()
-    .withSuccessHandler(function (res) { if (!okRes(res)) return; toast(item.active ? 'แสดงในปุ่มลัดแล้ว' : 'ซ่อนจากปุ่มลัดแล้ว', 'ok'); loadPresets(); })
+    .withSuccessHandler(function (res) { if (res && res.conflict) loadPresets(); if (!okRes(res)) return; toast(item.active ? 'แสดงในปุ่มลัดแล้ว' : 'ซ่อนจากปุ่มลัดแล้ว', 'ok'); loadPresets(); })
     .withFailureHandler(function (err) { toast('ทำรายการไม่สำเร็จ: ' + err.message, 'err'); })
     .updateFixedItem(rowId, item);
 }
@@ -3925,6 +3946,7 @@ function upsertLog(log) {
   const i = state.logs.findIndex(l => l.rowId === log.rowId);
   if (i > -1) state.logs[i] = log; else state.logs.push(log);
 }
+const logBrief = l => `ตอนนี้เป็น: ${l.item} · ฿${money(l.total)} (Doe ${money(l.doe)} / Pink ${money(l.pink)})${l.note ? ' · ' + l.note : ''}`;
 function removeLog(id) { state.logs = state.logs.filter(l => l.rowId !== id); }
 
 /* เปิดฟอร์มแก้ไขจากที่อื่น (เช่น หน้าบัตร) — ถ้ายังไม่ได้โหลดรายการนั้น ไปดึงมาก่อน */
@@ -3944,7 +3966,7 @@ function editLogById(id) {
 function editLog(rowId) {
   const log = state.logs.find(l => l.rowId === rowId);
   if (!log) return;
-  state.editRowId = log.rowId;
+  state.editRowId = log.rowId; state.editRev = log.rev || '';
 
   if (String(log.date).includes('/')) {
     const p = String(log.date).split('/');
@@ -4059,6 +4081,7 @@ function submitExpense() {
     total: total, doe: doePay, pink: pinkPay, note: note,
     card: state.exCard ? { cardId: state.exCard, month: $('exCardMonth').value || exDateMonth() } : null
   };
+  if (payload.id && state.editRev) payload.rev = state.editRev;
   if (exCatOn()) payload.cat = state.exCat || '';   // หมวดในสรุปเดือน (เฉพาะบัตรของตัวเอง)
 
   const btn = $('saveBtn');
@@ -4067,8 +4090,16 @@ function submitExpense() {
   const fail = (err) => { toast('บันทึกไม่สำเร็จ: ' + err.message, 'err'); btn.disabled = false; btn.querySelector('span').innerText = label; };
 
   /* รายจ่าย + รายการบัตรที่ผูก บันทึกในการเรียกครั้งเดียว */
-  RUN()
+  const send = () => RUN()
     .withSuccessHandler(function (res) {
+      if (res && res.conflict) {
+        conflictSheet(res, res.log ? logBrief(res.log) : '').then(mine => {
+          if (mine) { payload.force = true; send(); return; }
+          btn.disabled = false; btn.querySelector('span').innerText = label;
+          if (res.log) { upsertLog(res.log); refreshLogView(); editLog(res.log.rowId); }
+        });
+        return;
+      }
       if (!res || res.success === false) { fail(new Error((res && res.message) || 'ไม่ทราบสาเหตุ')); return; }
       upsertLog(res.log);
       if (payload.cat !== undefined) { ccLearnLocal({ title: item, cat: payload.cat }); rvDropCache(); if (rv.d) rv.d = null; }
@@ -4093,6 +4124,7 @@ function submitExpense() {
     })
     .withFailureHandler(fail)
     .saveExpense(payload);
+  send();
 }
 
 /* บันทึกรายการผ่อนแล้ว เดินงวดถัดไปให้อัตโนมัติ (ถ้าเปิดไว้) */
@@ -5045,8 +5077,17 @@ function saveLoan(note) {
 
   const btn = $('loanSaveBtn');
   btn.disabled = true;
+  const cur = currentLoan(), loanId = state.loanId;
+  if (cur && cur.rev) item.rev = cur.rev;
   const done = function (res) {
     btn.disabled = false;
+    if (res && res.conflict) {
+      conflictSheet(res).then(mine => {
+        if (mine) { item.force = true; btn.disabled = true; RUN().withSuccessHandler(done).withFailureHandler(fail).updateLoan(loanId, item); }
+        else loadLoans();
+      });
+      return;
+    }
     if (res && res.success) { toast(note || 'บันทึกยอดล่าสุดแล้ว', 'ok'); loadLoans(); }
     else toast((res && res.message) || 'บันทึกไม่สำเร็จ', 'err');
   };
@@ -5376,7 +5417,7 @@ window.addEventListener('resize', () => {
 function renderLoanHistory() {
   const l = currentLoan();
   const host = $('loanHistory');
-  const rows = (state.loanHistory || []).filter(h => l && h.name === l.name).slice().reverse();
+  const rows = (state.loanHistory || []).filter(h => l && (h.loanId ? h.loanId === l.rowId : h.name === l.name)).slice().reverse();
   $('loanHistCount').innerText = rows.length;
 
   if (!rows.length) {
@@ -5666,8 +5707,11 @@ function ccTxRow(t, ro) {
 
 /* รายการเดือนก่อนที่ยังไม่ได้ยกมา (งวดผ่อนที่ยังไม่ครบ + รายการจ่ายทุกเดือน) */
 function pendingCarry(cardId) {
-  const have = new Set(cardTxOf(cardId).map(t => t.title));
-  return state.cardPrevIns.filter(t => t.cardId === cardId && !have.has(t.title));
+  const free = cardTxOf(cardId).slice();
+  const take = (t, same) => { const i = free.findIndex(c => c.title === t.title && same(c)); if (i < 0) return false; free.splice(i, 1); return true; };
+  return state.cardPrevIns.filter(t => t.cardId === cardId)
+    .filter(t => !take(t, c => c.insTotal === t.insTotal && Math.abs(c.amount - t.amount) < 0.005 && (t.insTotal > 0 ? c.insNo === t.insNo + 1 : true)))
+    .filter(t => !take(t, () => true));
 }
 
 function renderCardDetail() {
@@ -6468,7 +6512,9 @@ function onExDateChange() {
 function exCardShare(owner, totalRaw, doeRaw, pinkRaw) {
   const total = r2(num(totalRaw));
   const mine = r2(num(owner === 'Pink' ? pinkRaw : doeRaw));
-  const share = mine > 0 && mine <= total ? mine : total;
+  const other = r2(num(owner === 'Pink' ? doeRaw : pinkRaw));
+  const inside = total >= 0 ? (mine >= 0 && mine <= total) : (mine <= 0 && mine >= total);
+  const share = inside && (mine !== 0 || other !== 0) ? mine : total;
   const split = Math.abs(share - total) < 0.005 ? 'none' : (Math.abs(share - total / 2) < 0.005 ? 'half' : 'custom');
   return { total, share: r2(share), split };
 }
@@ -6590,7 +6636,20 @@ function restoreTrashGroup(group, btn) {
    - แถบโหลดบาง ๆ ใต้หัวแอปเมื่อรอเกิน 0.35 วินาที · แถบออฟไลน์
    ============================================================ */
 const READ_FNS = { bootstrap: 1, checkGoogleEmail: 1, getRecentLogs: 1, getExpense: 1, getFixedItems: 1, getBudgetData: 1,
-  getAssetsData: 1, getLoans: 1, getCardData: 1, getTrash: 1, getReview: 1, previewReviewSheet: 1 };
+  getAssetsData: 1, getLoans: 1, getCardData: 1, getTrash: 1, getReview: 1, previewReviewSheet: 1,
+  getTrend: 1, previewImportReview: 1, refreshPrices: 1 };
+/* รหัสประจำการกดบันทึก: ถ้าเน็ตหลุดแล้วส่งใหม่ด้วยรหัสเดิม หลังบ้านคืนผลเดิม ไม่บันทึกซ้ำ
+   กดบันทึกข้อมูลเดิมอีกครั้งภายใน 10 นาทีหลังพลาด = ใช้รหัสเดิม */
+const RID_PENDING = new Map();
+let srvVer = 0;
+const srvSafeRetry = () => srvVer >= 55;
+function ridNew() { const a = new Uint8Array(12); crypto.getRandomValues(a); return Array.from(a, b => b.toString(16).padStart(2, '0')).join(''); }
+function ridFor(key) {
+  const p = RID_PENDING.get(key);
+  if (p && Date.now() - p.at < 6e5) return p.rid;
+  RID_PENDING.delete(key);
+  return ridNew();
+}
 let netPending = 0, netTimer = null;
 function netBusy(d) {
   netPending = Math.max(0, netPending + d);
@@ -6616,13 +6675,22 @@ function mkRunner(onOk, onFail) {
       return function () {
         const args = Array.prototype.slice.call(arguments);
         let tries = 0;
+        const isRead = !!READ_FNS[name], key = isRead ? '' : name + JSON.stringify(args), rid = isRead ? '' : ridFor(key);
         netBusy(1);
         const go = () => {
           if (!IS_GAS) {   // แอปบน GitHub: เรียกหลังบ้านผ่าน doPost
-            apiCall(name, args).then(function (res) { netBusy(-1); setOffline(false); if (onOk) onOk(res); }).catch(function (err) {
+            let got = false;
+            apiCall(name, args, rid).then(function (res) { got = true; netBusy(-1); setOffline(false); RID_PENDING.delete(key); if (onOk) onOk(res); }).catch(function (err) {
+              if (got) { setTimeout(function () { throw err; }); return; }   // บันทึกสำเร็จแล้ว แต่หน้าจอวาดผลพลาด: ห้ามส่งซ้ำ
               if (err && err.auth) { netBusy(-1); pwaSessionLost(); if (onFail) onFail(err); return; }
-              if (READ_FNS[name] && tries < 2 && !(err && err.server)) { tries++; setTimeout(go, 600 * tries); return; }
+              const lost = !(err && err.server), slow = !!(err && err.name === 'AbortError');
+              if (lost && (isRead || srvSafeRetry()) && tries < (slow && !isRead ? 1 : 2)) { tries++; setTimeout(go, 600 * tries); return; }
               netBusy(-1);
+              if (lost && !isRead) {
+                RID_PENDING.set(key, { rid: rid, at: Date.now() });
+                err = new Error(srvSafeRetry() ? 'เน็ตหลุด — กดบันทึกอีกครั้งได้เลย ระบบไม่บันทึกซ้ำ' : 'เน็ตหลุด — ตรวจรายการก่อนกดซ้ำ เพราะอาจบันทึกไปแล้ว');
+                setOffline(true);
+              }
               const msg = String((err && err.message) || err || '');
               if (!(err && err.server) && (/network|connection|failed to fetch|load failed|abort|HTTP 0|offline/i.test(msg) || navigator.onLine === false)) setOffline(true);
               if (onFail) onFail(err instanceof Error ? err : new Error(msg));
@@ -8120,8 +8188,8 @@ function prefetchPages() {
    - ไฟล์เดียวกันใช้ได้ทั้งใน Apps Script (google.script.run) และบน GitHub (เรียกหลังบ้านผ่าน doPost)
    - เข้าสู่ระบบด้วย Google → หลังบ้านตรวจกับ Google + เช็กอีเมลใน USERS → ได้เซสชัน 90 วัน (จำไว้ในเครื่อง)
    ============================================================ */
-const APP_VERSION = '5.4.0';
-const APP_NOTE = 'กล่องเลือกสินเชื่อแบบวงแหวน';
+const APP_VERSION = '5.5.0';
+const APP_NOTE = 'ปลอดภัยและแม่นยำขึ้น';
 const API_URL = 'https://script.google.com/macros/s/AKfycbw4z96Q9C6W16o_bqyQvCQDGS5zMUO0SDi92Il2j-mM2eEJJsGOjs6UYCX7MJGLpqDZ/exec';   // ลิงก์ /exec ของ Deployment "Titan app (GitHub)"
 const GOOGLE_CLIENT_ID = '473298709144-nfs9utf24dmoruofuf83gg2ou05cvtfv.apps.googleusercontent.com';
 const IS_GAS = !!(typeof google !== 'undefined' && google.script && google.script.run);
@@ -8137,10 +8205,11 @@ function apiPost(body, timeoutMs) {
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .finally(() => { if (t) clearTimeout(t); });
 }
-function apiCall(fn, args) {
+function apiCall(fn, args, rid) {
   const ss = sessGet();
   if (!ss) { const e = new Error('ต้องเข้าสู่ระบบก่อน'); e.auth = true; return Promise.reject(e); }
-  return apiPost({ fn: fn, args: args, s: ss.s }).then(j => {
+  return apiPost(Object.assign({ fn: fn, args: args, s: ss.s }, rid ? { rid: rid } : {})).then(j => {
+    srvVer = (j && Number(j.v)) || 0;
     if (j && j.ok) return j.r;
     const e = new Error((j && j.message) || 'เซิร์ฟเวอร์ตอบกลับไม่ถูกต้อง');
     if (j && j.auth === false) e.auth = true; else e.server = true;
@@ -8165,6 +8234,7 @@ function pwaStart() {
     $('splash').classList.remove('hidden');
     pwaBoot(false);
   } else {
+    finClear();
     pwaShowLogin();
   }
   pwaMaybeInstallGuide();
@@ -8204,7 +8274,7 @@ function pwaBoot(stale) {
 let pwaLost = false;
 function pwaSessionLost() {
   if (pwaLost) return; pwaLost = true;
-  sessClear(); pwaHideSplash();
+  sessClear(); finClear(); pwaHideSplash();
   ['appbar', 'mainApp', 'bottomNav'].forEach(id => { const el = $(id); if (el) el.classList.add('hidden'); });
   document.querySelectorAll('.sheet-back').forEach(n => n.remove());
   pwaShowLogin('เซสชันหมดอายุ — เข้าสู่ระบบอีกครั้ง');
@@ -8223,6 +8293,19 @@ function pwaLogout() {
     sessClear(); snapClear();
     try { if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); } catch (_) {}
     setTimeout(() => location.reload(), 250);
+  });
+}
+
+/* มือถือหาย/เปลี่ยนเครื่อง: ยกเลิกการเข้าสู่ระบบของฉันในเครื่องอื่นทั้งหมด */
+function pwaLogoutOthers() {
+  confirmSheet('ออกจากระบบเครื่องอื่นทั้งหมด?', 'เครื่องอื่นที่เข้าไว้ด้วยบัญชีของ ' + (state.me || 'คุณ') + ' ต้องเข้าสู่ระบบใหม่ · เครื่องนี้ใช้ต่อได้ตามปกติ', true, 'ออกจากระบบเครื่องอื่น').then(yes => {
+    if (!yes) return;
+    const ss = sessGet(); if (!ss) { pwaSessionLost(); return; }
+    apiPost({ fn: 'auth.logoutOthers', s: ss.s }, 30000).then(j => {
+      if (j && j.ok) { toast(j.count ? 'ออกจากระบบแล้ว ' + j.count + ' เครื่อง' : 'ไม่มีเครื่องอื่นเข้าอยู่', 'ok'); return; }
+      if (j && j.auth === false) { pwaSessionLost(); return; }
+      toast((j && j.message) || 'ทำรายการไม่สำเร็จ', 'err');
+    }).catch(() => toast('เชื่อมต่อไม่ได้ — ลองใหม่อีกครั้ง', 'err'));
   });
 }
 
@@ -8321,7 +8404,7 @@ function pwaMaybeInstallGuide() {
 }
 function installLater() { try { localStorage.setItem('titanInstallLater', String(Date.now())); } catch (_) {} $('installGuide').classList.add('hidden'); }
 
-/* ---------- อัปเดต: เทียบเลขเวอร์ชันกับไฟล์บน GitHub ---------- */
+/* ---------- อัปเดต: เทียบเลขเวอร์ชันกับ version.json บน GitHub ---------- */
 function pwaRegisterSW() {
   if (!('serviceWorker' in navigator) || !/^https:|^http:\/\/localhost/.test(location.href)) return;
   navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -8330,10 +8413,9 @@ let updCheckedAt = 0;
 function pwaCheckUpdate() {
   if (IS_GAS || Date.now() - updCheckedAt < 5 * 60e3 || navigator.onLine === false) return;
   updCheckedAt = Date.now();
-  fetch('index.html?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
-    const m = t.match(/const APP_VERSION = '([^']+)'/), n = t.match(/const APP_NOTE = '([^']*)'/);
-    if (!m || m[1] === APP_VERSION) return;
-    $('updNote').textContent = 'v' + m[1] + (n && n[1] ? ' · ' + n[1] : '');
+  fetch('version.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !/^\d+\.\d+\.\d+$/.test(j.version || '') || j.version === APP_VERSION) return;
+    $('updNote').textContent = 'v' + j.version + (j.note ? ' · ' + String(j.note).slice(0, 80) : '');
     $('updBar').classList.remove('hidden');
   }).catch(() => {});
 }
