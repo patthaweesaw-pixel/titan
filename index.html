@@ -8188,7 +8188,7 @@ function prefetchPages() {
    - ไฟล์เดียวกันใช้ได้ทั้งใน Apps Script (google.script.run) และบน GitHub (เรียกหลังบ้านผ่าน doPost)
    - เข้าสู่ระบบด้วย Google → หลังบ้านตรวจกับ Google + เช็กอีเมลใน USERS → ได้เซสชัน 90 วัน (จำไว้ในเครื่อง)
    ============================================================ */
-const APP_VERSION = '5.5.0';
+const APP_VERSION = '5.5.1';
 const APP_NOTE = 'ปลอดภัยและแม่นยำขึ้น';
 const API_URL = 'https://script.google.com/macros/s/AKfycbw4z96Q9C6W16o_bqyQvCQDGS5zMUO0SDi92Il2j-mM2eEJJsGOjs6UYCX7MJGLpqDZ/exec';   // ลิงก์ /exec ของ Deployment "Titan app (GitHub)"
 const GOOGLE_CLIENT_ID = '473298709144-nfs9utf24dmoruofuf83gg2ou05cvtfv.apps.googleusercontent.com';
@@ -8422,7 +8422,7 @@ function pwaCheckUpdate() {
 function applyUpdate() {
   const b = $('updBar'); b.querySelector('.go').innerHTML = '<span class="spin"></span>';
   const done = () => location.reload();
-  if ('caches' in window) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => {
+  if ('caches' in window) caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('titan-') === 0).map(k => caches.delete(k)))).then(() => {
     if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) return navigator.serviceWorker.getRegistration().then(r => r && r.update());
   }).catch(() => {}).then(done); else done();
 }
