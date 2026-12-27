@@ -1987,6 +1987,12 @@ input[type=checkbox] { accent-color:var(--amber-500); }
 .lp-a { margin-top:auto; padding:2px 11px; border-radius:99px; font-size:.95rem; font-weight:600; line-height:1.45; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--ink-2); }
 .lp-b.on b { color:var(--ink); font-weight:700; } .lp-b.on .lp-i, .lp-b.on .lp-a { background:linear-gradient(160deg,var(--g1),var(--g2)); color:var(--gi); }
 .lp-add { margin-left:auto; border-radius:99px; border-color:transparent; background:var(--bg-sunken); color:var(--amber-700); }
+/* v5.6 แจ้งยอดจ่ายของเดือน */
+.sheet.pay-sheet { max-height:92vh; max-height:92dvh; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+.ms-send { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:12px; min-height:46px; border:0; border-radius:16px; font:inherit; font-weight:600; font-size:.92rem; color:var(--hi); background:var(--hx); } .ms-send:active { transform:scale(.985); } .ms-send svg { flex:none; }
+.pm-who { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; } .pm-who div { border-radius:16px; padding:12px 14px; background:var(--bg-sunken); text-align:left; min-width:0; } .pm-who small { display:flex; align-items:center; gap:6px; font-size:.8rem; color:var(--ink-2); } .pm-who b { display:block; font-size:clamp(1.05rem,5.4vw,1.35rem); font-weight:700; letter-spacing:-.02em; margin-top:3px; font-variant-numeric:tabular-nums; white-space:nowrap; } .pm-who .d b { color:var(--doe); } .pm-who .p b { color:var(--pink); } .pm-who .av { width:24px; height:24px; }
+.pm-row { display:flex; justify-content:space-between; gap:12px; font-size:.86rem; color:var(--ink-2); padding:4px 2px; text-align:left; } .pm-row span:last-child { font-variant-numeric:tabular-nums; text-align:right; }
+.pm-box { border-radius:16px; padding:11px 14px; margin-top:10px; text-align:left; font-size:.86rem; line-height:1.5; background:var(--amber-50); border:1px solid var(--amber-200); color:var(--ink); } .pm-box.ok { background:var(--doe-bg); border-color:var(--doe-line); } .pm-box > b { display:block; } .pm-it { padding:7px 0 0; margin-top:7px; border-top:1px solid var(--amber-200); } .pm-it small { display:block; color:var(--ink-2); font-size:.8rem; font-variant-numeric:tabular-nums; } .pm-box summary { cursor:pointer; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:10px; } .pm-box summary::-webkit-details-marker { display:none; } .pm-box summary::after { content:'▾'; color:var(--amber-700); } .pm-box details[open] summary::after { content:'▴'; }
 </style>
 <script>
 /* โหมดสว่าง/มืด: เปิด/ปิดกฎ @media (prefers-color-scheme) ตามที่เลือก · ไม่เลือก = ตามเครื่อง */
@@ -2362,6 +2368,7 @@ var titanMode = (function () {
                   <div class="pct"><span id="pctPink">0</span>% ของยอดรวม</div>
                 </div>
               </div>
+              <button type="button" class="ms-send hidden" id="paySendBtn" onclick="openPaySheet()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.500l8 6 8-6"/></svg><span id="paySendLbl"></span></button>
             </div>
           </div>
 
@@ -3030,7 +3037,7 @@ function openUserSheet() {
       <button class="btn btn-quiet" data-a="cut">📅 วันตัดยอดรายจ่าย (${state.cutDay > 0 ? 'ทุกวันที่ ' + state.cutDay : 'ตามเดือนปฏิทิน'})</button>
       <button class="btn btn-quiet" data-a="bstart">📊 วันเริ่มรอบงบเดือน (${state.budgetStart > 1 ? 'ทุกวันที่ ' + state.budgetStart : 'ตามเดือนปฏิทิน'})</button>
       <button class="btn btn-quiet" data-a="trash">🗑️ ถังขยะ (กู้คืนรายการที่ลบ)</button>
-      <button class="btn btn-quiet" data-a="mail">✉️ ส่งอีเมลสรุปรายจ่ายประจำให้ฉัน (ทดสอบ)</button>
+      ${state.me === 'Doe' ? '<button class="btn btn-quiet" data-a="pay">✉️ ตรวจและส่งยอดจ่ายประจำเดือน</button>' : '<button class="btn btn-quiet" data-a="mail">✉️ ส่งยอดเดือนนี้เข้าอีเมลของฉัน</button>'}
       <button class="btn btn-quiet" data-a="refresh">🔄 โหลดข้อมูลใหม่ทั้งหมด</button>
       ${IS_GAS ? '' : '<button class="btn btn-quiet" data-a="others">📵 ออกจากระบบเครื่องอื่นทั้งหมด</button><button class="btn btn-ghost-danger" data-a="logout">↪︎ ออกจากระบบเครื่องนี้</button>'}
     </div>
@@ -3043,6 +3050,7 @@ function openUserSheet() {
     if (b.dataset.a === 'bstart') openBudgetStartSheet();
     if (b.dataset.a === 'trash') openTrashSheet();
     if (b.dataset.a === 'mail') sendTestMail();
+    if (b.dataset.a === 'pay') openPaySheet(thisMonthISO());
     if (b.dataset.a === 'logout') pwaLogout();
     if (b.dataset.a === 'others') pwaLogoutOthers();
     if (b.dataset.a === 'refresh') {
@@ -3119,6 +3127,65 @@ function sendTestMail() {
     .withSuccessHandler(function (res) { toast((res && res.message) || 'ส่งแล้ว', res && res.success === false ? 'err' : 'ok'); })
     .withFailureHandler(function (err) { toast('ส่งอีเมลไม่สำเร็จ: ' + err.message, 'err'); })
     .sendTestReminder();
+}
+
+/* ---------- แจ้งยอดจ่ายของเดือน: ตรวจก่อน แล้วกดส่งให้ทั้งสองคนเอง (ไม่มีการส่งอัตโนมัติ) ---------- */
+const pay = { back: null, month: '', d: null, busy: false };
+function openPaySheet(month) {
+  pay.month = month || $('filterMonth').value || curCycleISO();
+  pay.back = openSheet(`<h4>ตรวจยอดก่อนส่ง</h4>
+    <div class="month-step sm"><button type="button" class="icon-btn" onclick="payStep(-1)" aria-label="เดือนก่อน"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14.5 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="ms-label"><span id="payMonth"></span></span>
+      <button type="button" class="icon-btn" onclick="payStep(1)" aria-label="เดือนถัดไป"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9.5 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div id="payBody"></div>`, 'pay-sheet');
+  payLoad();
+}
+function payStep(d) { if (pay.busy) return; pay.month = shiftMonth(pay.month, d); payLoad(); }
+function payErr(msg) { return /ไม่รู้จักคำสั่ง|is not a function/.test(msg || '') ? 'ต้องวาง Code.gs เวอร์ชันใหม่ใน Apps Script ก่อน ปุ่มนี้ถึงจะใช้ได้' : (msg || 'ลองใหม่อีกครั้ง'); }
+function payLoad(note) {
+  const m = pay.month, body = $('payBody'); if (!body) return;
+  pay.d = null; $('payMonth').textContent = monthText(m);
+  body.innerHTML = '<p class="muted" style="padding:26px 0;text-align:center;"><span class="spin"></span> กำลังรวมยอด…</p>';
+  RUN().withSuccessHandler(r => {
+    if (pay.month !== m || !$('payBody')) return;
+    if (!r || r.success === false) { $('payBody').innerHTML = `<div class="pm-box">${esc(payErr(r && r.message))}</div>`; return; }
+    pay.d = r; $('payBody').innerHTML = payHTML(r, note); const sh = pay.back && pay.back.querySelector('.sheet'); if (sh) sh.scrollTop = 0;
+  }).withFailureHandler(e => { if (pay.month === m && $('payBody')) $('payBody').innerHTML = `<div class="pm-box">${esc(payErr(e.message))}</div>`; }).getMonthlySummary(m);
+}
+function payHTML(d, note) {
+  const cur = curCycleISO(), open = d.month >= cur, S = d.sent, same = S && Math.abs(S.doe - d.doe) < 0.005 && Math.abs(S.pink - d.pink) < 0.005;
+  return `${note ? `<div class="pm-box"><b>${esc(note)}</b></div>` : ''}
+    <div class="pm-who"><div class="d"><small><i class="av av-d"></i> Doe ต้องจ่าย</small><b>฿${money(d.doe)}</b></div><div class="p"><small><i class="av av-p"></i> Pink ต้องจ่าย</small><b>฿${money(d.pink)}</b></div></div>
+    <div class="pm-row"><span>รอบ</span><span>${esc(d.range)}</span></div>
+    <div class="pm-row"><span>รายจ่ายประจำ ${d.fixed.n} รายการ</span><span>${money(d.fixed.doe)} / ${money(d.fixed.pink)}</span></div>
+    <div class="pm-row"><span>รายจ่ายอื่น ${d.other.n} รายการ</span><span>${money(d.other.doe)} / ${money(d.other.pink)}</span></div>
+    ${open && d.count ? `<div class="pm-box"><b>รอบนี้ยังไม่จบ</b>ยอดอาจเพิ่มได้อีก ถ้าจะส่งเดือนก่อน แตะลูกศรซ้ายด้านบน</div>` : ''}
+    ${d.check.length ? `<div class="pm-box"><details ${S ? '' : 'open'}><summary>ควรเช็ก ${d.check.length} รายการ</summary>ส่วนของ Doe + Pink ไม่เท่ากับยอดรวม${d.check.map(x => `<div class="pm-it">${esc(x.name)}<small>${esc(x.day)} · รวม ${money(x.total)} · Doe ${money(x.doe)} · Pink ${money(x.pink)}</small></div>`).join('')}</details></div>` : ''}
+    ${d.pending.length ? `<div class="pm-box"><b>รายการประจำที่ยังไม่ได้บันทึก ${d.pending.length} รายการ</b>${d.pending.map(x => esc(x.name) + ' ฿' + money(x.total)).join(' · ')}</div>` : ''}
+    ${d.later.n && !open ? `<div class="pm-row" style="margin-top:8px;"><span>หลังวันตัดยอด ${d.later.n} รายการ (นับเดือนถัดไป)</span><span>฿${money(d.later.total)}</span></div>` : ''}
+    ${S ? `<div class="pm-box ${same ? 'ok' : ''}"><b>${same ? '✓ ส่งยอดนี้ไปแล้ว' : 'เคยส่งไปแล้ว แต่ยอดเปลี่ยน'}</b>เมื่อ ${esc(S.at)}${same ? '' : ` · ตอนนั้น Doe ${money(S.doe)} / Pink ${money(S.pink)}`}</div>` : ''}
+    <div class="acts" style="margin-top:14px;">
+      <button class="btn btn-amber" id="paySend" onclick="paySend()" ${d.count && d.canSend ? '' : 'disabled'}>${!d.count ? 'เดือนนี้ยังไม่มีรายจ่าย' : S ? 'ส่งอีกครั้งให้ Doe และ Pink' : 'ยอดถูกต้อง · ส่งให้ Doe และ Pink'}</button>
+      <button class="btn btn-quiet" id="payTest" onclick="payTest()" ${d.count ? '' : 'disabled'}>ส่งตัวอย่างให้ฉันคนเดียว</button>
+      <button class="btn btn-quiet" onclick="closeSheet(pay.back)">กลับไปแก้รายการ</button>
+    </div>`;
+}
+function payBusy(on, id, text) { pay.busy = on; ['paySend', 'payTest'].forEach(x => { const b = $(x); if (b) b.disabled = on; }); const b = $(id); if (b && on) b.innerHTML = '<span class="spin"></span> ' + text; }
+function paySend() {
+  const d = pay.d; if (!d || pay.busy) return;
+  payBusy(true, 'paySend', 'กำลังส่ง…');
+  RUN().withSuccessHandler(r => {
+    pay.busy = false;
+    if (r && r.changed) { payLoad(r.message); return; }
+    if (!r || r.success === false) { toast('ส่งไม่สำเร็จ: ' + payErr(r && r.message), 'err'); payLoad(); return; }
+    toast(r.message, 'ok'); payLoad();
+  }).withFailureHandler(e => { pay.busy = false; toast('ส่งไม่สำเร็จ: ' + payErr(e.message), 'err'); if ($('payBody') && pay.d) $('payBody').innerHTML = payHTML(pay.d); }).sendMonthlySummary(d.month, { doe: d.doe, pink: d.pink });
+}
+function payTest() {
+  const d = pay.d; if (!d || pay.busy) return;
+  payBusy(true, 'payTest', 'กำลังส่ง…');
+  const end = () => { pay.busy = false; if ($('payBody') && pay.d) $('payBody').innerHTML = payHTML(pay.d); };
+  RUN().withSuccessHandler(r => { toast((r && r.message) || 'ส่งแล้ว', r && r.success === false ? 'err' : 'ok'); end(); }).withFailureHandler(e => { toast('ส่งไม่สำเร็จ: ' + payErr(e.message), 'err'); end(); }).sendTestReminder(d.month);
 }
 
 /* ============================================================
@@ -3646,6 +3713,8 @@ function renderMonthLabels() {
   $('filterMonthLabel').innerHTML = state.allMonths ? 'ทุกเดือน' : cycleLabelHTML($('filterMonth').value);
   renderCycleInfo();
   $('msLogs').classList.toggle('is-all', state.allMonths);
+  $('paySendBtn').classList.toggle('hidden', state.allMonths || state.me !== 'Doe');
+  $('paySendLbl').textContent = 'ตรวจและส่งยอดเดือน ' + monthText($('filterMonth').value || curCycleISO());
   $('allMonthsBtn').classList.toggle('on', state.allMonths);
   $('budgetMonthLabel').innerHTML = budgetLabelHTML($('budgetMonthTarget').value);
   renderBudgetCycInfo();
@@ -6637,7 +6706,7 @@ function restoreTrashGroup(group, btn) {
    ============================================================ */
 const READ_FNS = { bootstrap: 1, checkGoogleEmail: 1, getRecentLogs: 1, getExpense: 1, getFixedItems: 1, getBudgetData: 1,
   getAssetsData: 1, getLoans: 1, getCardData: 1, getTrash: 1, getReview: 1, previewReviewSheet: 1,
-  getTrend: 1, previewImportReview: 1, refreshPrices: 1 };
+  getTrend: 1, previewImportReview: 1, refreshPrices: 1, getMonthlySummary: 1 };
 /* รหัสประจำการกดบันทึก: ถ้าเน็ตหลุดแล้วส่งใหม่ด้วยรหัสเดิม หลังบ้านคืนผลเดิม ไม่บันทึกซ้ำ
    กดบันทึกข้อมูลเดิมอีกครั้งภายใน 10 นาทีหลังพลาด = ใช้รหัสเดิม */
 const RID_PENDING = new Map();
@@ -8188,8 +8257,8 @@ function prefetchPages() {
    - ไฟล์เดียวกันใช้ได้ทั้งใน Apps Script (google.script.run) และบน GitHub (เรียกหลังบ้านผ่าน doPost)
    - เข้าสู่ระบบด้วย Google → หลังบ้านตรวจกับ Google + เช็กอีเมลใน USERS → ได้เซสชัน 90 วัน (จำไว้ในเครื่อง)
    ============================================================ */
-const APP_VERSION = '5.5.1';
-const APP_NOTE = 'ปลอดภัยและแม่นยำขึ้น';
+const APP_VERSION = '5.6.0';
+const APP_NOTE = 'ปุ่มส่งอีเมลแจ้งยอดจ่ายหลังตรวจแล้ว';
 const API_URL = 'https://script.google.com/macros/s/AKfycbw4z96Q9C6W16o_bqyQvCQDGS5zMUO0SDi92Il2j-mM2eEJJsGOjs6UYCX7MJGLpqDZ/exec';   // ลิงก์ /exec ของ Deployment "Titan app (GitHub)"
 const GOOGLE_CLIENT_ID = '473298709144-nfs9utf24dmoruofuf83gg2ou05cvtfv.apps.googleusercontent.com';
 const IS_GAS = !!(typeof google !== 'undefined' && google.script && google.script.run);
