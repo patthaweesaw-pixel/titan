@@ -1993,6 +1993,22 @@ input[type=checkbox] { accent-color:var(--amber-500); }
 .pm-who { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; } .pm-who div { border-radius:16px; padding:12px 14px; background:var(--bg-sunken); text-align:left; min-width:0; } .pm-who small { display:flex; align-items:center; gap:6px; font-size:.8rem; color:var(--ink-2); } .pm-who b { display:block; font-size:clamp(1.05rem,5.4vw,1.35rem); font-weight:700; letter-spacing:-.02em; margin-top:3px; font-variant-numeric:tabular-nums; white-space:nowrap; } .pm-who .d b { color:var(--doe); } .pm-who .p b { color:var(--pink); } .pm-who .av { width:24px; height:24px; }
 .pm-row { display:flex; justify-content:space-between; gap:12px; font-size:.86rem; color:var(--ink-2); padding:4px 2px; text-align:left; } .pm-row span:last-child { font-variant-numeric:tabular-nums; text-align:right; }
 .pm-box { border-radius:16px; padding:11px 14px; margin-top:10px; text-align:left; font-size:.86rem; line-height:1.5; background:var(--amber-50); border:1px solid var(--amber-200); color:var(--ink); } .pm-box.ok { background:var(--doe-bg); border-color:var(--doe-line); } .pm-box > b { display:block; } .pm-it { padding:7px 0 0; margin-top:7px; border-top:1px solid var(--amber-200); } .pm-it small { display:block; color:var(--ink-2); font-size:.8rem; font-variant-numeric:tabular-nums; } .pm-box summary { cursor:pointer; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:10px; } .pm-box summary::-webkit-details-marker { display:none; } .pm-box summary::after { content:'▾'; color:var(--amber-700); } .pm-box details[open] summary::after { content:'▴'; }
+/* v5.7 Titan ตรวจบัตร */
+:root { --titan-face:url(data:image/webp;base64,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); }
+.tz-f { display:block; flex:none; width:52px; height:52px; border-radius:50%; background:var(--titan-face) center/cover; } .tz-f.s { width:30px; height:30px; }
+.tz-open { justify-content:flex-start; text-align:left; padding:8px 14px 8px 10px; } .tz-open span { flex:1; min-width:0; } .tz-open svg { opacity:.7; }
+.sheet.tz-sheet { max-height:94vh; max-height:94dvh; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; text-align:left; }
+.tz-say { display:flex; gap:10px; align-items:flex-end; margin:14px 0 10px; } .tz-say .bb { background:var(--bg-sunken); border-radius:18px 18px 18px 6px; padding:11px 14px; font-size:.92rem; line-height:1.5; min-width:0; } .tz-say b { font-weight:600; display:block; }
+.tz-bar { height:6px; border-radius:9px; background:var(--bg-sunken); overflow:hidden; margin-bottom:12px; } .tz-bar i { display:block; height:100%; border-radius:9px; background:var(--amber-500); }
+.tz-q { border:1px solid var(--line); border-radius:22px; padding:16px; } .tz-q h5 { margin:0; font-size:1.15rem; font-weight:600; text-align:center; overflow-wrap:anywhere; } .tz-q .w { text-align:center; font-size:.82rem; color:var(--ink-2); margin-top:2px; }
+.tz-cmp { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0 10px; } .tz-cmp > div { border-radius:16px; background:var(--bg-sunken); padding:12px; min-width:0; } .tz-cmp small { display:block; color:var(--ink-2); font-size:.8rem; line-height:1.5; overflow-wrap:anywhere; } .tz-cmp big { display:block; font-size:clamp(1.05rem,5.6vw,1.4rem); font-weight:700; letter-spacing:-.02em; margin:2px 0 4px; font-variant-numeric:tabular-nums; } .tz-cmp .no { color:var(--ink-2); }
+.tz-e { text-align:center; font-size:.88rem; font-weight:600; line-height:1.5; margin:4px 0 12px; } .tz-e.pink { color:var(--pink); } .tz-e.doe { color:var(--doe); }
+.tz-b { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; } .tz-b .btn { min-height:50px; padding:6px 8px; font-size:.92rem; line-height:1.3; white-space:normal; margin:0; } .tz-b.sm .btn { min-height:44px; font-size:.86rem; }
+.tz-lk { display:block; width:100%; min-height:44px; border:0; background:none; font:inherit; font-size:.84rem; color:var(--ink-2); text-decoration:underline; text-underline-offset:3px; }
+.tz-ls { margin-top:14px; } .tz-ls h6 { margin:0 0 4px; font-size:.95rem; font-weight:600; } .tz-sheet .tz-ls p { text-align:left; margin:0 0 8px; font-size:.82rem; color:var(--ink-2); line-height:1.5; }
+.tz-it { display:flex; align-items:center; gap:10px; width:100%; min-height:48px; padding:8px 2px; border:0; border-top:1px solid var(--line); background:none; font:inherit; color:var(--ink); text-align:left; } .tz-it > span:first-child { flex:1; min-width:0; font-size:.9rem; overflow-wrap:anywhere; } .tz-it small { display:block; color:var(--ink-2); font-size:.8rem; } .tz-it > b { font-weight:600; font-size:.9rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.tz-cd { border:1px solid var(--line); border-radius:18px; padding:12px 14px; margin-top:10px; } .tz-cd .h { display:flex; justify-content:space-between; gap:10px; font-size:.92rem; font-weight:600; } .tz-cd .h span:last-child { font-variant-numeric:tabular-nums; white-space:nowrap; } .tz-cd .in { display:flex; gap:8px; margin-top:8px; } .tz-cd .in input { flex:1; min-width:0; min-height:44px; font-size:16px; } .tz-cd .in .btn { width:auto; min-height:44px; padding:0 14px; margin:0; font-size:.86rem; } .tz-cd textarea { width:100%; min-height:110px; font-size:16px; margin-top:8px; }
+.tz-st { font-size:.86rem; line-height:1.5; margin-top:8px; } .tz-st.ok { color:var(--doe); font-weight:600; } .tz-st.no { color:var(--amber-700); font-weight:600; } .tz-st { text-align:left; } .tz-st li { font-weight:400; color:var(--ink); }
 </style>
 <script>
 /* โหมดสว่าง/มืด: เปิด/ปิดกฎ @media (prefers-color-scheme) ตามที่เลือก · ไม่เลือก = ตามเครื่อง */
@@ -2701,6 +2717,7 @@ var titanMode = (function () {
                 <div class="value tabular" style="color:var(--teal)" id="ccSplitAll">฿0.00</div>
               </div>
             </div>
+            <button type="button" class="ms-send tz-open hidden" id="chkBtn" onclick="openCheck()"><i class="tz-f s"></i><span id="chkLbl"></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
 
           <div class="card">
@@ -2998,7 +3015,7 @@ function openSheet(html, cls) {
   document.body.appendChild(back);
   return back;
 }
-function closeSheet(node) { if (node && node.parentNode) node.remove(); }
+function closeSheet(node) { if (node && node.parentNode) { node.remove(); chkClosed(node); } }
 
 /* ผลจากเซิร์ฟเวอร์: success:false = ไม่ผ่าน (เช่น ไม่มีสิทธิ์) → แจ้งแล้วคืน false */
 function okRes(res, prefix) {
@@ -3166,6 +3183,7 @@ function payHTML(d, note) {
     ${S ? `<div class="pm-box ${same ? 'ok' : ''}"><b>${same ? '✓ ส่งยอดนี้ไปแล้ว' : 'เคยส่งไปแล้ว แต่ยอดเปลี่ยน'}</b>เมื่อ ${esc(S.at)}${same ? '' : ` · ตอนนั้น Doe ${money(S.doe)} / Pink ${money(S.pink)}`}</div>` : ''}
     <div class="acts" style="margin-top:14px;">
       <button class="btn btn-amber" id="paySend" onclick="paySend()" ${d.count && d.canSend ? '' : 'disabled'}>${!d.count ? 'เดือนนี้ยังไม่มีรายจ่าย' : S ? 'ส่งอีกครั้งให้ Doe และ Pink' : 'ยอดถูกต้อง · ส่งให้ Doe และ Pink'}</button>
+      <button class="btn btn-quiet" onclick="const m = pay.month; closeSheet(pay.back); openCheck(m)">ให้ Titan ตรวจบัตรก่อน</button>
       <button class="btn btn-quiet" id="payTest" onclick="payTest()" ${d.count ? '' : 'disabled'}>ส่งตัวอย่างให้ฉันคนเดียว</button>
       <button class="btn btn-quiet" onclick="closeSheet(pay.back)">กลับไปแก้รายการ</button>
     </div>`;
@@ -3186,6 +3204,151 @@ function payTest() {
   payBusy(true, 'payTest', 'กำลังส่ง…');
   const end = () => { pay.busy = false; if ($('payBody') && pay.d) $('payBody').innerHTML = payHTML(pay.d); };
   RUN().withSuccessHandler(r => { toast((r && r.message) || 'ส่งแล้ว', r && r.success === false ? 'err' : 'ok'); end(); }).withFailureHandler(e => { toast('ส่งไม่สำเร็จ: ' + payErr(e.message), 'err'); end(); }).sendTestReminder(d.month);
+}
+
+/* ---------- Titan ตรวจบัตร: เทียบบัตรของฉันกับหน้ารายจ่าย ถามทีละข้อ (โค้ดล้วน ไม่ใช้ AI) ---------- */
+const chk = { back: null, month: '', d: null, busy: false, dirty: false, sub: false, done: 0, later: [], pick: '', paste: {}, open: '' };
+function openCheck(month) {
+  Object.assign(chk, { month: month || cardMonthVal(), d: null, busy: false, dirty: false, sub: false, done: 0, later: [], pick: '', paste: {}, open: '' });
+  chk.back = openSheet(`<h4>Titan ตรวจบัตร</h4>
+    <div class="month-step sm"><button type="button" class="icon-btn" onclick="chkStep(-1)" aria-label="เดือนก่อน"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14.5 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="ms-label"><span id="chkMonth"></span></span>
+      <button type="button" class="icon-btn" onclick="chkStep(1)" aria-label="เดือนถัดไป"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9.5 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div id="chkBody"></div>`, 'tz-sheet');
+  chkLoad();
+}
+function chkStep(d) { if (chk.busy) return; Object.assign(chk, { month: shiftMonth(chk.month, d), done: 0, later: [], pick: '', paste: {}, open: '' }); chkLoad(); }
+function chkErr(msg) { return $('chkBody').innerHTML = `<div class="pm-box">${esc(payErr(msg))}</div><div class="acts" style="margin-top:12px;"><button class="btn btn-quiet" onclick="chkLoad()">ลองใหม่</button></div>`; }
+function chkLoad() {
+  const m = chk.month; if (!$('chkBody')) return;
+  $('chkMonth').textContent = monthText(m);
+  $('chkBody').innerHTML = '<div class="tz-say"><i class="tz-f"></i><div class="bb"><span class="spin"></span> กำลังเทียบบัตรกับหน้าแรก…</div></div>';
+  RUN().withSuccessHandler(r => { if (chk.month !== m || !$('chkBody')) return; if (!r || r.success === false) { chkErr(r && r.message); return; } chkSet(r, true); })
+    .withFailureHandler(e => { if (chk.month === m && $('chkBody')) chkErr(e.message); }).checkCards(m);
+}
+function chkSet(r, top) { chk.d = r; if (!$('chkBody')) return; $('chkBody').innerHTML = chkHTML(); const sh = chk.back && chk.back.querySelector('.sheet'); if (sh && top) sh.scrollTop = 0; }
+const chkLeft = () => chk.d.issues.filter(x => !chk.later.includes(x.key));
+function chkCur() { const l = chkLeft(); return l.find(x => x.key === chk.pick) || l[0] || null; }
+const chkOther = () => state.me === 'Pink' ? 'Doe' : 'Pink';
+function chkSide(o) { return `<big>฿${money(o.total)}</big><small>Doe ${money(o.doe)}<br>Pink ${money(o.pink)}</small>`; }
+const chkN = v => money(v).replace(/\.00$/, '');
+/* ข้อความ + ปุ่มของแต่ละแบบ: [คำถาม, เทียบสองฝั่ง, ผลที่เกิด, [ปุ่ม], ลิงก์เล็ก] */
+function chkView(x) {
+  const O = chkOther(), k = O.toLowerCase(), a = x.a || {}, b = x.b || {}, card = `<div><small>💳 หน้าบัตร</small>${x.a && x.a.doe !== undefined ? chkSide(a) : `<big>฿${money(a.total || 0)}</big>`}</div>`;
+  const home = `<div><small>🏠 หน้าแรก</small>${x.b ? chkSide(b) : '<big class="no">ไม่มี</big><small>หาไม่เจอในเดือนนี้</small>'}</div>`, d = r2((a[k] || 0) - (b[k] || 0));
+  const more = v => `${O} ต้องจ่าย${v < 0 ? 'ลดลง' : 'เพิ่ม'} ฿${money(Math.abs(v))}`;
+  if (x.type === 'mismatch') return ['ยอดสองที่ไม่ตรงกัน อันไหนถูก?', card + home, Math.abs(d) > 0.005 ? `ถ้า ${chkN(a.total)} ถูก ${more(d)}` : '', [['card', `${chkN(a.total)} ถูก`], ['home', `${chkN(b.total)} ถูก`]]];
+  if (x.type === 'share') return ['ส่วนแบ่งสองที่ไม่เท่ากัน', card + home, Math.abs(d) > 0.005 ? `ถ้าใช้ตามบัตร ${more(d)}` : '', [['card', 'ใช้ตามหน้าบัตร'], ['ok', 'หน้าแรกถูกแล้ว']]];
+  if (x.type === 'missing') return ['ตั้งว่าหารกัน แต่ไม่มีในหน้าแรก', card + home, `ถ้าเพิ่ม ${more(a[k])}`, [['add', 'เพิ่มลงหน้าแรก'], ['ok', `ไม่ใช่ของ ${O}`]], 'ไม่ต้องถามรายการนี้อีกทุกเดือน'];
+  if (x.type === 'maybe') return [`รวมอยู่ใน "${b.name}" แล้วหรือยัง?`, card + `<div><small>🏠 ${esc(b.name)}</small>${chkSide(b)}</div>`, `ถ้าเพิ่มแยก ${more(a[k])}`, [['ok', 'รวมอยู่แล้ว'], ['add', 'ยัง เพิ่มแยก']], 'รวมอยู่แล้ว ไม่ต้องถามอีกทุกเดือน'];
+  if (x.type === 'sum') return ['ส่วนของสองคนรวมแล้วไม่เท่ายอดเต็ม', `<div><small>ยอดเต็ม</small><big>฿${money(b.total)}</big></div><div><small>Doe + Pink</small><big>฿${money(b.doe + b.pink)}</big><small>Doe ${money(b.doe)}<br>Pink ${money(b.pink)}</small></div>`, `${b.doe + b.pink > b.total ? 'เกินมา' : 'ขาดไป'} ฿${money(Math.abs(b.doe + b.pink - b.total))}`, [['half', `แบ่งคนละ ${money(b.total / 2)}`], ['ok', 'ถูกแล้ว']]];
+  if (x.type === 'nosplit') return ['หน้าแรกหารกัน แต่บัตรตั้งว่าไม่หาร', card + home, `สรุปเดือนของ ${state.me} เลยนับเต็ม ฿${money(a.total)}`, [['half', 'ตั้งในบัตรเป็นหารครึ่ง'], ['ok', 'ถูกแล้ว']]];
+  if (x.type === 'dup') return ['ลงซ้ำหรือเปล่า? ชื่อและยอดเท่ากัน 2 รายการ', '', `฿${money(a.total)}`, [['del', 'ซ้ำ ลบอันนี้'], ['ok', 'ไม่ซ้ำ']]];
+  if (x.type === 'bill') return ['น่าจะอยู่ผิดบิล', `<div><small>ตอนนี้อยู่บิล</small><big>${esc(monthText(x.from))}</big></div><div><small>ตามวันตัดรอบ (${esc(x.cut)})</small><big>${esc(monthText(x.to))}</big></div>`, `฿${money(a.total)}`, [['move', `ย้ายไป ${monthText(x.to)}`], ['ok', 'บิลเดิมถูกแล้ว']]];
+  return [x.type, '', '', [['ok', 'ถูกแล้ว']]];
+}
+const CHK_SHORT = { mismatch: 'ยอดไม่ตรงกัน', share: 'ส่วนแบ่งไม่เท่ากัน', missing: 'ไม่มีในหน้าแรก', maybe: 'อาจรวมอยู่แล้ว', sum: 'แบ่งแล้วไม่เท่ายอดเต็ม', nosplit: 'บัตรตั้งว่าไม่หาร', dup: 'อาจลงซ้ำ', bill: 'น่าจะผิดบิล' };
+function chkHTML() {
+  const d = chk.d, left = chkLeft(), x = chkCur(), n = chk.done + d.issues.length, s = d.stat; let top;
+  if (x) {
+    const v = chkView(x), at = Math.min(n, chk.done + chk.later.filter(k => d.issues.some(i => i.key === k)).length + 1), who = v[2] && / Pink ต้อง|^Pink ต้อง/.test(v[2]) ? 'pink' : / Doe ต้อง|^Doe ต้อง/.test(v[2]) ? 'doe' : '';
+    top = `<div class="tz-say"><i class="tz-f"></i><div class="bb"><b>ข้อ ${at} จาก ${n}</b>${esc(v[0])}</div></div><div class="tz-bar"><i style="width:${Math.round((at - 1) / n * 100)}%"></i></div>
+    <div class="tz-q"><h5>${esc(x.title)}${x.ins ? ` <span class="ins-badge">${esc(x.ins)}</span>` : ''}</h5><div class="w">${[x.date || (x.b && x.b.date), x.card, x.bill].filter(Boolean).map(esc).join(' · ')}</div>
+      ${v[1] ? `<div class="tz-cmp">${v[1]}</div>` : ''}${x.note && x.type === 'sum' ? `<div class="w" style="margin-bottom:6px;">โน้ต: ${esc(x.note)}</div>` : ''}${v[2] ? `<div class="tz-e ${who}">${esc(v[2])}</div>` : ''}
+      <div class="tz-b">${v[3].map((b, i) => `<button class="btn ${i ? 'btn-quiet' : 'btn-amber'}" data-c="${b[0]}" onclick="chkAns('${b[0]}',this)">${esc(b[1])}</button>`).join('')}</div>
+      <div class="tz-b sm"><button class="btn btn-quiet" onclick="chkLater()">ข้ามไว้ก่อน</button><button class="btn btn-quiet" onclick="chkOpen()">เปิดแก้เอง</button></div>
+      ${v[4] ? `<button class="tz-lk" onclick="chkAns('skip',this)">${esc(v[4])}</button>` : ''}</div>`;
+    const rest = left.filter(i => i !== x);
+    if (rest.length) top += `<div class="tz-ls"><h6>ที่เหลือ ${rest.length} ข้อ</h6>${rest.map(i => `<button class="tz-it" onclick="chkPick(${d.issues.indexOf(i)})"><span>${esc(i.title)}<small>${esc(CHK_SHORT[i.type] || '')}</small></span><b>฿${money((i.a || i.b).total)}</b></button>`).join('')}</div>`;
+  } else {
+    const skipped = d.issues.length;
+    top = `<div class="tz-say"><i class="tz-f"></i><div class="bb"><b>${skipped ? `เหลือที่ข้ามไว้ ${skipped} ข้อ` : d.cards.length ? 'เรียบร้อย ไม่เจอจุดที่ต้องแก้' : 'เดือนนี้ยังไม่มีรายการบัตร'}</b>${d.cards.length ? `ที่หารกับ ${chkOther()} มี ${s.split} รายการ อยู่หน้าแรก ${s.found} รายการ ส่วนแบ่งตรง ${s.right} รายการ` : ''}</div></div>
+      ${skipped ? '<div class="acts"><button class="btn btn-amber" onclick="chkBack()">กลับไปดูข้อที่ข้าม</button></div>' : ''}`;
+  }
+  return top + chkCards() + `<div class="tz-ls">${d.cash.length ? `<div class="pm-box ok"><details><summary>อยู่หน้าแรก แต่ไม่เจอในบัตร ${d.cash.length} รายการ</summary>ถ้ารายการไหนรูดบัตร แปลว่ายังไม่ได้ลงในหน้าบัตร${d.cash.map(c => `<div class="pm-it">${esc(c.name)}<small>${esc(c.date)} · ฿${money(c.total)}</small></div>`).join('')}</details></div>` : ''}
+    ${s.others ? `<p style="margin-top:10px;">ไม่ได้ตรวจ ${s.others} รายการที่โน้ตว่าหารกับคนอื่น</p>` : ''}
+    <div class="acts" style="margin-top:12px;"><button class="btn btn-quiet" onclick="chkLoad()">ตรวจใหม่</button></div>${d.skipped ? '<button class="tz-lk" onclick="chkReset()">ล้างคำตอบที่จำไว้ แล้วถามใหม่ทั้งหมด</button>' : ''}</div>`;
+}
+function chkCards() {
+  const d = chk.d; if (!d.cards.length) return '';
+  return `<div class="tz-ls"><h6>ลงยอดครบตามใบแจ้งยอดไหม</h6><p>ใส่ยอดรวมจากใบแจ้งยอดของธนาคาร ถ้าไม่เท่ากัน Titan จะช่วยหาว่าขาดรายการไหน</p>${d.cards.map((c, i) => {
+    const has = c.stmt !== null && c.stmt !== undefined, df = has ? r2(c.stmt - c.total) : 0, open = chk.open === c.id;
+    return `<div class="tz-cd"><div class="h"><span>${esc(c.name)}</span><span>฿${money(c.total)}</span></div><div class="w" style="font-size:.8rem;color:var(--ink-2);">ในแอปมี ${c.n} รายการ</div>
+      <div class="in"><input type="text" inputmode="decimal" id="chkS${i}" class="input" placeholder="ยอดในใบแจ้งยอด" aria-label="ยอดในใบแจ้งยอด ${esc(c.name)}" value="${has ? esc(money(c.stmt)) : ''}" autocomplete="off" enterkeyhint="done"><button class="btn btn-quiet" onclick="chkStmt(${i},this)">เทียบ</button></div>
+      ${!has ? '' : Math.abs(df) < 0.005 ? '<div class="tz-st ok">✓ ตรงกับใบแจ้งยอด</div>' : `<div class="tz-st no">${df > 0 ? `ในแอปขาดไป ฿${money(df)}` : `ในแอปเกินมา ฿${money(-df)}`}${c.hints.length ? `<ul style="margin:4px 0 0;padding-left:18px;">${c.hints.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}</div>`}
+      <button class="tz-lk" onclick="chkToggle(${i})">${open ? 'ปิด' : 'เทียบทีละยอด (วางข้อความจากใบแจ้งยอด)'}</button>
+      ${open ? `<p>ในรูปแคปหน้าจอบน iPhone กดค้างที่ตัวหนังสือ → เลือกทั้งหมด → คัดลอก แล้ววางตรงนี้ ข้อความไม่ถูกส่งหรือเก็บไว้ที่ไหน</p><textarea id="chkP" placeholder="วางข้อความจากใบแจ้งยอด" oninput="chkPaste(${i})">${esc(chk.paste[c.id] || '')}</textarea><div id="chkPR">${chkPasteHTML(i)}</div>` : ''}</div>`; }).join('')}</div>`;
+}
+function chkKeep(fn) { const sh = chk.back && chk.back.querySelector('.sheet'), y = sh ? sh.scrollTop : 0; fn(); if (sh) sh.scrollTop = y; }
+function chkToggle(i) { const id = chk.d.cards[i].id; chk.open = chk.open === id ? '' : id; chkKeep(() => chkSet(chk.d)); }
+/* อ่านยอดจากข้อความใบแจ้งยอด: บรรทัดละ 1 ยอด (ตัวท้ายสุดที่มีทศนิยม 2 ตำแหน่ง) ข้ามบรรทัดสรุปยอด */
+function chkParse(text) {
+  const out = []; let prev = '';
+  String(text || '').slice(0, 60000).split(/\r?\n/).forEach(line => {
+    const s = line.trim(); if (!s) return;
+    const all = [...s.matchAll(/([-−–]\s*)?(?:฿|THB|บาท)?\s*([-−–])?((?:\d{1,3}(?:,\d{3})+|\d+)\.\d{2})(?![\d.])/g)];
+    if (!all.length) { prev = s; return; }
+    if (/ยอดรวม|รวมทั้ง|ยอดชำระ|ขั้นต่ำ|วงเงิน|คงเหลือ|ยอดยกมา|ยอดเรียกเก็บ|ยอดที่ต้องชำระ|total|minimum|balance|limit|amount due/i.test(s + ' ' + (all[0].index < 3 ? prev : ''))) { prev = ''; return; }
+    const m = all[all.length - 1], name = s.slice(0, all[0].index).replace(/[฿\s]+$/, '').replace(/^(?:\d{1,2}[\/\-.]\d{1,2}(?:[\/\-.]\d{2,4})?\s+)+/, '').trim() || prev; let v = Number(m[3].replace(/,/g, ''));
+    if (m[1] || m[2] || /\bCR\b/i.test(s.slice(m.index))) v = -v;
+    if (v) out.push({ name: name.slice(0, 60), v: v }); prev = '';
+  });
+  if (out.filter(o => o.v < 0).length > out.length / 2) out.forEach(o => { o.v = -o.v; });   // แอปธนาคารที่แสดงยอดใช้จ่ายเป็นติดลบ
+  return out;
+}
+function chkMatch(list, tx) {
+  const st = list.map(o => ({ name: o.name, v: o.v })), app = tx.map(t => ({ name: t[0], v: t[1] })), eq = (a, b) => Math.abs(a - b) < 0.006;
+  app.forEach(a => { const f = st.find(s => !s.m && eq(s.v, a.v)); if (f) f.m = a.m = true; });
+  app.filter(a => !a.m).forEach(a => {   // ในแอปรวม 2 ยอดเป็นรายการเดียว หรือหักเงินคืนแล้ว
+    const u = st.filter(s => !s.m);
+    for (let i = 0; i < u.length; i++) for (let j = i + 1; j < u.length; j++) if (eq(u[i].v + u[j].v, a.v)) { u[i].m = u[j].m = a.m = true; return; }
+  });
+  return { st: st, app: app, miss: st.filter(s => !s.m && s.v > 0), credit: st.filter(s => !s.m && s.v < 0), extra: app.filter(a => !a.m) };
+}
+function chkPaste(i) { chk.paste[chk.d.cards[i].id] = $('chkP').value; $('chkPR').innerHTML = chkPasteHTML(i); }
+function chkPasteHTML(i) {
+  const c = chk.d.cards[i], t = chk.paste[c.id]; if (!t || !t.trim()) return '';
+  const l = chkParse(t); if (!l.length) return '<div class="tz-st no">ยังไม่เจอยอดเงินในข้อความนี้ (ต้องมีทศนิยม 2 ตำแหน่ง เช่น 1,179.00)</div>';
+  const r = chkMatch(l, c.tx), sum = l.filter(o => o.v > 0).reduce((s, o) => s + o.v, 0);
+  return `<div class="tz-st">อ่านได้ ${l.length} ยอด รวมยอดใช้จ่าย ฿${money(sum)} ถ้าไม่ตรงกับใบจริง แปลว่าคัดลอกมาไม่ครบ</div>
+    ${!r.miss.length && !r.extra.length ? '<div class="tz-st ok">✓ ตรงกันทุกยอด</div>' : ''}
+    ${r.miss.length ? `<div class="tz-st no">ในใบแจ้งยอดมี แต่ในแอปไม่มี ${r.miss.length} ยอด</div>${r.miss.map(o => `<button class="tz-it" onclick="chkAddTx(${i},${r.st.indexOf(o)})"><span>${esc(o.name || 'ไม่มีชื่อ')}<small>แตะเพื่อเพิ่มในบัตร</small></span><b>฿${money(o.v)}</b></button>`).join('')}` : ''}
+    ${r.extra.length ? `<div class="tz-st no">ในแอปมี แต่ไม่เจอในใบแจ้งยอด ${r.extra.length} รายการ</div>${r.extra.map(o => `<div class="tz-it"><span>${esc(o.name)}</span><b>฿${money(o.v)}</b></div>`).join('')}` : ''}
+    ${r.credit.length ? `<div class="tz-st">ยอดชำระหรือเงินคืน ${r.credit.length} ยอด (ไม่นับ)</div>` : ''}`;
+}
+function chkNeedCards(go) {   // ฟอร์มบัตรใช้ข้อมูลเดือนที่เปิดอยู่ในหน้าบัตร
+  if (state.cardLoaded === chk.month && state.cards.length) { go(); return; }
+  const m = chk.month; $('cardMonth').value = m; renderCardMonthLabel();
+  RUN().withSuccessHandler(r => { if (!okRes(r)) return; applyCardData(r); if (chk.month === m && $('chkBody')) go(); }).withFailureHandler(e => toast('โหลดบัตรไม่สำเร็จ: ' + e.message, 'err')).getCardData(m);
+}
+function chkAddTx(i, k) {
+  const c = chk.d.cards[i], o = chkParse(chk.paste[c.id])[k]; if (!o) return;
+  chkNeedCards(() => { openCardTxForm('', 'single', { cardId: c.id, title: o.name, amount: o.v, split: 'none' }); const h = document.body.lastElementChild.querySelector('h4'); if (h) h.textContent = 'เพิ่มรายการ'; ccForm.autoToday = false; ccForm.month = chk.month; ccStepMonth(0); chk.sub = true; chk.dirty = true; });
+}
+function chkOpen() {
+  const x = chkCur(); if (!x || chk.busy) return;
+  if (x.expId && x.type !== 'nosplit') { closeSheet(chk.back); editLogById(x.expId); return; }
+  chkNeedCards(() => { if (!state.cardTx.some(t => t.rowId === x.txId)) { toast('รายการนี้อยู่บิล ' + monthText(x.from || chk.month), 'info'); return; } openCardTxForm(x.txId); chk.sub = true; chk.dirty = true; });
+}
+function chkPick(i) { if (chk.busy) return; const x = chk.d.issues[i]; if (!x) return; chk.pick = x.key; chkSet(chk.d, true); }
+function chkLater() { const x = chkCur(); if (!x || chk.busy) return; chk.later.push(x.key); chkSet(chk.d, true); }
+function chkBack() { chk.later = []; chkSet(chk.d, true); }
+function chkSend(b, fn, args, done) {
+  if (chk.busy) return; chk.busy = true; const m = chk.month, old = b ? b.innerHTML : '';
+  if ($('chkBody')) $('chkBody').querySelectorAll('button').forEach(x => { x.disabled = true; }); if (b) b.innerHTML = '<span class="spin"></span>';
+  const end = msg => { chk.busy = false; toast(msg, 'err'); if ($('chkBody') && chk.d) chkKeep(() => chkSet(chk.d)); };
+  RUN().withSuccessHandler(r => { if (!r || r.success === false) { end(payErr(r && r.message)); return; } chk.busy = false; if (chk.month !== m) return; done(r); }).withFailureHandler(e => end('ไม่สำเร็จ: ' + payErr(e.message)))[fn](...args);
+}
+function chkAns(choice, b) {
+  const x = chkCur(); if (!x) return;
+  chkSend(b, 'fixCheck', [chk.month, x.key, choice], r => { if (choice !== 'ok' && choice !== 'skip') chk.dirty = true; chk.done++; chk.pick = ''; toast(r.message, 'ok'); chkSet(r, true); });
+}
+function chkStmt(i, b) { const c = chk.d.cards[i]; chkSend(b, 'setStatement', [chk.month, c.id, $('chkS' + i).value.trim()], r => chkKeep(() => chkSet(r))); }
+function chkReset() { chkSend(null, 'resetCheck', [chk.month], r => { Object.assign(chk, { done: 0, later: [], pick: '' }); chkSet(r, true); }); }
+/* ปิดหน้าตรวจ: โหลดหน้ารายจ่ายกับหน้าบัตรใหม่ถ้ามีการแก้ · ปิดฟอร์มที่เปิดซ้อน: ตรวจใหม่ */
+function chkClosed(node) {
+  if (node === chk.back) { chk.back = null; if (chk.dirty) { chk.dirty = false; loadLogs(); loadCards(); } return; }
+  if (chk.back && chk.sub) setTimeout(() => { const all = document.querySelectorAll('.sheet-back'); if (chk.back && all[all.length - 1] === chk.back) { chk.sub = false; chkLoad(); } }, 150);
 }
 
 /* ============================================================
@@ -5692,6 +5855,8 @@ function renderCardSummary() {
   $('ccTotalAll').innerText = '฿' + money(total);
   $('ccShareAll').innerText = '฿' + money(share);
   $('ccSplitAll').innerText = '฿' + money(total - share);
+  $('chkBtn').classList.toggle('hidden', cardRO() || !viewCards().length);
+  $('chkLbl').textContent = 'ให้ Titan ตรวจบัตร ' + monthText(cardMonthVal());
   $('ccTotalLabel').innerText = `💳 ยอดรูดรวมบัตรของ ${state.cardOwner}`;
   $('ccTotalSub').innerText = list.length
     ? `${list.length} รายการ จาก ${new Set(list.map(t => t.cardId)).size} บัตร · ${monthText(cardMonthVal())}`
@@ -6706,7 +6871,7 @@ function restoreTrashGroup(group, btn) {
    ============================================================ */
 const READ_FNS = { bootstrap: 1, checkGoogleEmail: 1, getRecentLogs: 1, getExpense: 1, getFixedItems: 1, getBudgetData: 1,
   getAssetsData: 1, getLoans: 1, getCardData: 1, getTrash: 1, getReview: 1, previewReviewSheet: 1,
-  getTrend: 1, previewImportReview: 1, refreshPrices: 1, getMonthlySummary: 1 };
+  getTrend: 1, previewImportReview: 1, refreshPrices: 1, getMonthlySummary: 1, checkCards: 1 };
 /* รหัสประจำการกดบันทึก: ถ้าเน็ตหลุดแล้วส่งใหม่ด้วยรหัสเดิม หลังบ้านคืนผลเดิม ไม่บันทึกซ้ำ
    กดบันทึกข้อมูลเดิมอีกครั้งภายใน 10 นาทีหลังพลาด = ใช้รหัสเดิม */
 const RID_PENDING = new Map();
@@ -8257,8 +8422,8 @@ function prefetchPages() {
    - ไฟล์เดียวกันใช้ได้ทั้งใน Apps Script (google.script.run) และบน GitHub (เรียกหลังบ้านผ่าน doPost)
    - เข้าสู่ระบบด้วย Google → หลังบ้านตรวจกับ Google + เช็กอีเมลใน USERS → ได้เซสชัน 90 วัน (จำไว้ในเครื่อง)
    ============================================================ */
-const APP_VERSION = '5.6.0';
-const APP_NOTE = 'ปุ่มส่งอีเมลแจ้งยอดจ่ายหลังตรวจแล้ว';
+const APP_VERSION = '5.7.0';
+const APP_NOTE = 'ให้ Titan ตรวจบัตรกับหน้าแรก';
 const API_URL = 'https://script.google.com/macros/s/AKfycbw4z96Q9C6W16o_bqyQvCQDGS5zMUO0SDi92Il2j-mM2eEJJsGOjs6UYCX7MJGLpqDZ/exec';   // ลิงก์ /exec ของ Deployment "Titan app (GitHub)"
 const GOOGLE_CLIENT_ID = '473298709144-nfs9utf24dmoruofuf83gg2ou05cvtfv.apps.googleusercontent.com';
 const IS_GAS = !!(typeof google !== 'undefined' && google.script && google.script.run);
