@@ -2023,6 +2023,25 @@ input[type=checkbox] { accent-color:var(--amber-500); }
 .ax-q { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; margin:18px 0 4px; } .ax-q button { display:flex; flex-direction:column; align-items:center; gap:7px; min-width:0; font-size:.82rem; line-height:1.3; text-align:center; border-radius:18px; } .ax-q span span { display:inline-block; white-space:nowrap; } .ax-q .ax-i { width:56px; height:56px; border-radius:50%; } .ax-q .ax-i svg { width:25px; height:25px; } .ax-q button:active .ax-i, .ax-row:active .ax-i { transform:scale(.94); }
 .ax-h { font-size:.84rem; font-weight:600; color:var(--ink-2); margin:16px 4px 7px; } .ax-g { border-radius:20px; background:var(--bg-elev); border:1px solid var(--line); overflow:hidden; } .ax .ax-row { display:flex; align-items:center; gap:12px; width:100%; min-height:62px; padding:10px 14px; text-align:left; } .ax .ax-row + .ax-row { border-top:1px solid var(--line-2); } .ax-row .l { flex:1; min-width:0; font-weight:600; font-size:.96rem; } .ax-row .v { font-size:.88rem; font-weight:600; color:var(--amber-700); white-space:nowrap; } .ax-row .ch { color:var(--ink-3); flex:none; }
 .ax .ax-out { display:flex; justify-content:center; align-items:center; gap:8px; width:100%; min-height:48px; margin-top:10px; color:var(--danger); font-weight:600; font-size:.95rem; } .ax-out svg { width:20px; height:20px; } .ax-ver { text-align:center; font-size:.78rem; color:var(--ink-2); } @media (max-width:350px) { .ax-row .v { white-space:normal; text-align:right; } .ax-card .c { width:138px; } .ax-card .n small { font-size:.72rem; } .ax-big b { font-size:.98rem; } .ax-card .n { max-width:calc(100% - 118px); } }
+/* v6.0 วันตัดรอบตามเดือน + เรียงบัตร */
+.cy-box { margin-top:12px; padding:13px 14px; border-radius:18px; background:var(--amber-50); border:1px solid var(--amber-200); text-align:left; font-size:.88rem; line-height:1.5; } .cy-box > b { display:block; font-weight:600; font-size:.95rem; } .cy-box .month-step { margin:9px 0; } .cy-box p { margin:0; text-align:left; color:var(--ink); } .cy-box label { display:flex; align-items:center; gap:10px; min-height:44px; margin:6px 0 0; font-size:.86rem; font-weight:400; color:var(--ink); } .cy-box input[type=checkbox] { width:22px; height:22px; flex:none; accent-color:var(--amber-500); }
+.cy-hist { margin-top:8px; font-size:.82rem; line-height:1.6; color:var(--ink-2); text-align:left; }
+.co-list { display:flex; flex-direction:column; gap:9px; margin:14px 0 4px; } .co-it { display:flex; align-items:center; gap:10px; padding:9px 8px 9px 4px; border-radius:18px; background:var(--bg-elev); border:1px solid var(--line); text-align:left; } .co-it.drag { position:relative; z-index:2; box-shadow:0 12px 26px -10px rgba(150,70,0,.45); border-color:var(--amber-500); } .co-g { flex:none; width:40px; height:48px; display:grid; place-items:center; color:var(--ink-3); touch-action:none; cursor:grab; } .co-n { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:.82rem; font-weight:600; background:var(--bg-sunken); color:var(--ink-2); } .co-it .nm { flex:1; min-width:0; font-weight:600; font-size:.95rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .co-it .icon-btn { flex:none; width:44px; height:44px; } .co-it .icon-btn:disabled { opacity:.3; }
+/* v6.0 หน้าบัตรใหม่ */
+#page5 .cc-hero { text-align:center; } #page5 .cc-hero .value { font-size:clamp(2rem,10.5vw,2.6rem); } #page5 .cc-hero .sub b { font-weight:600; font-variant-numeric:tabular-nums; } #page5 .cc-hero .sub + .sub { margin-top:3px; font-size:.86rem; color:var(--hi); } #page5 .month-step .icon-btn { border-radius:50%; } #page5 #msCards .ms-label { background:transparent; }
+.cv-mix { display:flex; gap:3px; height:12px; margin-top:14px; } .cv-mix i { min-width:7px; border-radius:3px; background:var(--cc); box-shadow:inset 0 0 0 1px rgba(255,255,255,.25); } .cv-mix i:first-child { border-radius:9px 3px 3px 9px; } .cv-mix i:last-child { border-radius:3px 9px 9px 3px; } .cv-mix i:only-child { border-radius:9px; }
+.cv-hd { display:flex; align-items:center; gap:8px; padding:16px 16px 12px; } .cv-hd h3 { margin:0 auto 0 0; font-size:1.02rem; font-weight:600; min-width:0; } .cv-hd .icon-btn { width:42px; height:42px; border-radius:14px; flex:none; } .cv-pl { min-height:42px; padding:0 14px; border:0; border-radius:14px; display:inline-flex; align-items:center; gap:6px; background:var(--bg-sunken); color:var(--ink); font:inherit; font-size:.88rem; font-weight:600; flex:none; }
+.cv-box { padding:0 16px 16px; } .cv-box button { font:inherit; } .cv-face { color:var(--cc-ink,#fff); background:radial-gradient(90% 120% at 100% 0,rgba(255,255,255,.2) 0,transparent 55%),linear-gradient(145deg,var(--cc),color-mix(in srgb,var(--cc) 62%,#000)); }
+/* A กระเป๋าบัตร */
+.cv-strip { display:flex; align-items:center; gap:10px; width:100%; min-height:72px; padding:0 18px 22px; margin-bottom:-22px; border:0; border-radius:22px; text-align:left; box-shadow:0 -6px 16px -10px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.22); } .cv-strip .cc-chip, .cv-big .cc-chip { width:28px; height:20px; border-radius:5px; flex:none; } .cv-strip .cc-chip::after { inset:6px 0; } .cv-strip .nm { flex:1; min-width:0; font-weight:600; font-size:.95rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .cv-strip .am { font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; } .cv-strip:active { filter:brightness(1.08); }
+.cv-big { position:relative; min-height:196px; border-radius:22px; padding:14px 12px 16px 18px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; box-shadow:0 -8px 22px -10px rgba(0,0,0,.45), 0 16px 28px -18px color-mix(in srgb,var(--cc) 85%,#000), inset 0 1px 0 rgba(255,255,255,.22); animation:cvIn .28s ease-out; } @keyframes cvIn { from { transform:translateY(14px); opacity:.6; } } @media (prefers-reduced-motion:reduce) { .cv-big { animation:none; } } .cv-big .top { display:flex; align-items:center; gap:8px; } .cv-big .cc-chip { width:34px; height:25px; border-radius:6px; margin-right:2px; } .cv-big .cc-chip::after { inset:8px 0; } .cv-big .top b { flex:1; min-width:0; font-weight:600; font-size:1.02rem; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .cv-big .top b small { display:block; font-weight:400; font-size:.78rem; opacity:.88; overflow:hidden; text-overflow:ellipsis; }
+.cv-big .st-pill, .cv-big .icon-btn { background:color-mix(in srgb,var(--cc-ink) 16%,transparent) !important; color:var(--cc-ink) !important; border-color:transparent !important; } .cv-big .icon-btn { width:44px; height:44px; flex:none; } .cv-big .am { font-size:clamp(1.7rem,8.6vw,2.1rem); font-weight:600; line-height:1.15; letter-spacing:-.02em; font-variant-numeric:tabular-nums; } .cv-big .md { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:8px; padding-right:4px; } .cv-big .icon-btn:only-child { margin:0; } .cv-big .top { min-height:44px; } .cv-big .s { font-size:.84rem; opacity:.92; } .cv-big .bar { height:7px; border-radius:9px; overflow:hidden; margin:0 6px 7px 0; background:color-mix(in srgb,var(--cc-ink) 28%,transparent); } .cv-big .bar i { display:block; height:100%; border-radius:9px; background:var(--cc-ink); } .cv-big .bar.over i { background:#FFD24D; } .cv-big .ft { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 12px; padding-right:6px; font-size:.82rem; opacity:.95; }
+/* C เห็นทุกบัตร */
+.cv-list { padding:0 8px 12px; display:flex; flex-direction:column; gap:2px; } .cv-row { display:flex; align-items:center; gap:12px; width:100%; padding:11px 10px; border:0; border-radius:20px; background:none; color:var(--ink); text-align:left; } .cv-row.sel { background:var(--bg-sunken); box-shadow:inset 0 0 0 2px var(--ac-d); } .cv-row .ic { width:56px; height:38px; border-radius:10px; flex:none; padding:8px; } .cv-row .ic .cc-chip { width:15px; height:11px; border-radius:3px; } .cv-row .ic .cc-chip::after { display:none; } .cv-row .bd { flex:1; min-width:0; } .cv-row .l1 { display:flex; gap:8px; font-weight:600; font-size:.96rem; } .cv-row .l1 span:first-child { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .cv-row .l1 span:last-child { font-variant-numeric:tabular-nums; } .cv-row .bar { height:6px; border-radius:9px; overflow:hidden; background:var(--line); margin:6px 0 4px; } .cv-row .bar i { display:block; height:100%; border-radius:9px; background:color-mix(in srgb,var(--cc) 88%,var(--ink)); } .cv-row .bar.over i { background:var(--danger); } .cv-row small { display:block; font-size:.8rem; line-height:1.4; color:var(--ink-2); }
+.cv-add { display:flex; align-items:center; justify-content:center; gap:7px; width:100%; min-height:48px; margin-top:12px; border:1.5px dashed var(--line); border-radius:18px; background:none; color:var(--ink-2); font-size:.9rem; font-weight:600; } .cv-list .cv-add { margin:8px 8px 4px; width:calc(100% - 16px); }
+#ccDetail { background:var(--bg-elev); } #ccDetail .cc-kpi > div, #ccDetail .icon-btn, #ccDetail .st-pill { background:var(--bg-sunken); } #ccDetail .st-pill.warn { background:var(--amber-50); } #ccDetail .st-pill.paid { background:var(--doe-bg); } #ccDetail .cc-head { padding-bottom:2px; } #ccDetail .cc-cycle { padding:0 16px; color:var(--ink-2); } #ccDetail .ct-badge.ok { padding:9px 14px; } #ccDetail .ct-badge.ok small { display:inline; margin-left:6px; } .cv-hist { margin:6px 16px 0; padding:14px 0 18px; border-top:1px solid var(--line-2); } .cv-hist b { font-weight:600; font-size:.92rem; } .cv-hist .cc-spark { padding:10px 0 0; } .cv-hist .cc-spark .b span { font-size:.76rem; color:var(--ink-2); }
+@media (prefers-color-scheme:dark) { .cv-row .bar i, #ccDetail .cc-spark .b.cur i { background:color-mix(in srgb,var(--cc) 62%,#fff); } .cv-row .bar.over i { background:var(--danger); } #ccDetail .cc-spark .b i { background:color-mix(in srgb,var(--cc) 40%,#8a7a6d); } #ccDetail .cc-spark .b.cur i { background:color-mix(in srgb,var(--cc) 62%,#fff); } }
+@media (max-width:350px) { .cv-pl span { display:none; } .cv-pl { padding:0 13px; } .cv-row .ic { width:46px; height:32px; } }
 </style>
 <script>
 /* โหมดสว่าง/มืด: เปิด/ปิดกฎ @media (prefers-color-scheme) ตามที่เลือก · ไม่เลือก = ตามเครื่อง */
@@ -2717,33 +2736,24 @@ var titanMode = (function () {
               <button class="icon-btn" onclick="stepCardMonth(1)" aria-label="เดือนถัดไป"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9.5 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
             <div class="cc-hero">
-              <div class="label" id="ccTotalLabel">💳 ยอดรูดรวมทุกบัตร</div>
+              <div class="label" id="ccTotalLabel">ยอดรูดรวม</div>
               <div class="value" id="ccTotalAll">฿0.00</div>
               <div class="sub" id="ccTotalSub">—</div>
+              <div class="sub">จ่ายจริง <b id="ccShareAll">฿0.00</b> · หารออก <b id="ccSplitAll">฿0.00</b></div>
             </div>
-            <div class="kpi-2">
-              <div>
-                <div class="label">💸 จ่ายจริง (หลังหาร)</div>
-                <div class="value tabular" style="color:var(--split)" id="ccShareAll">฿0.00</div>
-              </div>
-              <div>
-                <div class="label">🤝 ส่วนที่หารออก</div>
-                <div class="value tabular" style="color:var(--teal)" id="ccSplitAll">฿0.00</div>
-              </div>
-            </div>
+            <div class="cv-mix hidden" id="ccMix" aria-hidden="true"></div>
             <button type="button" class="ms-send tz-open hidden" id="chkBtn" onclick="openCheck()"><i class="tz-f s"></i><span id="chkLbl"></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
 
           <div class="card">
-            <div class="list-head">
-              <h3>บัตรของฉัน</h3>
-              <span class="count" id="ccCount">0</span>
-              <button class="icon-btn" style="margin-left:auto;" onclick="loadCards()" aria-label="รีเฟรช">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 11a8 8 0 10-1.7 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M20 4.5V11h-6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
+            <div class="cv-hd">
+              <h3>บัตรของฉัน <span class="hidden" id="ccCount">0</span></h3>
+              <button type="button" class="cv-pl" id="ccSortBtn" onclick="openCardOrder()" aria-label="เรียงลำดับบัตร"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4.5 7.5L8 4l3.5 3.5M16 20V4M12.5 16.5L16 20l3.5-3.5"/></svg><span>เรียง</span></button>
+              <button type="button" class="icon-btn" id="ccViewBtn" onclick="cvToggle()"></button>
+              <button type="button" class="icon-btn" onclick="loadCards()" aria-label="รีเฟรช"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 11a8 8 0 10-1.7 6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M20 4.5V11h-6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
             <div class="ro-note hidden" id="ccRO" style="margin:0 16px 12px;"></div>
-            <div class="cc-row" id="ccRow"></div>
+            <div id="ccRow"></div>
           </div>
         </div>
 
@@ -3446,7 +3456,7 @@ function chkDrop(i, b) {
 }
 /* ใบที่แนบเป็นของบิลเดือนไหน ดูจากวันที่ของรายการส่วนใหญ่ + วันตัดรอบของบัตร */
 function chkBillOf(cardId, rows) {
-  const card = cardById(cardId), n = {}; let best = '', t = 0; if (!card || !(card.cutDay > 0)) return '';
+  const card = cardById(cardId), n = {}; let best = '', t = 0; if (!cyAny(card)) return '';
   rows.filter(o => o.v > 0 && o.date).forEach(o => { const m = billMonthFor(card, o.date); if (m) { n[m] = (n[m] || 0) + 1; t++; } });
   Object.keys(n).forEach(m => { if (!best || n[m] > n[best]) best = m; });
   return t && n[best] > t / 2 ? best : '';
@@ -5854,25 +5864,38 @@ const hasOp = (s) => /\d\s*[+\-*/×÷x]\s*\d/.test(String(s || ''));
 /* ---------- วันตัดรอบ / วันครบกำหนด ---------- */
 const pad2 = (n) => String(n).padStart(2, '0');
 function daysIn(y, m) { return new Date(y, m, 0).getDate(); }   // m = 1..12
+/* วันตัดรอบ/ครบกำหนดของบัตรในบิลเดือน month (เปลี่ยนกลางทางได้ เดือนก่อนหน้าไม่กระทบ) */
+function cyAt(card, month) {
+  const o = { cut: (card && card.cutDay) || 0, due: (card && card.dueDay) || 0 };
+  ((card && card.cycles) || []).forEach((x, i) => { if (i === 0 || x[0] <= month) { o.cut = x[1]; o.due = x[2]; } });
+  return o;
+}
+const cyAny = card => !!card && (card.cutDay > 0 || (card.cycles || []).some(x => x[1] > 0));
+/* ช่วงวันที่รูดของบิลเดือน month เช่น 26 ธ.ค. – 20 ม.ค. (fake = ลองค่าที่กำลังแก้) */
+function cyRange(card, month, fake) {
+  const at = m => fake && m >= fake.from ? fake.cut : cyAt(card, m).cut, cut = at(month), prev = shiftMonth(month, -1), pc = at(prev);
+  const [y, m] = month.split('-').map(Number), [py, pm] = prev.split('-').map(Number), end = cut > 0 ? Math.min(cut, daysIn(y, m)) : daysIn(y, m), pe = pc > 0 ? Math.min(pc, daysIn(py, pm)) : daysIn(py, pm);
+  return `${pe >= daysIn(py, pm) ? '1 ' + TH_MONTH[m - 1] : (pe + 1) + ' ' + TH_MONTH[pm - 1]} – ${end} ${TH_MONTH[m - 1]}`;
+}
 /* เดือนบิลของการรูดวันที่ iso (yyyy-mm-dd): ไม่เกินวันตัดรอบ = เดือนนั้น / เกิน = เดือนถัดไป */
 function billMonthFor(card, iso) {
   const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return '';
   const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
   const ym = `${y}-${pad2(mo)}`;
-  if (!card || !card.cutDay) return ym;
-  return d <= Math.min(card.cutDay, daysIn(y, mo)) ? ym : shiftMonth(ym, 1);
+  const cut = cyAt(card, ym).cut; if (!card || !cut) return ym;
+  return d <= Math.min(cut, daysIn(y, mo)) ? ym : shiftMonth(ym, 1);
 }
 /* วันตัดรอบ + วันครบกำหนดของบิลเดือน month */
 function cycleOf(card, month) {
-  if (!card || (!card.cutDay && !card.dueDay)) return null;
+  const cy = cyAt(card, month); if (!card || (!cy.cut && !cy.due)) return null;
   const [y, m] = month.split('-').map(Number);
   const out = {};
-  if (card.cutDay) out.cut = { d: Math.min(card.cutDay, daysIn(y, m)), m: m, y: y };
-  if (card.dueDay) {
-    const dm = (!card.cutDay || card.dueDay <= card.cutDay) ? shiftMonth(month, 1) : month;
+  if (cy.cut) out.cut = { d: Math.min(cy.cut, daysIn(y, m)), m: m, y: y };
+  if (cy.due) {
+    const dm = (!cy.cut || cy.due <= cy.cut) ? shiftMonth(month, 1) : month;
     const [yy, mm] = dm.split('-').map(Number);
-    out.due = { d: Math.min(card.dueDay, daysIn(yy, mm)), m: mm, y: yy };
+    out.due = { d: Math.min(cy.due, daysIn(yy, mm)), m: mm, y: yy };
   }
   return out;
 }
@@ -5975,44 +5998,47 @@ function renderCardSummary() {
   $('ccSplitAll').innerText = '฿' + money(total - share);
   $('chkBtn').classList.toggle('hidden', cardRO() || !viewCards().length);
   $('chkLbl').textContent = 'ให้ Titan ตรวจบัตร ' + monthText(cardMonthVal());
-  $('ccTotalLabel').innerText = `💳 ยอดรูดรวมบัตรของ ${state.cardOwner}`;
-  $('ccTotalSub').innerText = list.length
-    ? `${list.length} รายการ จาก ${new Set(list.map(t => t.cardId)).size} บัตร · ${monthText(cardMonthVal())}`
-    : `ยังไม่มีรายการใน ${monthText(cardMonthVal())}`;
+  $('ccTotalLabel').innerText = 'ยอดรูดรวมบัตรของ ' + state.cardOwner;
+  $('ccTotalSub').innerText = list.length ? `${list.length} รายการ จาก ${new Set(list.map(t => t.cardId)).size} บัตร` : `ยังไม่มีรายการใน ${monthText(cardMonthVal())}`;
 }
 
+/* มุมมองบัตร: wallet = กระเป๋าบัตร · list = เห็นทุกบัตร (จำไว้ในเครื่องนี้) */
+const CV_KEY = 'titan.cardView';
+const cvMode = () => { try { return localStorage.getItem(CV_KEY) === 'list' ? 'list' : 'wallet'; } catch (_) { return state.cvMode || 'wallet'; } };
+function cvToggle() { const m = cvMode() === 'list' ? 'wallet' : 'list'; state.cvMode = m; try { localStorage.setItem(CV_KEY, m); } catch (_) {} renderCards(); }
+const CV_ICO = { list: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="5" height="4" rx="1.2"/><rect x="3.5" y="10" width="5" height="4" rx="1.2"/><rect x="3.5" y="15.500" width="5" height="4" rx="1.2"/><path d="M12 6.500h8.500M12 12h8.500M12 17.500h8.500"/></svg>',
+  wallet: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.500 3.500h11M5 7h14"/><rect x="3.500" y="10.500" width="17" height="10" rx="2.500"/><path d="M7 16.500h4"/></svg>' };
+const cvPill = (c, st, ro) => `<button type="button" class="st-pill ${st}" onclick="openCardStatusSheet()" ${ro ? 'disabled' : ''}>${st ? ST_LABEL[st] : (ro ? 'ยังไม่ระบุ' : ST_LABEL[''])}</button>`;
+const cvMore = (c, ro) => ro ? '' : `<button type="button" class="icon-btn" onclick="openCardForm('${esc(c.id)}')" aria-label="ตั้งค่าบัตร ${esc(c.name)}">${ICON_MORE}</button>`;
+function cvDates(c, month) { const o = cycleOf(c, month); if (!o) return ''; return [o.cut ? `รอบ ${cyRange(c, month)}` : '', o.due ? `ครบกำหนด ${o.due.d} ${TH_MONTH[o.due.m - 1]}` : ''].filter(Boolean).join(' · '); }
 function renderCardRow() {
-  const vc = viewCards(), ro = cardRO();
+  const vc = viewCards(), ro = cardRO(), mode = cvMode(), month = cardMonthVal(), host = $('ccRow'), next = mode === 'list' ? 'wallet' : 'list';
   $('ccCount').innerText = vc.length;
   $('ccRO').classList.toggle('hidden', !ro);
   $('ccRO').innerText = READONLY_NOTE(state.cardOwner);
-  $('ccRow').classList.toggle('has-sel', vc.length > 1);
-  $('ccRow').innerHTML = vc.map(c => {
-    const s = cardSums(c.id);
-    const st = state.cardStatus[c.id] || '';
-    let bar = '';
-    if (c.limit > 0) {
-      const over = s.total > c.limit;
-      bar = `<div class="bar ${over ? 'over' : ''}"><i style="width:${Math.min(100, s.total / c.limit * 100).toFixed(1)}%"></i></div>`;
-    }
-    return `<button type="button" class="cc-tile ${c.id === state.cardSel ? 'sel' : ''}" style="${ccStyle(c.color)}" onclick="selectCard('${esc(c.id)}')" aria-label="${esc(c.name)}">
-      <div class="cc-face">
-        <div class="top"><span class="cc-chip"></span><span class="st">${ST_EMOJI[st] || ''}</span></div>
-        <div class="amt">฿${moneyS(s.total)}</div>
-        <div class="nm">${esc(c.name)}${c.note ? ' · ' + esc(c.note) : ''}</div>
-        ${bar}
-      </div>
-    </button>`;
-  }).join('') + (ro ? (vc.length ? '' : `<div class="muted" style="padding:10px 0;">${esc(state.cardOwner)} ยังไม่มีบัตร</div>`)
-    : `<button type="button" class="cc-add" onclick="openCardForm()">${ICON_PLUS}เพิ่มบัตร</button>`);
+  $('ccSortBtn').classList.toggle('hidden', ro || vc.length < 2);
+  const vb = $('ccViewBtn'); vb.classList.toggle('hidden', !vc.length); vb.innerHTML = CV_ICO[next]; vb.setAttribute('aria-label', next === 'list' ? 'เปลี่ยนเป็นแบบเห็นทุกบัตร' : 'เปลี่ยนเป็นแบบกระเป๋าบัตร'); vb.title = vb.getAttribute('aria-label');
+  const tot = vc.map(c => ({ c: c, t: cardSums(c.id).total })).filter(x => x.t > 0), mix = $('ccMix'); mix.classList.toggle('hidden', mode !== 'list' || !tot.length); mix.innerHTML = tot.map(x => `<i style="${ccStyle(x.c.color)};flex:${x.t}"></i>`).join('');
+  const add = ro ? '' : `<button type="button" class="cv-add" onclick="openCardForm()">${ICON_PLUS} เพิ่มบัตร</button>`, bar = (c, s) => c.limit > 0 ? `<div class="bar ${s.total > c.limit ? 'over' : ''}"><i style="width:${Math.max(0, Math.min(100, s.total / c.limit * 100)).toFixed(1)}%"></i></div>` : '';
+  const lim = (c, s) => !(c.limit > 0) ? '' : s.total > c.limit ? `เกินลิมิต ${moneyS(s.total - c.limit)}` : `เหลือ ${moneyS(c.limit - s.total)}`;
+  if (!vc.length) { host.className = 'cv-box'; host.innerHTML = ro ? `<div class="muted" style="padding:10px 0;">${esc(state.cardOwner)} ยังไม่มีบัตร</div>` : add; return; }
+  if (mode === 'list') {
+    host.className = 'cv-list';
+    host.innerHTML = vc.map(c => { const s = cardSums(c.id), st = state.cardStatus[c.id] || '', cy = cycleOf(c, month), sel = c.id === state.cardSel;
+      return `<button type="button" class="cv-row ${sel ? 'sel' : ''}" style="${ccStyle(c.color)}" onclick="selectCard('${esc(c.id)}')" aria-pressed="${sel}"><span class="ic cv-face"><span class="cc-chip" style="display:block;"></span></span><span class="bd"><span class="l1"><span>${esc(c.name)}</span><span>฿${money(s.total)}</span></span>${bar(c, s)}<small>${esc([ST_EMOJI[st] ? ST_LABEL[st] : '', s.n ? lim(c, s) || s.n + ' รายการ' : 'ยังไม่มีรายการ', cy && cy.cut ? `ตัดรอบ ${cy.cut.d} ${TH_MONTH[cy.cut.m - 1]}` : ''].filter(Boolean).join(' · '))}</small></span></button>`; }).join('') + add;
+    return;
+  }
+  host.className = 'cv-box'; const cur = vc.find(c => c.id === state.cardSel) || vc[0], s = cardSums(cur.id), st = state.cardStatus[cur.id] || '', cyc = cvDates(cur, month), out = r2(s.total - s.share);
+  host.innerHTML = vc.filter(c => c !== cur).map(c => `<button type="button" class="cv-strip cv-face" style="${ccStyle(c.color)}" onclick="selectCard('${esc(c.id)}')" aria-label="เปิดบัตร ${esc(c.name)}"><span class="cc-chip"></span><span class="nm">${esc(c.name)}</span>${ST_EMOJI[state.cardStatus[c.id]] || ''}<span class="am">฿${money(cardSums(c.id).total)}</span></button>`).join('') +
+    `<div class="cv-big cv-face" style="${ccStyle(cur.color)}"><div class="top"><span class="cc-chip"></span><b>${esc(cur.name)}${cur.note ? `<small>${esc(cur.note)}</small>` : ''}</b>${cvMore(cur, ro)}</div>
+      <div class="md"><div><div class="am">฿${money(s.total)}</div><div class="s">${out > 0.004 ? `จ่ายจริง ${money(s.share)} · หารออก ${money(out)}` : `${s.n} รายการ · ไม่มีรายการหาร`}</div></div>${cvPill(cur, st, ro)}</div>
+      <div>${bar(cur, s)}<div class="ft"><span>${cur.limit > 0 ? `ลิมิต ${moneyS(cur.limit)} ${lim(cur, s)}` : 'ไม่ได้ตั้งลิมิต'}</span><span>${esc(cyc)}</span></div></div></div>` + add;
 }
 
 function selectCard(id) {
-  state.cardSel = id;
+  const same = state.cardSel === id; state.cardSel = id;
   renderCardRow(); renderCardDetail();
-  if (window.matchMedia('(max-width: 1023px)').matches) {
-    $('ccDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+  if (cvMode() === 'list' && (same || window.matchMedia('(max-width: 1023px)').matches)) $('ccDetail').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function itemsHTML(items) {
@@ -6083,17 +6109,7 @@ function renderCardDetail() {
   const list = cardTxOf(c.id);
   const s = cardSums(c.id);
   const st = state.cardStatus[c.id] || '';
-  const cyc = cycleText(c, month);
-
-  let limit = '';
-  if (c.limit > 0) {
-    const over = s.total > c.limit;
-    limit = `<div class="cc-limit">
-      <div class="row"><span>ลิมิตที่ตั้งไว้ <b>฿${moneyS(c.limit)}</b></span>
-        <span class="${over ? 'over' : ''}">${over ? `เกินลิมิต ฿${moneyS(s.total - c.limit)}` : `เหลือ ฿${moneyS(c.limit - s.total)}`}</span></div>
-      <div class="track"><i style="width:${Math.min(100, s.total / c.limit * 100).toFixed(1)}%; background:${over ? 'var(--danger)' : 'var(--cc)'}"></i></div>
-    </div>`;
-  }
+  const list1 = cvMode() === 'list', cyc = cvDates(c, month);
 
   // ย้อนหลัง 6 เดือน
   const months = [-5, -4, -3, -2, -1, 0].map(d => shiftMonth(month, d));
@@ -6110,20 +6126,13 @@ function renderCardDetail() {
       <button class="btn btn-amber btn-sm" onclick="carryInstallments()">ยกมาเดือนนี้</button></div>` : '';
 
   host.innerHTML = `
-    <div class="cc-head">
-      <span class="cc-ico"></span>
-      <div class="t"><b>${esc(c.name)}</b><span>${c.note ? esc(c.note) + ' · ' : ''}${esc(monthText(month))}${ro ? ' · ของ ' + esc(c.owner) : ''}</span></div>
-      <button class="st-pill ${st}" onclick="openCardStatusSheet()" ${ro ? 'disabled' : ''}>${st ? ST_LABEL[st] : (ro ? 'ยังไม่ระบุสถานะ' : ST_LABEL[''])}</button>
-      ${ro ? '' : `<button class="icon-btn" onclick="openCardForm('${esc(c.id)}')" aria-label="ตั้งค่าบัตร">${ICON_MORE}</button>`}
-    </div>
+    ${list1 ? `<div class="cc-head"><div class="t"><b>${esc(c.name)}</b>${c.note ? `<span>${esc(c.note)}</span>` : ''}</div>${cvPill(c, st, ro)}${cvMore(c, ro)}</div>
     ${cyc ? `<div class="cc-cycle">${esc(cyc)}</div>` : ''}
-    ${limit}
     <div class="cc-kpi">
       <div><div class="label">ยอดรูด</div><div class="value">฿${money(s.total)}</div><div class="hint">${s.n} รายการ</div></div>
       <div><div class="label">จ่ายจริง (หลังหาร)</div><div class="value" style="color:var(--split)">฿${money(s.share)}</div>
         <div class="hint">${s.total - s.share > 0.004 ? 'หารออก ฿' + money(s.total - s.share) : 'ไม่มีรายการหาร'}</div></div>
-    </div>
-    ${spark}
+    </div>` : ''}
     ${ro ? '' : ctUntagBadgeHTML(month)}
     ${carryHTML}
     ${ro ? '' : `<div class="cc-actions">
@@ -6133,7 +6142,8 @@ function renderCardDetail() {
     <div class="cc-list-head"><b>รายการ</b><span class="count">${s.n}</span>
       ${s.n ? `<span style="margin-left:auto">เช็กแล้ว ${s.checked}/${s.n}</span>` : ''}</div>
     <div id="ccList">${list.length ? list.map(t => ccTxRow(t, ro)).join('')
-      : `<div class="empty" style="padding:26px 20px 34px;"><p>ยังไม่มีรายการของบัตรนี้ใน ${esc(monthText(month))}</p></div>`}</div>`;
+      : `<div class="empty" style="padding:26px 20px 34px;"><p>ยังไม่มีรายการของบัตรนี้ใน ${esc(monthText(month))}</p></div>`}</div>
+    ${spark ? `<div class="cv-hist"><b>ย้อนหลัง 6 เดือน</b>${spark}</div>` : ''}`;
 }
 
 function toggleCardCheck(rowId) {
@@ -6484,7 +6494,7 @@ function ccRenderMonth() {
   $('ccFormMonth').innerHTML = 'บิล ' + monthLabelHTML(ccForm.month);
   const card = cardById(ccForm.cardId), dateIso = $('ccDate') ? $('ccDate').value : '';
   const iso = dateIso || (ccForm.autoToday ? todayISO() : '');   // ไม่ได้ใส่วันที่ = รูดวันนี้ (เมื่อดูบิลเดือนนี้)
-  const auto = billMonthFor(card, iso), cut = card && card.cutDay;
+  const auto = billMonthFor(card, iso), cut = card && cyAt(card, iso ? iso.slice(0, 7) : ccForm.month).cut;
   const pill = (t, warn) => `<span class="cc-hint${warn ? ' warn' : ''}">${t}</span>`;
   let hint = '';
   if (iso && auto && auto !== ccForm.month) hint = pill(`ℹ️ ตามวันตัดรอบควรเป็นบิล ${monthText(auto)}`, true);
@@ -6660,6 +6670,8 @@ function openCardForm(id) {
   const c = id ? cardById(id) : null;
   if (c && c.owner !== state.me) return;
   ccCardForm = { id: c ? c.id : '', color: c ? ccColor(c.color) : CC_COLORS[0] };
+  const cy0 = c ? cyAt(c, cardMonthVal()) : { cut: 0, due: 0 }; ccCardForm.cy0 = cy0;
+  if (c) { const nb = billMonthFor(c, todayISO()); ccCardForm.from = cardMonthVal() > nb ? cardMonthVal() : nb; }
   const back = openSheet(`
     <h4>${c ? 'ตั้งค่าบัตร' : 'เพิ่มบัตรใหม่'}</h4>
     <div class="sub-h">${c ? '' : 'บัตรนี้จะเป็นของ ' + esc(state.me) + ' · '}เลือกสีให้จำง่าย — ใช้ทั้งในหน้าและไอคอนบัตร</div>
@@ -6684,10 +6696,11 @@ function openCardForm(id) {
     </div>
     <div class="grid-2" style="margin-top:14px;">
       <div class="field" style="margin:0;"><label>วันตัดรอบ (1–31)</label>
-        <input type="number" inputmode="numeric" min="1" max="31" id="ccCardCut" placeholder="—" value="${c && c.cutDay ? c.cutDay : ''}"></div>
+        <input type="number" inputmode="numeric" min="1" max="31" id="ccCardCut" placeholder="—" value="${cy0.cut || ''}" oninput="ccCyDraw()"></div>
       <div class="field" style="margin:0;"><label>วันครบกำหนดจ่าย</label>
-        <input type="number" inputmode="numeric" min="1" max="31" id="ccCardDue" placeholder="—" value="${c && c.dueDay ? c.dueDay : ''}"></div>
+        <input type="number" inputmode="numeric" min="1" max="31" id="ccCardDue" placeholder="—" value="${cy0.due || ''}" oninput="ccCyDraw()"></div>
     </div>
+    <div id="ccCyBox"></div>
     <p class="muted" style="margin-top:7px;font-size:.76rem;text-align:left;">รูดไม่เกินวันตัดรอบ = บิลเดือนนั้น · เกินวันตัดรอบ = บิลเดือนถัดไป · เว้นว่างได้</p>
     <div class="field" style="margin-top:14px;">
       <label>ลิมิตที่ตั้งไว้ต่อเดือน (ไม่บังคับ)</label>
@@ -6705,6 +6718,20 @@ function openCardForm(id) {
   });
   ccRenderSwatches();
   ccCardPreview();
+  ccCyDraw();
+}
+/* เปลี่ยนวันตัดรอบ: เลือกว่าเริ่มใช้ตั้งแต่บิลเดือนไหน (เดือนก่อนหน้าคงเดิม) */
+function ccCyDay(id) { const n = Math.round(Number($(id).value)); return n >= 1 && n <= 31 ? n : 0; }
+function ccCyChanged() { const z = ccCardForm.cy0; return ccCyDay('ccCardCut') !== z.cut || ccCyDay('ccCardDue') !== z.due; }
+function ccCyStep(d) { ccCardForm.from = shiftMonth(ccCardForm.from, d); ccCyDraw(); }
+function ccCyDraw() {
+  const host = $('ccCyBox'), c = ccCardForm.id ? cardById(ccCardForm.id) : null; if (!host || !c) return;
+  const hist = (c.cycles || []).length > 1 ? `<div class="cy-hist">${c.cycles.map((x, i) => `${i ? 'ตั้งแต่บิล ' + esc(monthText(x[0])) : 'ก่อนหน้านั้น'} · ${x[1] ? 'ตัดรอบวันที่ ' + x[1] : 'ไม่ได้ตั้งวันตัด'}${x[2] ? ' · ครบกำหนดวันที่ ' + x[2] : ''}`).reverse().join('<br>')}</div>` : '';
+  if (!ccCyChanged() || !(cyAny(c) || c.dueDay)) { host.innerHTML = hist; return; }
+  const all = ccCardForm.all, from = ccCardForm.from, cut = ccCyDay('ccCardCut');
+  host.innerHTML = `<div class="cy-box"><b>เริ่มใช้ตั้งแต่บิลเดือนไหน</b>${all ? '' : `<div class="month-step sm"><button type="button" class="icon-btn" onclick="ccCyStep(-1)" aria-label="เดือนก่อน"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14.5 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="ms-label"><span>${esc(monthText(from))}</span></span><button type="button" class="icon-btn" onclick="ccCyStep(1)" aria-label="เดือนถัดไป"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9.5 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <p>บิล ${esc(monthText(from))} = รูดวันที่ <b style="font-weight:600;">${esc(cyRange(c, from, { from: from, cut: cut }))}</b><br>เดือนก่อนหน้าไม่เปลี่ยน เดือนถัดไปใช้ค่านี้ตลอด</p>`}
+    <label><input type="checkbox" id="ccCyAll" ${all ? 'checked' : ''} onchange="ccCardForm.all=this.checked;ccCyDraw()"><span>แก้ย้อนหลังทุกเดือนด้วย (ใช้เมื่อใส่ผิดมาตั้งแต่แรก)</span></label></div>`;
 }
 function ccRenderSwatches() {
   const cur = ccCardForm.color.toLowerCase();
@@ -6731,6 +6758,9 @@ function saveCardForm() {
   const day = (v) => { const n = Math.round(Number(v)); return n >= 1 && n <= 31 ? n : 0; };
   const cut = $('ccCardCut').value, due = $('ccCardDue').value;
   if ((cut && !day(cut)) || (due && !day(due))) { toast('วันตัดรอบ / วันครบกำหนด ต้องเป็น 1–31', 'err'); return; }
+  const cur = ccCardForm.id ? cardById(ccCardForm.id) : null, chg = !!cur && ccCyChanged(), had = cur && (cyAny(cur) || cur.dueDay);
+  if (chg && had && !IS_GAS && srvVer < 60) { toast('ต้องวาง Code.gs เวอร์ชันใหม่ใน Apps Script ก่อน ถึงจะเปลี่ยนวันตัดรอบแบบไม่ย้อนหลังได้', 'err'); return; }
+  const cyc = !cur ? { cutDay: day(cut), dueDay: day(due) } : chg ? { cutDay: day(cut), dueDay: day(due), from: had && !ccCardForm.all ? ccCardForm.from : 'all' } : { cutDay: cur.cutDay, dueDay: cur.dueDay };
   const btn = $('ccCardSave');
   btn.disabled = true;
   RUN()
@@ -6743,9 +6773,48 @@ function saveCardForm() {
       loadCards();
     })
     .withFailureHandler(function (err) { btn.disabled = false; toast('บันทึกไม่สำเร็จ: ' + err.message, 'err'); })
-    .saveCard({ id: ccCardForm.id, name: name, note: $('ccCardNote').value.trim(), color: ccCardForm.color,
-                limit: num($('ccCardLimit').value), cutDay: day(cut), dueDay: day(due), active: true });
+    .saveCard(Object.assign({ id: ccCardForm.id, name: name, note: $('ccCardNote').value.trim(), color: ccCardForm.color,
+                limit: num($('ccCardLimit').value), active: true }, cyc));
 }
+/* ---------- เรียงลำดับบัตร: ลากที่จุดจับ หรือแตะลูกศรขึ้น/ลง ---------- */
+let co = null;
+function openCardOrder() {
+  const cards = myCards(); if (cardRO() || cards.length < 2) return;
+  co = { ids: cards.map(c => c.id), busy: false };
+  co.back = openSheet(`<h4>เรียงลำดับบัตร</h4><div class="sub-h">ลากที่จุดจับ หรือแตะลูกศร</div><div class="co-list" id="coList"></div>
+    <div class="acts" style="margin-top:12px;"><button class="btn btn-amber" id="coSave" onclick="coSave()">บันทึกลำดับ</button><button class="btn btn-quiet" onclick="closeSheet(co.back)">ยกเลิก</button></div>`, 'pay-sheet');
+  coDraw();
+  $('coList').addEventListener('pointerdown', coDown);
+}
+function coDraw() {
+  const arr = (d, i, off) => `<button type="button" class="icon-btn" onclick="coMove(${i},${d})" ${off ? 'disabled' : ''} aria-label="${d < 0 ? 'เลื่อนขึ้น' : 'เลื่อนลง'}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="${d < 0 ? 'M6 14.5l6-6 6 6' : 'M6 9.5l6 6 6-6'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  $('coList').innerHTML = co.ids.map((id, i) => { const c = cardById(id) || { name: '', color: '#888888' }; return `<div class="co-it" data-id="${esc(id)}" style="${ccStyle(c.color)}"><span class="co-g" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg></span><span class="co-n">${i + 1}</span><span class="cc-ico sm"></span><span class="nm">${esc(c.name)}</span>${arr(-1, i, i === 0)}${arr(1, i, i === co.ids.length - 1)}</div>`; }).join('');
+}
+function coMove(i, d) { const j = i + d; if (co.busy || j < 0 || j >= co.ids.length) return; [co.ids[i], co.ids[j]] = [co.ids[j], co.ids[i]]; coDraw(); }
+function coDown(e) {
+  const g = e.target.closest('.co-g'); if (!g || co.busy) return; e.preventDefault();
+  const el = g.closest('.co-it'), list = $('coList'); let y0 = e.clientY; el.classList.add('drag'); try { g.setPointerCapture(e.pointerId); } catch (_) {}
+  const move = ev => {
+    if (ev.pointerId !== e.pointerId) return; let dy = ev.clientY - y0; el.style.transform = `translateY(${dy}px)`;
+    for (;;) {
+      const nb = dy > 0 ? el.nextElementSibling : el.previousElementSibling; if (!nb) break; const h = nb.offsetHeight + 9; if (Math.abs(dy) < h / 2) break;
+      const s = Math.sign(dy); list.insertBefore(nb, s > 0 ? el : el.nextSibling); y0 += s * h; dy -= s * h; el.style.transform = `translateY(${dy}px)`;
+      [...list.children].forEach((n, k) => { n.querySelector('.co-n').textContent = k + 1; });
+    }
+  };
+  const up = ev => { if (ev.pointerId !== e.pointerId) return; ['pointermove', 'pointerup', 'pointercancel'].forEach(t => window.removeEventListener(t, t === 'pointermove' ? move : up)); co.ids = [...list.children].map(n => n.dataset.id); coDraw(); };
+  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+}
+function coSave() {
+  if (co.busy) return; const b = $('coSave'), end = msg => { co.busy = false; b.disabled = false; b.textContent = 'บันทึกลำดับ'; toast(payErr(msg), 'err'); };
+  co.busy = true; b.disabled = true; b.innerHTML = '<span class="spin"></span> กำลังบันทึก…';
+  RUN().withSuccessHandler(r => {
+    if (!r || r.success === false) { end(r && r.message); return; }
+    const pos = id => { const k = r.ids.indexOf(id); return k < 0 ? 999 : k; }; state.cards.sort((x, y) => pos(x.id) - pos(y.id));
+    closeSheet(co.back); toast(r.message, 'ok'); renderCards();
+  }).withFailureHandler(e => end(e.message)).saveCardOrder(co.ids);
+}
+
 function deleteCardConfirm(id) {
   const c = cardById(id);
   if (!c) return;
@@ -6884,9 +6953,10 @@ function renderExCardOut() {
   const r = exCardShare(c.owner, $('exTotal').value, $('exDoe').value, $('exPink').value);
   const m = $('exCardMonth').value || exDateMonth();
   const auto = billMonthFor(c, $('exDate').value) || exDateMonth();
+  const cutD = cyAt(c, exDateMonth()).cut;
   let info = '';
-  if (m !== auto) info = `<br><span class="warn">ℹ️ ${c.cutDay ? `ตามวันตัดรอบ (${c.cutDay}) ควรเป็นบิล ${esc(monthText(auto))}` : 'ลงบิลคนละเดือนกับวันที่จ่าย'}</span>`;
-  else if (c.cutDay && auto !== exDateMonth()) info = `<br><span class="warn">✂️ รูดหลังวันตัดรอบ (${c.cutDay}) จึงลงบิลเดือนถัดไป</span>`;
+  if (m !== auto) info = `<br><span class="warn">ℹ️ ${cutD ? `ตามวันตัดรอบ (${cutD}) ควรเป็นบิล ${esc(monthText(auto))}` : 'ลงบิลคนละเดือนกับวันที่จ่าย'}</span>`;
+  else if (cutD && auto !== exDateMonth()) info = `<br><span class="warn">✂️ รูดหลังวันตัดรอบ (${cutD}) จึงลงบิลเดือนถัดไป</span>`;
   const cyc = cycleText(c, m);
   out.innerHTML = r.total > 0
     ? `ลง <b>${esc(c.name)}</b> · บิล <b>${esc(monthText(m))}</b><br>
@@ -8402,7 +8472,7 @@ function trShowEv(month) {
   const d = tr.d; if (!d) return;
   const ev = (d.events || []).filter(e => e.month === month);
   const back = openSheet(`<h4>📌 ${rvMonthName(month)}</h4><div class="sub-h">${ev.length} เหตุการณ์ · จดไว้ในหน้าสรุปเดือน</div>
-    ${ev.map(e => { const c = e.catId ? d.cats.find(x => x.id === e.catId) : null; return `<div class="tr-ev big"><span>${rvEvIcon(e.type)}</span><div class="m"><b>${esc(e.title)}</b><small>${[(RV_EV_TYPES.find(t => t[0] === e.type) || [])[2], c ? (c.icon || '') + ' ' + c.name : ''].filter(Boolean).join(' · ')}</small>${e.note ? `<small>${esc(e.note)}</small>` : ''}</div>${e.amount !== null && e.amount !== undefined ? `<b class="a">${rvB(e.amount)}</b>` : ''}</div>`; }).join('')}
+    ${ev.map(e => { const c = e.catId ? d.cats.find(x => x.id === e.catId) : null; return `<div class="tr-ev big"><span>${rvEvIcon(e.type)}</span><div class="m"><b>${esc(e.title)}</b><small>${esc([(RV_EV_TYPES.find(t => t[0] === e.type) || [])[2], c ? (c.icon || '') + ' ' + c.name : ''].filter(Boolean).join(' · '))}</small>${e.note ? `<small>${esc(e.note)}</small>` : ''}</div>${e.amount !== null && e.amount !== undefined ? `<b class="a">${rvB(e.amount)}</b>` : ''}</div>`; }).join('')}
     <div class="acts" style="margin-top:14px;"><button type="button" class="btn btn-amber" id="trGo">เปิดเดือนนี้ในสรุปเดือน</button></div>`);
   back.addEventListener('click', e => { if (e.target.closest('#trGo')) { closeSheet(back); trOpenReview(month, ''); } });
 }
@@ -8540,8 +8610,8 @@ function prefetchPages() {
    - ไฟล์เดียวกันใช้ได้ทั้งใน Apps Script (google.script.run) และบน GitHub (เรียกหลังบ้านผ่าน doPost)
    - เข้าสู่ระบบด้วย Google → หลังบ้านตรวจกับ Google + เช็กอีเมลใน USERS → ได้เซสชัน 90 วัน (จำไว้ในเครื่อง)
    ============================================================ */
-const APP_VERSION = '5.9.0';
-const APP_NOTE = 'หน้าบัญชีใหม่ บัตรสมาชิก Titan';
+const APP_VERSION = '6.0.0';
+const APP_NOTE = 'หน้าบัตรใหม่ เรียงบัตรได้ และเปลี่ยนวันตัดรอบแบบไม่ย้อนหลัง';
 const API_URL = 'https://script.google.com/macros/s/AKfycbw4z96Q9C6W16o_bqyQvCQDGS5zMUO0SDi92Il2j-mM2eEJJsGOjs6UYCX7MJGLpqDZ/exec';   // ลิงก์ /exec ของ Deployment "Titan app (GitHub)"
 const GOOGLE_CLIENT_ID = '473298709144-nfs9utf24dmoruofuf83gg2ou05cvtfv.apps.googleusercontent.com';
 const IS_GAS = !!(typeof google !== 'undefined' && google.script && google.script.run);
