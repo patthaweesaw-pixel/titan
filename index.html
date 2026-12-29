@@ -2075,6 +2075,7 @@ input[type=checkbox] { accent-color:var(--amber-500); }
 .bo-n input + input, .bo-n div:not(.hidden) + input { margin-top:8px; } .bo-2 { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-top:10px; } .bo-2 label { position:relative; display:flex; align-items:center; min-height:62px; margin:0; padding:0 15px; border-radius:20px; background:var(--bg-sunken); color:var(--ink); font-size:.92rem; font-weight:400; } .bo-2 .a { gap:6px; font-size:1.75rem; font-weight:700; } .bo-2 .a span { color:var(--ink-2); } .bo-2 .a input { flex:1; width:100%; min-width:0; min-height:58px; padding:0; border:0 !important; background:none !important; box-shadow:none !important; outline:none; font:inherit; font-size:1.75rem !important; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; -moz-appearance:textfield; } .bo-2 .a input::-webkit-outer-spin-button, .bo-2 .a input::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; } .bo-2 .a:focus-within { box-shadow:inset 0 0 0 2px var(--ac-d); } .bo-2 .d input { position:absolute; inset:0; width:100%; height:100%; min-height:0; opacity:0; } .bo-s { margin-top:12px; min-height:58px; border-radius:20px; font-size:1.06rem; }
 .wait-b { display:inline-flex; align-items:center; min-height:44px; padding:0 15px; border-radius:99px; background:linear-gradient(160deg,var(--g1),var(--g2)); color:var(--gi); font-weight:600; font-size:.88rem; white-space:nowrap; } .tx-note.wait-n { color:var(--amber-700); font-weight:600; } .hr-g .wait .ic { box-shadow:0 0 0 2.5px var(--ac-d); } .hr-g .wait .am { padding:2px 10px; border-radius:99px; background:linear-gradient(160deg,var(--g1),var(--g2)); color:var(--gi); }
 .tx.soon { cursor:default; } .tx.soon .tx-date { font-size:1.25rem; } .tx.soon .tx-amt { color:var(--ink-2); } .up-n { padding:2px 16px 8px; font-size:.82rem; color:var(--ink-2); }
+.bo-t i .av { width:46px; height:46px; margin:0; box-shadow:none; } .bo-2.in .a, .bo-2.in .a span, .bo-2.in .a input { color:var(--doe); }
 </style>
 <script>
 /* โหมดสว่าง/มืด: เปิด/ปิดกฎ @media (prefers-color-scheme) ตามที่เลือก · ไม่เลือก = ตามเครื่อง */
@@ -2434,25 +2435,13 @@ var titanMode = (function () {
 
             <!-- income -->
             <div class="card-pad" id="budgetFormIn">
-              <div class="field" style="margin:0;">
-                <label>รายการ</label>
-                <input type="text" id="bItemIn" placeholder="เช่น เงินเดือน, โบนัส" enterkeyhint="done">
-              </div>
-              <div class="field">
-                <label>จำนวนเงิน</label>
-                <div class="amount-field">
-                  <span class="cur">฿</span>
-                  <input type="number" inputmode="decimal" id="bAmountIn" placeholder="0.00" style="color:var(--doe)" enterkeyhint="done" oninput="renderBudgetForm()">
-                </div>
-              </div>
-              <div class="grid-2" style="margin-top:14px;">
-                <div class="field" style="margin:0;"><label>วันที่</label><input type="date" id="bDateIn" onchange="renderBudgetForm()"></div>
-                <div class="field" style="margin:0;"><label>หมายเหตุ</label><input type="text" id="bNoteIn" placeholder="ตัวเลือก" enterkeyhint="done"></div>
-              </div>
+              <div class="bo-t" id="budgetInChips" role="group" aria-label="เงินมาจากไหน"></div>
+              <div class="fm-dt bo-n"><div class="hidden" id="bItemInWrap"><input type="text" id="bItemIn" placeholder="ชื่อรายการ เช่น โบนัส" autocomplete="off" enterkeyhint="next" oninput="renderBudgetForm()"></div>
+                <input type="text" id="bNoteIn" placeholder="โน้ต (ไม่ใส่ก็ได้)" aria-label="โน้ต" autocomplete="off" enterkeyhint="done" oninput="renderBudgetForm()"><div class="fm-ch" id="bNoteInSug"></div><p class="hidden" id="bInName"></p></div>
+              <div class="bo-2 in"><label class="a"><span>+฿</span><input type="number" inputmode="decimal" id="bAmountIn" placeholder="0" aria-label="จำนวนเงิน" enterkeyhint="done" oninput="renderBudgetForm()"></label>
+                <label class="d"><span id="bDateInT">📅 วันนี้</span><input type="date" id="bDateIn" aria-label="วันที่ได้เงิน" onchange="renderBudgetForm()" onclick="tryPicker(this)"></label></div>
+              <button class="btn btn-amber btn-block bo-s" id="btnSaveIn" onclick="submitBudgetRecord('Budget')">เพิ่มงบ</button>
               <div id="bHintIn"></div><div id="bPvIn"></div>
-              <div class="form-actions">
-                <button class="btn btn-doe btn-block" id="btnSaveIn" onclick="submitBudgetRecord('Budget')">บันทึกงบ</button>
-              </div>
             </div>
 
             <!-- expense -->
@@ -3576,6 +3565,7 @@ function buildStaticUI() {
 
   // chips รายจ่ายตัดงบ
   $('budgetOutChips').innerHTML = BUDGET_OUT_ITEMS.map(o => `<button type="button" class="chip" style="--c:var(--bc${o.c})" data-v="${esc(o.v)}" onclick="setBudgetOutItem('${esc(o.v)}')"><i>${o.icon}</i>${esc(o.v)}</button>`).join('') + `<button type="button" class="chip" style="--c:var(--bc6)" data-v="other" onclick="setBudgetOutItem('other')"><i>✏️</i>อื่น ๆ</button>`;
+  $('budgetFormIn').addEventListener('click', e => { const b = e.target.closest('[data-bni]'); if (b) { const v = b.dataset.bni; $('bNoteIn').value = $('bNoteIn').value === v ? '' : v; renderBudgetForm(); } });
   $('budgetFormOut').addEventListener('click', e => { const b = e.target.closest('[data-bn]'); if (b) { const v = b.dataset.bn; $('bNoteOut').value = $('bNoteOut').value === v ? '' : v; renderBudgetForm(); } });
 
   // ค่าเริ่มต้นวันที่
@@ -4644,6 +4634,35 @@ function budgetNoteSug() {
   const hit = seen.filter(n => !v || seen.includes(v) || n.toLowerCase().includes(v.toLowerCase())).slice(0, 5);
   $('bNoteSug').innerHTML = hit.map(n => `<button type="button" data-bn="${esc(n)}" class="${n === v ? 'on' : ''}"><span>${esc(n)}</span></button>`).join('');
 }
+function budgetInItems() {
+  const o = state.me === 'Pink' ? 'Doe' : 'Pink';
+  return [{ v: 'food', t: 'เงินกิน', i: '🍚', c: '--bc7', ph: 'โน้ต (ไม่ใส่ก็ได้)' }, { v: 'gift', t: o + ' ให้', i: `<span class="av av-${o === 'Pink' ? 'p' : 'd'}"></span>`, c: o === 'Pink' ? '--pink' : '--doe', ph: 'ค่าอะไร เช่น ค่าข้าว (ไม่ใส่ก็ได้)' }, { v: 'move', t: 'โยกงบ', i: '🔁', c: '--bc5', ph: 'โยกมาจากไหน (ไม่ใส่ก็ได้)' }, { v: 'other', t: 'อื่น ๆ', i: '✏️', c: '--bc6', ph: 'โน้ต (ไม่ใส่ก็ได้)' }];
+}
+/* ชื่อที่บันทึก: เงินกิน = "เงินกินเดือนมกราคม" ตามรอบของวันที่ (แบบเดียวกับที่ใช้มาตลอด) */
+function budgetInName(v, iso) {
+  if (v === 'other') return $('bItemIn').value.trim(); if (!v) return '';
+  if (v === 'food') { const c = budgetCycleOfISO(iso || $('bDateIn').value); return 'เงินกิน' + (c ? 'เดือน' + TH_MONTH_FULL[Number(c.split('-')[1]) - 1] : ''); }
+  return budgetInItems().find(x => x.v === v).t;
+}
+function setBudgetInItem(v) { state.budgetInItem = v; $('bItemInWrap').classList.toggle('hidden', v !== 'other'); if (v === 'other') setTimeout(() => $('bItemIn').focus(), 80); renderBudgetForm(); }
+function budgetInSync() {
+  const items = budgetInItems(), cur = state.budgetInItem || '', o = items.find(x => x.v === cur), host = $('budgetInChips'), q = ($('bDateIn').value || '').split('-'), t = Number($('bAmountIn').value) || 0;
+  if (host.dataset.me !== state.me) { host.dataset.me = state.me; host.innerHTML = items.map(x => `<button type="button" class="chip" style="--c:var(${x.c})" data-v="${x.v}" onclick="setBudgetInItem('${x.v}')"><i>${x.i}</i>${esc(x.t)}</button>`).join(''); }
+  host.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.v === cur); b.setAttribute('aria-pressed', b.dataset.v === cur); });
+  $('bNoteIn').placeholder = o ? o.ph : 'โน้ต (ไม่ใส่ก็ได้)';
+  $('bDateInT').textContent = q.length === 3 ? `📅 ${$('bDateIn').value === todayISO() ? 'วันนี้ ' : ''}${Number(q[2])} ${TH_MONTH[Number(q[1]) - 1]}` : '📅 เลือกวันที่';
+  $('bInName').classList.toggle('hidden', cur !== 'food'); if (cur === 'food') $('bInName').innerHTML = `บันทึกชื่อว่า <b>${esc(budgetInName('food'))}</b>`;
+  const v = $('bNoteIn').value.trim(), seen = [], add = n => { n = String(n || '').trim(); if (n.length > 1 && n.length <= 40 && !seen.includes(n)) seen.push(n); };
+  if (o && cur !== 'other') {
+    const past = r => { if (r.owner !== state.me || r.type !== 'Budget') return; const n = String(r.item || '');
+      if (cur === 'food' ? /^เงินกิน/.test(n) : n === o.t) add(r.note); else if (cur === 'gift') { const m = n.match(/^(?:พิ้งค์|พิ้ง|พิงค์|เมีย|pink|doe|โด้)\s*(?:โอน|โอร|ให้|จ่าย|ช่วย)?\s*(.*)$/i); if (m) { add(m[1]); add(r.note); } } };
+    (state.budgetLogs || []).slice().reverse().forEach(past);
+    for (let k = 1; k <= 3; k++) { const c = pcGet('bud:' + shiftMonth($('budgetMonthTarget').value || curBudgetCycleISO(), -k)); if (c) (c.records || []).slice().reverse().forEach(past); }
+  }
+  const hit = seen.filter(n => !v || seen.includes(v) || n.toLowerCase().includes(v.toLowerCase())).slice(0, 5);
+  $('bNoteInSug').innerHTML = hit.map(n => `<button type="button" data-bni="${esc(n)}" class="${n === v ? 'on' : ''}"><span>${esc(n)}</span></button>`).join('');
+  if (!$('btnSaveIn').disabled) $('btnSaveIn').innerText = (state.editBudgetRowId ? 'บันทึกการแก้ไข' : 'เพิ่มงบ') + (t > 0 ? ' ฿' + money(t).replace(/\.00$/, '') : '');
+}
 function budgetOutSync() {
   const o = BUDGET_OUT_ITEMS.find(x => x.v === state.budgetOutItem), g = FM_GRP.find(x => x.v === state.budgetOutItem), q = ($('bDateOut').value || '').split('-'), t = Number($('bAmountOut').value) || 0;
   $('bNoteOut').placeholder = o ? o.ph || (g && g.ph) || 'โน้ต (ไม่ใส่ก็ได้)' : 'โน้ต (ไม่ใส่ก็ได้)';
@@ -4787,7 +4806,7 @@ function renderBudgetDashboard() {
 
 /* ฟอร์มกรอก: ป้ายบอกรอบตามวันที่ + ดูผลก่อนบันทึก (ไม่ส่งอะไรไปเซิร์ฟเวอร์) */
 function renderBudgetForm() {
-  budgetOutSync();
+  budgetOutSync(); budgetInSync();
   const viewed = $('budgetMonthTarget').value || curBudgetCycleISO();
   const mine = (state.budgetLogs || []).filter(r => r.owner === state.budgetOwner);
   const editing = state.editBudgetRowId ? mine.find(r => r.rowId === state.editBudgetRowId) : null;
@@ -4902,11 +4921,11 @@ function editBudgetLog(rowId) {
   if (log.type === 'Budget') {
     setBudgetMode('Budget');
     if (iso) $('bDateIn').value = iso;
-    $('bItemIn').value = log.item;
+    const hit = ['food', 'gift', 'move'].find(v => budgetInName(v, iso) === log.item);
+    $('bItemIn').value = hit ? '' : log.item;
     $('bAmountIn').value = log.amount;
     $('bNoteIn').value = log.note || '';
-    $('btnSaveIn').innerText = 'อัปเดตงบ';
-    $('btnSaveIn').className = 'btn btn-amber btn-block';
+    state.budgetInItem = hit || 'other'; $('bItemInWrap').classList.toggle('hidden', !!hit);
   } else {
     setBudgetMode('Expense');
     if (iso) $('bDateOut').value = iso;
@@ -4931,7 +4950,7 @@ function cancelBudgetEdit() {
   $('bItemOutCustom').value = ''; $('bAmountOut').value = ''; $('bNoteOut').value = '';
   setBudgetOutItem('');
   $('bItemOutCustomWrap').classList.add('hidden');
-  $('btnSaveIn').innerText = 'บันทึกงบ'; $('btnSaveIn').className = 'btn btn-doe btn-block'; $('btnSaveIn').disabled = false;
+  $('btnSaveIn').disabled = false; state.budgetInItem = ''; $('bItemInWrap').classList.add('hidden');
   $('btnSaveOut').disabled = false;
   $('cancelBudgetEditDiv').classList.add('hidden');
   renderBudgetForm();
@@ -4943,7 +4962,7 @@ function submitBudgetRecord(type) {
   let bDate, bItem, bAmount, bNote, btn;
 
   if (type === 'Budget') {
-    bDate = $('bDateIn').value; bItem = $('bItemIn').value;
+    bDate = $('bDateIn').value; bItem = budgetInName(state.budgetInItem);
     bAmount = $('bAmountIn').value; bNote = $('bNoteIn').value; btn = $('btnSaveIn');
   } else {
     bDate = $('bDateOut').value;
@@ -4951,8 +4970,9 @@ function submitBudgetRecord(type) {
     bAmount = $('bAmountOut').value; bNote = $('bNoteOut').value; btn = $('btnSaveOut');
   }
 
-  if (type === 'Expense' && !String(bItem || '').trim()) { toast(state.budgetOutItem === 'other' ? 'พิมพ์ชื่อรายการก่อน' : 'เลือกว่าซื้ออะไรก่อน', 'err'); return; }
-  if (type === 'Expense' && !(Number(bAmount) > 0)) { toast('ใส่ยอดเงินก่อน', 'err'); $('bAmountOut').focus(); return; }
+  const inn = type === 'Budget';
+  if (!String(bItem || '').trim()) { toast((inn ? state.budgetInItem : state.budgetOutItem) === 'other' ? 'พิมพ์ชื่อรายการก่อน' : inn ? 'เลือกว่าเงินมาจากไหนก่อน' : 'เลือกว่าซื้ออะไรก่อน', 'err'); return; }
+  if (inn ? !Number(bAmount) : !(Number(bAmount) > 0)) { toast('ใส่ยอดเงินก่อน', 'err'); $(inn ? 'bAmountIn' : 'bAmountOut').focus(); return; }
   if (!rawMonth || !bDate || !bItem || !bAmount) { toast('กรุณากรอกข้อมูลให้ครบถ้วน', 'err'); return; }
 
   const dp = bDate.split('-');
@@ -4965,7 +4985,7 @@ function submitBudgetRecord(type) {
     if (!res || !res.success) { toast((res && res.message) || 'บันทึกไม่สำเร็จ', 'err'); return; }
     toast(res.message || (rowId ? 'อัปเดตเรียบร้อย' : 'บันทึกเรียบร้อย'), 'ok');
     if (rowId) { cancelBudgetEdit(); }
-    else if (type === 'Budget') { $('bItemIn').value = ''; $('bAmountIn').value = ''; $('bNoteIn').value = ''; }
+    else if (type === 'Budget') { state.budgetInItem = ''; $('bItemInWrap').classList.add('hidden'); $('bItemIn').value = ''; $('bAmountIn').value = ''; $('bNoteIn').value = ''; renderBudgetForm(); }
     else { setBudgetOutItem(''); $('bItemOutCustom').value = ''; $('bAmountOut').value = ''; $('bNoteOut').value = ''; $('bItemOutCustomWrap').classList.add('hidden'); renderBudgetForm(); }
     // อัปเดตเฉพาะรายการนี้ในหน้าจอ
     state.budgetLogs = (state.budgetLogs || []).filter(r => r.rowId !== res.record.rowId);
@@ -8732,8 +8752,8 @@ function prefetchPages() {
    - ไฟล์เดียวกันใช้ได้ทั้งใน Apps Script (google.script.run) และบน GitHub (เรียกหลังบ้านผ่าน doPost)
    - เข้าสู่ระบบด้วย Google → หลังบ้านตรวจกับ Google + เช็กอีเมลใน USERS → ได้เซสชัน 90 วัน (จำไว้ในเครื่อง)
    ============================================================ */
-const APP_VERSION = '6.4.0';
-const APP_NOTE = 'รายการประจำมาเองทุกวันที่ 26 · งบเดือนโฉมใหม่ · ใส่โน้ตได้ทุกปุ่ม';
+const APP_VERSION = '6.4.1';
+const APP_NOTE = 'เพิ่มงบโฉมใหม่ เข้าชุดกับบันทึกจ่าย';
 const API_URL = 'https://script.google.com/macros/s/AKfycbw4z96Q9C6W16o_bqyQvCQDGS5zMUO0SDi92Il2j-mM2eEJJsGOjs6UYCX7MJGLpqDZ/exec';   // ลิงก์ /exec ของ Deployment "Titan app (GitHub)"
 const GOOGLE_CLIENT_ID = '473298709144-nfs9utf24dmoruofuf83gg2ou05cvtfv.apps.googleusercontent.com';
 const IS_GAS = !!(typeof google !== 'undefined' && google.script && google.script.run);
