@@ -21,8 +21,9 @@ self.addEventListener('fetch', e => {
       const fromCache = () => caches.match('./index.html').then(r => r || caches.match('./'));
       const timer = setTimeout(() => fromCache().then(r => { if (r && !done) { done = true; resolve(r); } }), 3500);
       fetch(req, { cache: 'no-cache' }).then(res => {
-        if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); }
         clearTimeout(timer);
+        if (!res || !res.ok) { fromCache().then(r => { if (!done) { done = true; resolve(r || res); } }); return; }   // GitHub ล่ม (5xx/404) → ใช้หน้าที่เก็บไว้ในเครื่อง
+        const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy));
         if (!done) { done = true; resolve(res); }
       }).catch(() => { clearTimeout(timer); fromCache().then(r => { if (!done) { done = true; resolve(r || Response.error()); } }); });
     }));

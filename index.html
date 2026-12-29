@@ -2,8 +2,10 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://patthaweesaw-pixel.github.io https://*.gstatic.com https://*.googleusercontent.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://patthaweesaw-pixel.github.io; connect-src 'self' https://script.google.com/macros/s/AKfycbw4z96Q9C6W16o_bqyQvCQDGS5zMUO0SDi92Il2j-mM2eEJJsGOjs6UYCX7MJGLpqDZ/exec https://script.googleusercontent.com/macros/ https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <style id="nf">html{display:none!important}</style>
+  <script>if(self===top)document.getElementById('nf').remove();else{try{top.location=self.location.href}catch(e){}window.stop()}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3709,6 +3711,7 @@ const fm = { total: false, card: false, split: false, last: '', bill: false, oth
 function fmReset() { Object.assign(fm, { total: false, card: false, split: false, last: '', bill: false, other: false, dup: false, ratio: null, grp: '' }); $('fmNoteBox').classList.add('hidden'); $('fmFixed').checked = false; $('fmDet').value = ''; }
 function fmNew(name) {
   if (state.editRowId) cancelEdit(true);
+  liveDay(); if ($('exDate').value !== todayISO() && !(num($('exTotal').value) > 0)) { $('exDate').value = todayISO(); onExDateChange(); }   // รายการใหม่ = วันนี้เสมอ
   openForm(); $('fmBody').scrollTop = 0;
   if (name) fmPick(name); else fmSync();
   try { $('exTotal').focus({ preventScroll: true }); } catch (_) { $('exTotal').focus(); }   // เปิดแป้นตัวเลขให้เลย
@@ -3727,7 +3730,7 @@ function fmParse(name) {
   const det = name === g.v ? '' : name.startsWith(g.v + ' ') ? name.slice(g.v.length + 1) : name;
   return fmJoin(g, det) === name ? { g: g, det: det } : null;
 }
-function fmLogGrp(l) { if (l.type === 'คงที่') return null; return fmParse(splitIns(l.item, '').name); }
+function fmLogGrp(l) { if (l.type === 'คงที่') return null; return fmParse(splitIns(l.item, '', l.type).name); }
 function fmAdopt(name) { const x = state.exType === 'คงที่' ? null : fmParse(name); fm.grp = x ? x.g.v : ''; $('fmDet').value = x ? x.det : ''; if (x) { state.flexItem = 'other'; $('customItemName').value = name; $('customWrap').classList.add('hidden'); } return x; }
 function fmDet(v) { const g = FM_GRP.find(x => x.v === fm.grp); if (!g) return; if (v !== undefined) $('fmDet').value = $('fmDet').value === v ? '' : v; state.flexItem = 'other'; $('customItemName').value = fmJoin(g, $('fmDet').value); if (state.exCatAuto !== false) exRenderCat(); fmSync(); }
 function fmDetSync() {
@@ -3741,13 +3744,13 @@ function fmDetSync() {
 /* รายการที่ซื้อบ่อย: นับจากประวัติที่โหลดไว้ (ไม่รวมรายการประจำ) แล้วเติมด้วยรายการมาตรฐาน */
 function fmFreq(n) {
   const c = {}, pre = PRESETS.map(p => p.name);
-  (state.logs || []).forEach((l, i) => { const nm = splitIns(l.item, '').name; const g = fmLogGrp(l), nn = g ? g.g.v : nm; if (!nm || pre.includes(nm) || nn.length > 18) return; const k = '_' + nn; c[k] = c[k] || { n: nn, d: {}, k: 0 }; if (!c[k].d['_' + l.date]) { c[k].d['_' + l.date] = 1; c[k].k++; } });
+  (state.logs || []).forEach((l, i) => { const nm = splitIns(l.item, '', l.type).name; const g = fmLogGrp(l), nn = g ? g.g.v : nm; if (!nm || pre.includes(nm) || nn.length > 18) return; const k = '_' + nn; c[k] = c[k] || { n: nn, d: {}, k: 0 }; if (!c[k].d['_' + l.date]) { c[k].d['_' + l.date] = 1; c[k].k++; } });
   const hot = Object.values(c).filter(x => x.k > 1).sort((a, b) => b.k - a.k).map(x => x.n);
   return hot.concat(FLEX_ITEMS.map(x => x.v).filter(v => !hot.includes(v))).slice(0, n);
 }
 function fmLastLog(name, grp) {
   let best = null, bt = -1;
-  (state.logs || []).forEach(l => { if (grp ? (fmLogGrp(l) || {}).g !== grp : splitIns(l.item, '').name !== name) return; const t = parseThaiDate(l.date).time; if (t >= bt) { bt = t; best = l; } });
+  (state.logs || []).forEach(l => { if (grp ? (fmLogGrp(l) || {}).g !== grp : splitIns(l.item, '', l.type).name !== name) return; const t = parseThaiDate(l.date).time; if (t >= bt) { bt = t; best = l; } });
   return best || (grp ? null : (g => g && !presetBy(name) ? fmLastLog(name, g.g) : null)(fmParse(name)));
 }
 function fmMode(t, d, p) { const e = (a, b) => Math.abs(a - b) < 0.011; if (!(t > 0) || !e(d + p, t)) return 'custom'; if (e(d, p)) return '5050'; return e(p, 0) ? 'doe100' : e(d, 0) ? 'pink100' : 'custom'; }
@@ -3786,7 +3789,7 @@ function fmTyped() {
 function fmFixedToggle(on) { const n = exItemName(); state.exType = on ? 'คงที่' : 'ยืดหยุ่น'; setSeg('segType', state.exType); if (on) { state.flexItem = ''; $('fixedItemSelect').value = 'other'; } else { $('fixedItemSelect').value = ''; state.flexItem = 'other'; } $('customItemName').value = n; fmSync(); }
 function fmSug() {
   const q = $('customItemName').value.trim().toLowerCase(), all = [], add = n => { if (n && !all.includes(n)) all.push(n); };
-  (state.logs || []).slice().reverse().forEach(l => { const n = splitIns(l.item, '').name; if (!presetBy(n)) add(n); });
+  (state.logs || []).slice().reverse().forEach(l => { const n = splitIns(l.item, '', l.type).name; if (!presetBy(n)) add(n); });
   const cur = exItemName(), chip = n => `<button type="button" data-fm="${esc(n)}" class="${n === cur ? 'on' : ''}">${esc(fmIcon(n))} <span>${esc(n)}</span></button>`;
   const hit = (q ? all.filter(n => n.toLowerCase().includes(q) && n.toLowerCase() !== q) : all.filter(n => !FLEX_ITEMS.some(o => o.v === n) && !fmParse(n))).slice(0, 6), pre = PRESETS.filter(p => p.active !== false && (!q || p.name.toLowerCase().includes(q))).map(p => p.name).slice(0, 12);
   $('fmSug').innerHTML = (hit.length ? `<h6>${q ? 'ที่เคยบันทึก' : 'บันทึกล่าสุด'}</h6><div class="fm-ch">${hit.map(chip).join('')}</div>` : '') + (pre.length ? `<h6>รายการประจำ</h6><div class="fm-ch">${pre.map(chip).join('')}</div>` : '');
@@ -3873,7 +3876,7 @@ function recordedThisMonth(p) {
   const cur = curCycleISO();   // นับตามรอบปัจจุบัน
   return (state.logs || []).some(l => {
     if (cycleOfLog(l.date) !== cur) return false;
-    return l.item === p.name || splitIns(l.item, '').name === p.name;
+    return l.item === p.name || splitIns(l.item, '', l.type).name === p.name;
   });
 }
 
@@ -4139,11 +4142,17 @@ const ICON_DEL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><p
 
 /* แยก "งวด x/y" ออกมาทำเป็นป้าย — รองรับทั้งแบบเขียนในหมายเหตุ ("งวด 3/10")
    และแบบเดิมที่ต่อท้ายชื่อรายการ ("เครื่องซักผ้า 3/10") */
-function splitIns(item, note) {
+/* ต้องตรงกับ insInName_ ใน Code.gs */
+function insInName(before, a, b, type) {
+  if (/งวด(ที่)?\s*$/.test(before)) return true;
+  if (type && type !== 'คงที่') return false;
+  return a >= 1 && b >= 2 && a <= b && !(a === 7 && b === 11);
+}
+function splitIns(item, note, type) {
   let name = String(item || '').trim();
   let badge = '';
   const inName = name.match(/[\s(]+(\d{1,3})\s*\/\s*(\d{1,3})\)?\s*$/);
-  if (inName) { badge = `งวด ${inName[1]}/${inName[2]}`; name = name.slice(0, inName.index).trim(); }
+  if (inName && insInName(name.slice(0, inName.index), Number(inName[1]), Number(inName[2]), type)) { badge = `งวด ${inName[1]}/${inName[2]}`; name = name.slice(0, inName.index).replace(/งวด(ที่)?\s*$/, '').trim(); }
 
   let rest = String(note || '').trim();
   const inNote = rest.match(/งวด(?:ที่)?\s*(\d{1,3})\s*\/\s*(\d{1,3})/);
@@ -4175,7 +4184,7 @@ function carryPill(log) {
 
 function txRow(log) {
   const dt = parseThaiDate(log.date);
-  const p = splitIns(log.item, log.note);
+  const p = splitIns(log.item, log.note, log.type);
   const q = state.logQuery;
   return `<button type="button" class="tx" onclick="openTxSheet('${esc(log.rowId)}')">
     <div class="tx-date"><div class="d">${esc(dt.d)}</div><div class="m">${esc(dt.m)}</div></div>
@@ -4287,7 +4296,7 @@ function applyFilter() {
 function openTxSheet(rowId) {
   const log = state.logs.find(l => l.rowId === rowId);
   if (!log) return;
-  const p = splitIns(log.item, log.note);
+  const p = splitIns(log.item, log.note, log.type);
   const back = openSheet(`
     <div class="detail">
       <div class="ttl">${esc(p.name)}${p.badge ? `<span class="ins-badge lg">${esc(p.badge)}</span>` : ''}</div>
@@ -4334,7 +4343,7 @@ function duplicateLog(rowId) {
   resetExCard();               // บันทึกซ้ำ = รายการใหม่ ไม่ผูกกับบัตรของรายการเดิม
   $('exDate').value = todayISO(); renderCycleHint();
   onExDateChange();
-  const pre = presetBy(log.item) || presetBy(splitIns(log.item, '').name);
+  const pre = presetBy(log.item) || presetBy(splitIns(log.item, '', log.type).name);
   if (pre) {
     $('fixedItemSelect').value = pre.name;
     autoPickCardFor(pre.name);
@@ -4396,7 +4405,7 @@ function editLog(rowId) {
     if (!isNaN(d)) $('exDate').value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-01`;
   }
   const pre = presetBy(log.item);
-  const cur = splitIns(log.item, log.note);
+  const cur = splitIns(log.item, log.note, log.type);
   if (!log.note && !cur.badge && pre && pre.insTotal > 0) {
     // แถวเก่าที่ยังไม่มีงวด — เติมงวดปัจจุบันให้เป็นตัวตั้ง แก้ตัวเลขก่อนกดอัปเดตได้
     $('exNote').value = presetNoteText(pre);
@@ -4466,6 +4475,7 @@ function deleteLog(rowId) {
         toast(res.message || 'ลบรายการแล้ว', 'ok');
         removeLog(rowId); applyFilter(); renderQuickTiles();
         if (res.removedCardTxId) loadCards();
+        if (res.fixedChanged) loadPresets();   // ลบงวดล่าสุด: เลขงวดถอยกลับ
       })
       .withFailureHandler(function (err) { toast('ลบไม่สำเร็จ: ' + err.message, 'err'); })
       .deleteExpense(rowId);
@@ -6415,6 +6425,7 @@ function deleteCardTxRow(rowId) {
         removeCardTx(rowId);
         renderCards();
         if (res.removedExpenseId) { removeLog(res.removedExpenseId); applyFilter(); renderQuickTiles(); }
+        if (res.fixedChanged) loadPresets();
       })
       .withFailureHandler(function (err) { toast('ลบไม่สำเร็จ: ' + err.message, 'err'); })
       .deleteCardTx(rowId);
@@ -7159,6 +7170,7 @@ function mkRunner(onOk, onFail) {
         const args = Array.prototype.slice.call(arguments);
         let tries = 0;
         const isRead = !!READ_FNS[name], key = isRead ? '' : name + JSON.stringify(args), rid = isRead ? '' : ridFor(key);
+        if (!isRead) live.mut++;
         netBusy(1);
         const go = () => {
           if (!IS_GAS) {   // แอปบน GitHub: เรียกหลังบ้านผ่าน doPost
@@ -8671,8 +8683,8 @@ function prefetchPages() {
    - ไฟล์เดียวกันใช้ได้ทั้งใน Apps Script (google.script.run) และบน GitHub (เรียกหลังบ้านผ่าน doPost)
    - เข้าสู่ระบบด้วย Google → หลังบ้านตรวจกับ Google + เช็กอีเมลใน USERS → ได้เซสชัน 90 วัน (จำไว้ในเครื่อง)
    ============================================================ */
-const APP_VERSION = '6.2.0';
-const APP_NOTE = 'หน้าบันทึกรายจ่ายใหม่ หน้าเดียวจบ';
+const APP_VERSION = '6.3.0';
+const APP_NOTE = 'แก้บั๊กวันที่ค้างข้ามวัน รายการซ้ำ และเพิ่มความปลอดภัย';
 const API_URL = 'https://script.google.com/macros/s/AKfycbw4z96Q9C6W16o_bqyQvCQDGS5zMUO0SDi92Il2j-mM2eEJJsGOjs6UYCX7MJGLpqDZ/exec';   // ลิงก์ /exec ของ Deployment "Titan app (GitHub)"
 const GOOGLE_CLIENT_ID = '473298709144-nfs9utf24dmoruofuf83gg2ou05cvtfv.apps.googleusercontent.com';
 const IS_GAS = !!(typeof google !== 'undefined' && google.script && google.script.run);
@@ -8911,9 +8923,53 @@ function applyUpdate() {
 }
 
 /* ============================================================
+   8f. กลับมาเปิดแอปที่ค้างไว้ (v6.3): ข้ามวัน = วันที่ในฟอร์มเป็นวันนี้ · เกิน 1 นาที = โหลดข้อมูลล่าสุดเงียบ ๆ
+   ============================================================ */
+const live = { day: '', cyc: '', bud: '', mon: '', at: Date.now(), hid: 0, mut: 0 };
+function liveMark() { live.day = todayISO(); live.cyc = curCycleISO(); live.bud = curBudgetCycleISO(); live.mon = thisMonthISO(); }
+function liveDay() {
+  const t = todayISO(); if (!live.day) { liveMark(); return false; } if (live.day === t) return false;
+  const old = Object.assign({}, live), idle = !$('formSection').classList.contains('open') || (!state.editRowId && !(num($('exTotal').value) > 0) && !$('exNote').value && !exItemName());
+  liveMark();
+  if (idle && !state.editRowId && $('exDate').value === old.day) { $('exDate').value = t; onExDateChange(); fmSync(); }
+  if (!state.editBudgetRowId) { let ch = false; ['bDateIn', 'bDateOut'].forEach(id => { if ($(id).value === old.day) { $(id).value = t; ch = true; } }); if (ch) renderBudgetForm(); }
+  if (!state.allMonths && $('filterMonth').value === old.cyc) $('filterMonth').value = live.cyc;
+  if ($('budgetMonthTarget').value === old.bud) $('budgetMonthTarget').value = live.bud;
+  if ($('cardMonth').value === old.mon && old.mon !== live.mon) { $('cardMonth').value = live.mon; renderCardMonthLabel(); loadCards(); }
+  renderMonthLabels(); applyFilter(); renderQuickTiles();
+  return true;
+}
+function liveQuiet() { return !$('mainApp').classList.contains('hidden') && !document.querySelector('.sheet-back') && !$('formSection').classList.contains('open') && !(rv.reflect && rv.reflect.dirty) && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || ''); }
+function liveApply(res) {
+  PRESETS = res.presets || []; renderPresetUI();
+  const from = res.logsFrom || '', keep = state.logsFrom < from ? (state.logs || []).filter(l => { const c = cycleOfLog(l.date); return !c || !/^\d{4}-\d{2}$/.test(c) || c < from; }) : [];
+  if (!(state.logsFrom < from)) state.logsFrom = from;
+  state.logs = keep.concat(res.logs || []);
+  if (Number.isInteger(res.cutDay)) state.cutDay = res.cutDay;
+  if (Number.isInteger(res.budgetStart) && res.budgetStart >= 1) state.budgetStart = res.budgetStart;
+  if (res.review) { state.rvBoot = res.review; if (res.review.cardFrom) state.rvCardFrom = res.review.cardFrom; }
+  state.refi = res.refi || null; renderRefiBadge(); applyFilter(); renderQuickTiles();
+  if (res.cardData) { if (res.cardData.month === cardMonthVal()) { const own = state.cardOwner; applyCardData(res.cardData); if (state.cardOwner !== own) state.cardOwner = own; } else loadCards(); }
+  if (state.page === 'page3' || (state.page === 'page2' && state.budView === 'budget')) refreshCurrentPage();
+}
+function liveRefresh(force) {
+  if (IS_GAS || !sessGet() || navigator.onLine === false || !liveQuiet() || (!force && (netPending || Date.now() - live.at < 6e4))) return;
+  live.at = Date.now(); const mut = live.mut;
+  RUN().withSuccessHandler(res => { if (!res || !res.success || res.email !== state.email) return; if (live.mut !== mut) { live.at = 0; return; }   /* มีการบันทึก/ลบระหว่างโหลด: ข้อมูลชุดนี้อาจเก่ากว่า */ snapSave(res); if (liveQuiet()) liveApply(res); }).withFailureHandler(() => {}).bootstrap({ month: thisMonthISO() });
+}
+function liveWake() { if (document.visibilityState !== 'visible' || $('mainApp').classList.contains('hidden')) return; const day = liveDay(); if (day || (live.hid && Date.now() - live.hid > 6e4)) liveRefresh(day); live.hid = 0; }
+function liveInit() {
+  liveMark();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') live.hid = live.hid || Date.now(); else liveWake(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) liveWake(); });
+  setInterval(() => { if (document.visibilityState === 'visible') liveDay(); }, 3e4);
+}
+
+/* ============================================================
    9. Boot
    ============================================================ */
 buildStaticUI();
+liveInit();
 autoStart();
 </script>
 </body>
