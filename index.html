@@ -2259,6 +2259,22 @@ input[type=checkbox] { accent-color:var(--amber-500); }
 .lg-ed { display:flex; align-items:center; gap:12px; margin-bottom:14px; } .lg-ed .pf-av { flex:none; } .lg-ed button { min-height:44px; border:0; border-radius:99px; padding:0 16px; background:var(--bg-sunken); color:var(--ink); font:inherit; font-size:.92rem; font-weight:600; } .lg-ed button.x { background:none; color:var(--danger); padding:0 6px; }
 .pf-row .mid small .dt { white-space:nowrap; }
 .dm-h .pf-av.lg { width:52px; height:52px; flex:none; } .dm-h:only-child .t em { display:block; }
+
+/* ===== 6.15.0 รายการ 2 กล่อง ===== */
+.card.lg-w { background:none !important; border:0 !important; box-shadow:none !important; border-radius:0; overflow:visible; } .lg-w .lh { padding:4px 2px 8px 4px; } .lg-w .lh .icon-btn:not(.on) { background:var(--bg-elev); box-shadow:inset 0 0 0 1px var(--line); } .lg-w .hist-tools { padding:0 0 10px; } .lg-w .ht-s { padding:0 4px 10px; }
+#logList { padding:0; display:grid; gap:14px; } #logList > .ht-s { margin-bottom:-14px; }
+.lbx { background:var(--bg-elev); border:1px solid var(--line); border-radius:26px; overflow:hidden; min-width:0; }
+#logList .group-label { background:var(--bg-elev); }
+.lbx-h { display:flex; align-items:center; gap:12px; width:100%; min-height:68px; padding:11px 16px; border:0; background:none; font:inherit; color:var(--ink); text-align:left; } .lbx-h > i { width:46px; height:46px; border-radius:16px; display:grid; place-items:center; font-style:normal; font-size:1.3rem; flex:none; background:var(--amber-50); } .lbx.flex .lbx-h > i { background:color-mix(in srgb,var(--pink) 15%,var(--bg-elev)); }
+.lbx-h .t { flex:1; min-width:0; } .lbx-h .t b { display:block; font-size:1.06rem; font-weight:600; line-height:1.3; } .lbx-h .t small { display:block; font-size:.84rem; color:var(--ink-2); } .lbx-h em { font-style:normal; color:var(--amber-700); font-weight:500; white-space:nowrap; } .lbx-h .m { font-size:1.12rem; font-weight:700; letter-spacing:-.01em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.lbx-h .chev { flex:none; color:var(--ink-2); transform:rotate(90deg); transition:transform .2s; margin-left:-4px; } .lbx-h[aria-expanded="true"] .chev { transform:rotate(-90deg); }
+.lbx-b { border-top:1px solid var(--line-2); padding-bottom:8px; } .lbx-b.hidden { display:none; } .lbx-0 { margin:0; padding:18px 16px 12px; font-size:.9rem; color:var(--ink-2); text-align:center; }
+.lbx-w { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:0 14px 13px; } .lbx-w > span { display:flex; align-items:center; justify-content:center; gap:7px; min-width:0; min-height:40px; border-radius:14px; background:var(--bg-sunken); font-weight:600; font-size:clamp(.86rem,4vw,1rem); font-variant-numeric:tabular-nums; white-space:nowrap; } .lbx-w .av { width:22px; height:22px; margin:0; flex:none; } :is(.lbx-w,.lr) .d { color:var(--doe); } :is(.lbx-w,.lr) .p { color:var(--pink); }
+.lr { --cw:calc(var(--n)*.57em + 4px); display:grid; grid-template-columns:32px minmax(0,1fr) var(--cw) var(--cw); gap:10px; align-items:center; width:100%; min-height:60px; padding:8px 16px 8px 14px; border:0; border-top:1px solid var(--line-2); background:none; font:inherit; font-size:.96rem; color:var(--ink); text-align:left; } .lr:active { background:var(--bg-sunken); } .lr > i { font-style:normal; font-size:1.4rem; text-align:center; line-height:1; }
+.lr .nm { min-width:0; } .lr .nm > span { font-weight:500; line-height:1.35; overflow:hidden; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; } .lr .nm small { font-size:.82rem; line-height:1.4; color:var(--ink-2); overflow:hidden; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; } .lr em { font-style:normal; font-weight:500; color:var(--amber-700); }
+.lr > b { font-weight:600; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; } .lr > b.s { font-size:.76em; } .lr > b.z { font-weight:400; color:var(--ink-2); } .lr > .wait-b { grid-column:3/5; justify-self:end; } .lr-h { min-height:0; padding-top:10px; padding-bottom:7px; border-top:0; color:var(--ink-2); font-weight:500; } .lr-h .c { grid-column:1/3; } .lr-h :is(.d,.p) { text-align:right; } .lr-h .av { display:inline-block; width:18px; height:18px; margin:0 4px 0 0; vertical-align:-3px; } .lr-h :is(.d,.p) { white-space:nowrap; } .lr-h:active, .lr.soon:active { background:none; }
+#logList .group-label { padding:14px 16px 7px; border-top:1px solid var(--line-2); } #logList .group-label + .lr { border-top:0; } #logList .lr-h + .group-label { padding-top:10px; }
+@media (max-width:380px) { .lr { grid-template-columns:26px minmax(0,1fr) var(--cw) var(--cw); gap:7px; padding-left:10px; padding-right:12px; font-size:.86rem; } .lr > i { font-size:1.2rem; } .lbx-h { padding:11px 12px; gap:9px; } .lbx-h .m { font-size:1rem; } }
 </style>
 <script>
 /* โหมดสว่าง/มืด: เปิด/ปิดกฎ @media (prefers-color-scheme) ตามที่เลือก · ไม่เลือก = ตามเครื่อง */
@@ -2506,7 +2522,7 @@ var titanMode = (function () {
 
         <div class="col-stack">
           <!-- History -->
-          <div class="card">
+          <div class="card lg-w">
             <div class="lh">
               <h3>รายการ <span class="count" id="logCount">0</span></h3>
               <button type="button" class="icon-btn" id="htSBtn" onclick="histTool('s')" aria-label="ค้นหา" aria-expanded="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -3239,7 +3255,7 @@ function payLoad(note) {
   }).withFailureHandler(e => { if (pay.month === m && $('payBody')) $('payBody').innerHTML = `<div class="pm-box">${esc(payErr(e.message))}</div>`; }).getMonthlySummary(m);
 }
 function payHTML(d, note) {
-  const cur = curCycleISO(), open = d.month >= cur, S = d.sent, same = S && Math.abs(S.doe - d.doe) < 0.005 && Math.abs(S.pink - d.pink) < 0.005;
+  d = Object.assign({}, d, { check: d.check.filter(x => !isBack(x)) }); const cur = curCycleISO(), open = d.month >= cur, S = d.sent, same = S && Math.abs(S.doe - d.doe) < 0.005 && Math.abs(S.pink - d.pink) < 0.005;
   return `${note ? `<div class="pm-box"><b>${esc(note)}</b></div>` : ''}
     <div class="pm-who"><div class="d"><small><i class="av av-d"></i> Doe ต้องจ่าย</small><b>฿${money(d.doe)}</b></div><div class="p"><small><i class="av av-p"></i> Pink ต้องจ่าย</small><b>฿${money(d.pink)}</b></div></div>
     <div class="pm-row"><span>รอบ</span><span>${esc(d.range)}</span></div>
@@ -3976,7 +3992,7 @@ function upcomingFixed(v) {
 function upcomingHTML(v) {
   const l = upcomingFixed(v); if (!l.length) return '';
   const s = l.reduce((a, x) => a + (x.wait ? 0 : num(x.p.total)), 0);
-  return `<div class="group-label">🔜 จะมาเองวันที่ ${esc(autoDay(v))} <span class="n">${l.length} รายการ · ฿${money(s)}</span></div><div class="up-n">ยังไม่นับในยอดของรอบนี้</div>` + l.map(x => `<div class="tx soon"><span class="tx-ic">${esc(x.p.icon || '•')}</span><div class="tx-body"><div class="tx-title">${esc(x.p.name)}${x.p.insTotal > 0 ? `<span class="ins-badge">งวด ${x.no}/${x.p.insTotal}</span>` : ''}${x.p.insTotal > 0 && x.no === x.p.insTotal ? '<span class="cyc-pill">งวดสุดท้าย 🎉</span>' : ''}</div></div><div class="tx-right"><div class="tx-amt">${x.wait ? 'ใส่ยอดเอง' : '฿' + money(x.p.total)}</div></div></div>`).join('');
+  return `<div class="group-label">🔜 จะมาเองวันที่ ${esc(autoDay(v))} <span class="n">${l.length} รายการ · ฿${money(s)}</span></div><div class="up-n">ยังไม่นับในยอดของรอบนี้</div>` + l.map(x => `<div class="lr soon"><i>${esc(x.p.icon || '•')}</i><span class="nm"><span>${esc(x.p.name)}</span><small>${[x.wait ? 'ใส่ยอดเอง' : '฿' + amt0(x.p.total), x.p.insTotal > 0 ? `งวด ${x.no}/${x.p.insTotal}${x.no === x.p.insTotal ? ' งวดสุดท้าย 🎉' : ''}` : ''].filter(Boolean).join(' · ')}</small></span>${x.wait ? '' : logCell(x.p.doe, 'd') + logCell(x.p.pink, 'p')}</div>`).join('');
 }
 function recordedThisMonth(p) { return !!recordedLog(p); }
 function recordedLog(p) {
@@ -4290,26 +4306,6 @@ function hl(text, q) {
   return t.replace(new RegExp(qq, 'gi'), m => `<mark class="hit">${m}</mark>`);
 }
 
-/* ใครจ่าย: หารครึ่ง / คนเดียว / แบ่งไม่เท่า */
-function splitText(l) {
-  const d = num(l.doe), p = num(l.pink), s = n => money(n).replace(/\.00$/, '');
-  return Math.abs(d - p) < .02 ? 'หารครึ่ง' : !p ? '<i class="d">Doe จ่าย</i>' : !d ? '<i class="p">Pink จ่าย</i>' : `<i class="d">${s(d)}</i> · <i class="p">${s(p)}</i>`;
-}
-function txRow(log) {
-  const wait = isWait(log), p = splitIns(log.item, log.note, log.type), q = state.logQuery, last = wait ? lastAmount(p.name) : 0, rest = unwait(p.rest);
-  const sub = [p.badge ? esc(p.badge) : '', rest ? hl(rest, q) : ''].filter(Boolean).join(' · ');
-  return `<button type="button" class="tx" onclick="openTxSheet('${esc(log.rowId)}')">
-    <span class="tx-ic">${esc(fmIcon(p.name))}</span>
-    <div class="tx-body">
-      <div class="tx-title">${hl(p.name, q)}</div>
-      ${wait ? `<div class="tx-note wait-n">⏳ รอใส่ยอดจริง${last ? ` · ครั้งก่อน ฿${money(last)}` : ''}</div>` : ''}${sub ? `<div class="tx-note">${sub}</div>` : ''}
-    </div>
-    <div class="tx-right">
-      ${wait ? `<span class="wait-b" role="button" onclick="event.stopPropagation(); editLog('${esc(log.rowId)}')">ใส่ยอด</span>` : `<div class="tx-amt">฿${money(log.total)}</div><div class="tx-sp">${splitText(log)}</div>`}
-    </div>
-  </button>`;
-}
-
 /* สรุปยอด Doe/Pink ของช่วงเวลาที่เลือก (ไม่ขึ้นกับคำค้น) */
 function renderSummary(logs) {
   let sumT = 0, sumD = 0, sumP = 0;
@@ -4329,28 +4325,54 @@ function renderList(logs, periodCount) {
   const filtering = !!state.logQuery || state.logType !== 'all';
   $('logCount').innerText = filtering ? `${logs.length}/${periodCount}` : logs.length;
   const up = !state.allMonths && !state.logQuery && state.logType !== 'flex' ? upcomingHTML($('filterMonth').value || curCycleISO()) : '';
-  if (!logs.length && up) { host.innerHTML = up; return; }
+  if (!logs.length && up) { host.innerHTML = logBox('fixed', [], up, true); return; }
 
   if (!logs.length) {
     if (state.logQuery && !state.allMonths) {
-      host.innerHTML = `<div class="empty"><p>ไม่พบ “${esc(state.logQuery)}” ในเดือนนี้</p>
+      host.innerHTML = `<div class="lbx empty"><p>ไม่พบ “${esc(state.logQuery)}” ในเดือนนี้</p>
         <button class="btn btn-quiet btn-sm" style="margin-top:12px;" onclick="toggleAllMonths(true)">ค้นหาในทุกเดือน</button></div>`;
     } else {
-      host.innerHTML = emptyBlock(filtering ? 'ไม่พบรายการที่ตรงกับตัวกรอง' : 'ยังไม่มีรายการในช่วงเวลานี้');
+      host.innerHTML = `<div class="lbx">${emptyBlock(filtering ? 'ไม่พบรายการที่ตรงกับตัวกรอง' : 'ยังไม่มีรายการในช่วงเวลานี้')}</div>`;
     }
     return;
   }
 
-  /* แยกตามวัน ใหม่สุดอยู่บน · ที่รอใส่ยอดขึ้นก่อนในวันนั้น */
+  const fx = logs.filter(isFixedItem), fl = logs.filter(l => !isFixedItem(l)), all = state.logType === 'all' && !state.logQuery;
+  host.innerHTML = (filtering ? `<div class="ht-s">${logs.length} รายการ · รวม ฿${money(logSum(logs))}</div>` : '')
+    + (fx.length || up || (all && !state.allMonths) ? logBox('fixed', fx, up, !all) : '') + (fl.length || all ? logBox('flex', fl, '', !all) : '');
+}
+const logSum = a => a.reduce((s, l) => s + num(l.total), 0);
+/* แยกตามวัน ใหม่สุดอยู่บน · ที่รอใส่ยอดขึ้นก่อนในวันนั้น */
+function logDays(logs) {
   const days = new Map(); logs.forEach(l => { const k = String(l.date); if (!days.has(k)) days.set(k, []); days.get(k).push(l); });
-  const sum = a => a.reduce((s, l) => s + num(l.total), 0), t0 = new Date(); t0.setHours(0, 0, 0, 0);
+  const t0 = new Date(); t0.setHours(0, 0, 0, 0);
   const label = d => { if (!d.includes('/')) return esc(d); const x = parseThaiDate(d), n = Math.round((t0 - x.time) / 864e5), y = d.split('/')[2]; return `${n === 0 ? 'วันนี้ · ' : n === 1 ? 'เมื่อวาน · ' : ''}${Number(x.d)} ${esc(x.m)}${state.allMonths ? ' ' + esc(y) : ''}`; };
-  let html = filtering ? `<div class="ht-s">${logs.length} รายการ · รวม ฿${money(sum(logs))}</div>` : '';
-  [...days.keys()].sort((a, b) => parseThaiDate(b).time - parseThaiDate(a).time).forEach(k => {
-    const a = days.get(k).sort((x, y) => isWait(y) - isWait(x) || (y.seq || 0) - (x.seq || 0));
-    html += `<div class="group-label">${label(k)}<span class="n">฿${money(sum(a))}</span></div>` + a.map(txRow).join('');
-  });
-  host.innerHTML = up + html;
+  const fixed = isFixedItem(logs[0]), one = days.size === 1 && fixed;   // รายจ่ายประจำมาวันเดียวกัน: วันที่อยู่หัวกล่องแล้ว
+  return [...days.keys()].sort((a, b) => parseThaiDate(b).time - parseThaiDate(a).time).map(k => {
+    const a = days.get(k).sort((x, y) => isWait(y) - isWait(x) || (fixed ? num(y.total) - num(x.total) : 0) || (y.seq || 0) - (x.seq || 0));
+    return (one ? '' : `<div class="group-label">${label(k)}<span class="n">฿${money(logSum(a))}</span></div>`) + a.map(logRow).join('');
+  }).join('');
+}
+/* แถวรายการ: ยอด Doe กับ Pink แยกช่อง เรียงตรงกันทั้งกล่อง */
+const amt0 = n => money(n).replace(/\.00$/, ''), isBack = l => Math.abs(num(l.total)) > .005 && Math.abs(num(l.doe) + num(l.pink)) < .005;   // จ่ายกันเองนอกบิล: คนหนึ่งบวก อีกคนหักเท่ากัน
+function logCell(n, c) { const t = amt0(n); return `<b class="${num(n) ? c : 'z'}${t.length > 9 ? ' s' : ''}">${t}</b>`; }
+function logRow(log) {
+  const wait = isWait(log), p = splitIns(log.item, log.note, log.type), q = state.logQuery, last = wait ? lastAmount(p.name) : 0, rest = unwait(p.rest);
+  const sub = [wait ? `<em>รอใส่ยอดจริง</em>${last ? ` · ครั้งก่อน ฿${money(last)}` : ''}` : '฿' + amt0(log.total), esc(p.badge), isBack(log) ? `หักให้ ${num(log.pink) < 0 ? 'Pink' : 'Doe'}` : '', rest ? hl(rest, q) : ''].filter(Boolean).join(' · ');
+  return `<button type="button" class="lr" onclick="openTxSheet('${esc(log.rowId)}')"><i>${esc(fmIcon(p.name))}</i><span class="nm"><span>${hl(p.name, q)}</span><small>${sub}</small></span>${wait ? `<span class="wait-b" role="button" onclick="event.stopPropagation(); editLog('${esc(log.rowId)}')">ใส่ยอด</span>` : logCell(log.doe, 'd') + logCell(log.pink, 'p')}</button>`;
+}
+/* กล่องรายการ: แตะหัวเพื่อพับ/กาง จำไว้ในเครื่อง · ตอนค้นหาหรือกรอง (force) กางเสมอ */
+const LB_KEY = 'titan.logFold'; let logFold = null;
+function logFolds() { if (!logFold) { logFold = {}; try { String(localStorage.getItem(LB_KEY) || '').split(',').forEach(k => { if (k) logFold[k] = 1; }); } catch (_) {} } return logFold; }
+function logFoldTap(k) { const f = logFolds(); if (f[k]) delete f[k]; else f[k] = 1; try { localStorage.setItem(LB_KEY, Object.keys(f).join(',')); } catch (_) {} const b = document.querySelector(`.lbx-h[data-k="${k}"]`); if (b) { b.setAttribute('aria-expanded', !f[k]); b.parentNode.querySelector('.lbx-b').classList.toggle('hidden', !!f[k]); } }
+function logBox(k, a, up, force) {
+  const fixed = k === 'fixed', shut = !force && !!logFolds()[k], wait = a.filter(isWait).length, S = f => a.reduce((s, l) => s + num(l[f]), 0), ds = new Set(a.map(l => String(l.date))), d1 = fixed && ds.size === 1 && String(a[0].date).includes('/') ? parseThaiDate(a[0].date) : null;
+  const head = `<i>${fixed ? '📌' : '🛍️'}</i><span class="t"><b>${fixed ? 'รายจ่ายประจำ' : 'ยืดหยุ่น'}</b><small>${a.length ? a.length + ' รายการ' : 'ยังไม่มีรายการ'}${wait ? ` · <em>รอใส่ยอด ${wait}</em>` : d1 ? ` · ${Number(d1.d)} ${esc(d1.m)}` : ''}</small></span><span class="m">฿${money(logSum(a))}</span>`;
+  const n = Math.min(9, Math.max(5, ...a.concat(up ? PRESETS : []).map(l => Math.max(amt0(l.doe).length, amt0(l.pink).length))));   // ยอดหลักล้านใช้ตัวเล็กลง ไม่บีบชื่อทั้งกล่อง
+  const who = a.length ? `<div class="lbx-w"><span class="d"><i class="av av-d"></i>฿${money(S('doe'))}</span><span class="p"><i class="av av-p"></i>฿${money(S('pink'))}</span></div>` : '';
+  const th = a.length || up ? `<div class="lr lr-h" aria-hidden="true"><span class="c">รายการ</span><span class="d"><i class="av av-d"></i>Doe</span><span class="p"><i class="av av-p"></i>Pink</span></div>` : '';
+  const body = th + (up || '') + (a.length ? logDays(a) : up ? '' : `<p class="lbx-0">${fixed ? 'รายจ่ายประจำของรอบนี้จะขึ้นตรงนี้' : 'รายจ่ายอื่น ๆ ของรอบนี้จะขึ้นตรงนี้'}</p>`);
+  return `<section class="lbx ${k}" style="--n:${n}">${force ? `<div class="lbx-h">${head}</div>` : `<button type="button" class="lbx-h" data-k="${k}" aria-expanded="${!shut}" onclick="logFoldTap('${k}')">${head}${CHEV_R}</button>`}${who}<div class="lbx-b${shut ? ' hidden' : ''}">${body}</div></section>`;
 }
 
 /* เดือนที่เลือก -> สรุป, แล้วกรองประเภท + คำค้น -> รายการ */
@@ -4449,17 +4471,17 @@ function duplicateLog(rowId) {
 }
 
 function loadLogs(after) {
-  $('logList').innerHTML = skeleton(4);
+  $('logList').innerHTML = `<div class="lbx">${skeleton(4)}</div>`;
   RUN()
     .withSuccessHandler(function (data) {
-      if (!data || data.success === false) { $('logList').innerHTML = emptyBlock((data && data.message) || 'ข้อมูลผิดพลาดจาก Google Sheet'); return; }
+      if (!data || data.success === false) { $('logList').innerHTML = `<div class="lbx">${emptyBlock((data && data.message) || 'ข้อมูลผิดพลาดจาก Google Sheet')}</div>`; return; }
       state.logs = data.logs || [];
       state.logsFrom = data.from || '';
       applyFilter();
       renderQuickTiles();
       if (typeof after === 'function') after();
     })
-    .withFailureHandler(function (err) { $('logList').innerHTML = emptyBlock('โหลดข้อมูลไม่สำเร็จ: ' + err.message); })
+    .withFailureHandler(function (err) { $('logList').innerHTML = `<div class="lbx">${emptyBlock('โหลดข้อมูลไม่สำเร็จ: ' + err.message)}</div>`; })
     .getRecentLogs(state.logsFrom || '');
 }
 
@@ -9205,8 +9227,8 @@ function prefetchPages() {
    - ไฟล์เดียวกันใช้ได้ทั้งใน Apps Script (google.script.run) และบน GitHub (เรียกหลังบ้านผ่าน doPost)
    - เข้าสู่ระบบด้วย Google → หลังบ้านตรวจกับ Google + เช็กอีเมลใน USERS → ได้เซสชัน 90 วัน (จำไว้ในเครื่อง)
    ============================================================ */
-const APP_VERSION = '6.14.1';
-const APP_NOTE = 'อ่านรูปทองจาก Dime ได้แม่นขึ้น';
+const APP_VERSION = '6.15.0';
+const APP_NOTE = 'หน้ารายจ่าย 2 กล่อง เห็นยอด Doe กับ Pink ทุกแถว';
 const API_URL = 'https://script.google.com/macros/s/AKfycbw4z96Q9C6W16o_bqyQvCQDGS5zMUO0SDi92Il2j-mM2eEJJsGOjs6UYCX7MJGLpqDZ/exec';   // ลิงก์ /exec ของ Deployment "Titan app (GitHub)"
 const GOOGLE_CLIENT_ID = '473298709144-nfs9utf24dmoruofuf83gg2ou05cvtfv.apps.googleusercontent.com';
 const IS_GAS = !!(typeof google !== 'undefined' && google.script && google.script.run);
