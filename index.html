@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://patthaweesaw-pixel.github.io; connect-src 'self' https://script.google.com/macros/s/AKfycbw4z96Q9C6W16o_bqyQvCQDGS5zMUO0SDi92Il2j-mM2eEJJsGOjs6UYCX7MJGLpqDZ/exec https://script.googleusercontent.com/macros/ https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://patthaweesaw-pixel.github.io; connect-src 'self' https://script.google.com/macros/s/AKfycbw4z96Q9C6W16o_bqyQvCQDGS5zMUO0SDi92Il2j-mM2eEJJsGOjs6UYCX7MJGLpqDZ/exec https://script.googleusercontent.com/macros/ https://accounts.google.com/gsi/ https://xaus.com/api/v1/spot https://api.metalcharts.org/v1/gold; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <style id="nf">html{display:none!important}</style>
   <script>if(self===top)document.getElementById('nf').remove();else{try{top.location=self.location.href}catch(e){}window.stop()}</script>
@@ -2252,6 +2252,13 @@ input[type=checkbox] { accent-color:var(--amber-500); }
 .pf-av.cash { background:linear-gradient(135deg,#3FAE6A,#1F7F46); }
 .dm-f > .dm-tt, .dm-f > .btn:only-child, .dm-f > .btn:disabled { grid-column:1/-1; } .dm-f .btn-quiet { padding:0 18px; } #dmBox > .btn:last-child { margin-bottom:calc(18px + var(--safe-b)); }
 @media (max-width:374px) { .pf-kv:has(> :nth-child(5)) { grid-template-columns:repeat(3,1fr); row-gap:9px; } .pf-kv > :nth-child(4) { border-left:0; } .dm-r .d, .dm-q { padding-left:14px; } #hfType button { padding-left:4px; padding-right:4px; font-size:.8rem; } }
+
+/* ===== 6.14.0 โลโก้จริง + ราคาทองสด ===== */
+.lg { background:none !important; border-radius:50% !important; overflow:hidden; box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent); } .lg img { display:block; width:100%; height:100%; object-fit:cover; } .ar .i.lg, .pf-av.lg { padding:0; }
+.dm-lg { width:34px; height:34px; flex:none; } .dm-h .ck + .dm-lg { margin-left:-2px; }
+.lg-ed { display:flex; align-items:center; gap:12px; margin-bottom:14px; } .lg-ed .pf-av { flex:none; } .lg-ed button { min-height:44px; border:0; border-radius:99px; padding:0 16px; background:var(--bg-sunken); color:var(--ink); font:inherit; font-size:.92rem; font-weight:600; } .lg-ed button.x { background:none; color:var(--danger); padding:0 6px; }
+.pf-row .mid small .dt { white-space:nowrap; }
+.dm-h .pf-av.lg { width:52px; height:52px; flex:none; } .dm-h:only-child .t em { display:block; }
 </style>
 <script>
 /* โหมดสว่าง/มืด: เปิด/ปิดกฎ @media (prefers-color-scheme) ตามที่เลือก · ไม่เลือก = ตามเครื่อง */
@@ -5116,7 +5123,7 @@ function switchAssetTab(owner) {
 function applyAssetsData(res) {
   state.assets = res.records || [];
   state.holdings = (res.holdings || []).map(holdIn);
-  state.assetPrices = Object.assign({}, state.assetPrices || {}, res.prices || {});
+  addPrices(res.prices); goldPull();
   renderAssets();
   if (state.portId) renderPortfolio();
   if (res.missingPrices && res.missingPrices.length) pullPrices(true);
@@ -5128,13 +5135,13 @@ function pullPrices(ensure, attempt) {
   if (attempt === 0) { if (pricePulling) return; pricePulling = true; }
   RUN().withSuccessHandler(function (res) {
     if (res && res.success !== false && res.prices) {
-      state.assetPrices = Object.assign({}, state.assetPrices || {}, res.prices);
+      addPrices(res.prices);
       pcDrop('assets');
       if (state.portId) renderPortfolio();
       renderAssets();
     }
     const need = (state.holdings || []).some(h => {
-      if (h.manualPrice != null) return false;
+      if (h.manualPrice != null || h.type === 'gold') return false;
       const pr = (state.assetPrices || {})[h.type === 'gold' ? 'gold:XAU' : h.type + ':' + h.symbol];
       return !(pr && pr.price);
     });
@@ -5218,7 +5225,7 @@ function assetRowHTML(a, ro) {
   else if (c.value != null) right = `<div class="r"><b>${M(b0(c.value))}</b>${c.port ? (state.hideAmt ? '' : `<small class="${c.pl >= 0 ? 'up' : 'dn'}">${c.pl >= 0 ? '▲' : '▼'} ${Math.abs(c.plPct).toFixed(2)}%</small>`) : a.detail1 && a.detail2 && !old ? `<small>${esc(a.detail2)}</small>` : upd ? `<small>${upd}</small>` : ''}</div>`;
   else right = ro ? '' : `<button type="button" class="sv" onclick="event.stopPropagation();openAssetForm('${id}', true)">ใส่ยอด</button>`;
   return `<div class="ar" role="button" tabindex="0" id="asset-row-${id}" onclick="${c.port ? `openPortfolio('${id}')` : `openAssetSheet('${id}')`}" onkeydown="if (event.key === 'Enter' &amp;&amp; event.target === this) this.click()">
-    <span class="i" style="background:color-mix(in srgb,${av.col} 84%,#000)">${esc(av.ch)}</span>
+    ${logoIcon('acc:' + a.rowId, 'i', `<span class="i" style="background:color-mix(in srgb,${av.col} 84%,#000)">${esc(av.ch)}</span>`)}
     <div class="t"><b>${esc(a.name)}</b>${a.detail1 || kinds || a.detail2 ? `<small>${esc(a.detail1 || kinds || a.detail2)}</small>` : ''}</div>
     ${a.detail1 ? `<button type="button" class="cp" onclick="event.stopPropagation();copyAsset('${id}')" aria-label="คัดลอก ${esc(a.detail1)}">${ICON_COPY}</button>` : ''}${right}</div>`;
 }
@@ -5246,6 +5253,7 @@ function openAssetSheet(rowId) {
     <div class="acts">
       ${item.detail1 ? `<button class="btn btn-doe" data-a="copy">${ICON_COPY} คัดลอกเลข/รายละเอียด</button>` : ''}
       ${mine ? `<button class="btn btn-quiet" data-a="edit">${ICON_EDIT} แก้ไข / อัปเดตยอด</button>
+      <button class="btn btn-quiet" data-a="logo">🖼️ ${logoOf('acc:' + rowId) ? 'เปลี่ยนหรือลบโลโก้' : 'ใส่โลโก้จากรูป'}</button>
       <button class="btn btn-quiet" data-a="port">📈 เพิ่มหุ้น / ทองคำ ในบัญชีนี้</button>
       <button class="btn btn-ghost-danger" data-a="del">${ICON_DEL} ลบรายการ</button>` : `<div class="ro-note" style="margin:0;">${esc(READONLY_NOTE(item.owner))}</div>`}
     </div>`);
@@ -5253,6 +5261,7 @@ function openAssetSheet(rowId) {
     const b = e.target.closest('button[data-a]');
     if (!b) return;
     closeSheet(back);
+    if (b.dataset.a === 'logo') logoSheet('acc:' + rowId, item.name);
     if (b.dataset.a === 'copy') copyAsset(rowId);
     if (b.dataset.a === 'edit') openAssetForm(rowId);
     if (b.dataset.a === 'port') { openPortfolio(rowId); openHoldingForm(rowId); }
@@ -5364,18 +5373,96 @@ function renderPortfolio() {
       ${shown.map(h => {
         const w = (allUsd ? h.c.value : h.c.thb) / typeTotal * 100, f = h.c.cur === 'USD' ? u2 : b0;
         const cash = h.type === 'cash', qty = h.type === 'gold' ? `${h.qty} oz ≈ ${(h.qty * OZ_G).toFixed(3)} g` : cash ? 'บาท' : `${h.qty} หุ้น`;
-        const av = h.type === 'gold' ? '<span class="pf-av gold">🥇</span>' : cash ? '<span class="pf-av cash">฿</span>' : `<span class="pf-av" style="background:color-mix(in srgb,${avatarOf(h.symbol).col} 84%,#000)">${esc(h.symbol.charAt(0))}</span>`;
+        const av0 = h.type === 'gold' ? '<span class="pf-av gold">🥇</span>' : cash ? '<span class="pf-av cash">฿</span>' : `<span class="pf-av" style="background:color-mix(in srgb,${avatarOf(h.symbol).col} 84%,#000)">${esc(h.symbol.charAt(0))}</span>`, av = logoIcon(holdKey(h), 'pf-av', av0);
         return `<button type="button" class="pf-row" ${mine ? `onclick="openHoldingForm('${esc(a.rowId)}','${esc(h.rowId)}')"` : 'disabled'}>${av}
           <span class="mid"><b>${esc(cash ? 'เงินสด' : h.type === 'gold' ? (h.name || 'ทองคำ') : h.symbol)}</b>
-            <small>${esc(qty)} · ${w.toFixed(1)}%${h.c.missing ? ' · <i class="warn">ไม่มีราคา</i>' : h.c.manual && !cash ? ' · ราคาใส่เอง' : ''}</small>
+            <small>${esc(qty)} · ${w.toFixed(1)}%${h.c.missing ? ' · <i class="warn">ไม่มีราคา</i>' : h.c.manual && !cash ? ` · <span class="dt">ราคา ${esc(pxDay(h.updatedAt))}</span>` : ''}</small>
             <span class="wbar"><i style="width:${Math.min(100, w).toFixed(1)}%"></i></span></span>
-          <span class="r"><b>${M(f(h.c.value))}</b><small class="${h.c.pl >= 0 ? 'up' : 'dn'}">${state.hideAmt || cash ? '' : `${h.c.pl >= 0 ? '▲' : '▼'} ${Math.abs(h.c.plPct).toFixed(2)}% (${h.c.pl >= 0 ? '+' : '−'}${f(Math.abs(h.c.pl))})`}</small></span></button>`;
+          <span class="r"><b>${M(f(h.c.value))}</b><small class="${h.c.missing ? '' : h.c.pl >= 0 ? 'up' : 'dn'}">${state.hideAmt || cash ? '' : h.c.missing ? 'รอราคา' : `${h.c.pl >= 0 ? '▲' : '▼'} ${Math.abs(h.c.plPct).toFixed(2)}% (${h.c.pl >= 0 ? '+' : '−'}${f(Math.abs(h.c.pl))})`}</small></span></button>`;
       }).join('')}
       ${mine ? `<button type="button" class="as-addbtn" style="margin:8px 0 4px;" onclick="openHoldingForm('${esc(a.rowId)}')">+ เพิ่มหุ้น / ทองคำ / เงินสด</button>` : ''}
     </div>
-    <div class="pf-foot">${missing ? `⚠️ ดึงราคาไม่ได้ ${missing} ตัว (แสดงต้นทุนแทน) — แตะรายการเพื่อใส่ราคาเอง<br>` : ''}ราคาจาก Google Finance (ล่าช้าได้ ~20 นาที)${times.length ? ' · อัปเดต ' + esc(times[times.length - 1]) : ''}</div>`;
+    <div class="pf-foot">${missing ? `⚠️ ยังไม่มีราคา ${missing} ตัว (แสดงต้นทุนแทน) แคปหน้า Dime ของตัวนั้นมาอัปเดต แล้วราคาจะขึ้น<br>` : ''}${types.includes('us') ? 'หุ้นสหรัฐจาก Google Finance (ช้า ~20 นาที)' : ''}${types.includes('gold') && goldP ? `${types.includes('us') ? ' · ' : ''}ทองจาก XAUS` : ''}${types.includes('th') ? '<br>หุ้นไทยใช้ราคาจากรูป Dime ล่าสุด' : ''}${times.length ? ' · อัปเดต ' + esc(times[times.length - 1]) : ''}</div>`;
 }
 function setPortFilter(t) { state.portFilter = t; renderPortfolio(); }
+
+/* ---------- โลโก้ (เก็บในเครื่องนี้เท่านั้น): หุ้น/ทองตัดจากรูป Dime ให้เอง · บัญชีเลือกรูปเองได้ ---------- */
+const LOGO_KEY = 'titan.logos'; let logoMem = null;
+function logos() { if (!logoMem) { try { logoMem = JSON.parse(localStorage.getItem(LOGO_KEY) || '{}') || {}; } catch (_) { logoMem = {}; } } return logoMem; }
+function logoSet(k, d) { const o = logos(); if (d) o[k] = d; else delete o[k]; try { localStorage.setItem(LOGO_KEY, JSON.stringify(o)); return true; } catch (_) { return false; } }
+/* 'my:' = รูปที่ผู้ใช้เลือกเอง มาก่อนรูปที่ตัดจาก Dime เสมอ */
+function logoOf(k) { return logoRaw('my:' + k) || logoRaw(k); }
+function logoRaw(k) { const d = logos()[k]; return typeof d === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(d) ? d : ''; }
+function logoIcon(k, cls, alt) { const d = logoOf(k); return d ? `<span class="${cls} lg"><img src="${d}" alt="" draggable="false"></span>` : alt; }
+/* ตัดเป็นรูปจัตุรัส 120px · คืน '' ถ้าเป็นสีพื้นล้วน (ตัดไม่โดนโลโก้) */
+function logoCut(src, x, y, s) {
+  const c = document.createElement('canvas'); c.width = c.height = 120; const g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, 120, 120); g.imageSmoothingQuality = 'high'; g.drawImage(src, x, y, s, s, 0, 0, 120, 120);
+  const p = g.getImageData(20, 20, 80, 80).data; let a = 0, b = 0, n = 0; for (let i = 0; i < p.length; i += 16) { const v = (p[i] * 77 + p[i + 1] * 150 + p[i + 2] * 29) >> 8; a += v; b += v * v; n++; }
+  return Math.sqrt(Math.max(0, b / n - (a / n) * (a / n))) < 5 ? '' : c.toDataURL('image/jpeg', .88);
+}
+/* รูปโลโก้ทั่วไป: พื้นสีเดียวหรือโปร่งใส → ตัดขอบว่างแล้วจัดกลาง · รูปอื่น → ครอปกลางเป็นจัตุรัส */
+function logoFit(bm, X, Y, w, h) {
+  const k = Math.min(1, 900 / Math.max(w, h)), c = document.createElement('canvas'), W = c.width = Math.max(1, Math.round(w * k)), H = c.height = Math.max(1, Math.round(h * k)), g = c.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.imageSmoothingQuality = 'high'; g.drawImage(bm, X, Y, w, h, 0, 0, W, H);
+  const p = g.getImageData(0, 0, W, H).data, at = (x, y) => { const i = (y * W + x) * 4; return [p[i], p[i + 1], p[i + 2]]; }, far = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]), bg = at(1, 1);
+  const flat = [[W - 2, 1], [1, H - 2], [W - 2, H - 2]].every(q => q[0] > 0 && q[1] > 0 && far(at(q[0], q[1]), bg) < 30);
+  if (!flat) { const s = Math.min(w, h), d = logoCut(bm, X + (w - s) / 2, Y + (h - s) / 2, s); return d ? { d: d, ar: 1 } : null; }
+  let x0 = W, y0 = H, x1 = -1, y1 = -1; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (far(at(x, y), bg) > 60) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 - x0 < 4 || y1 - y0 < 4) return null;
+  const bw = x1 - x0 + 1, bh = y1 - y0 + 1, o = document.createElement('canvas'); o.width = o.height = 120; const q = o.getContext('2d'); q.fillStyle = `rgb(${bg})`; q.fillRect(0, 0, 120, 120); q.imageSmoothingQuality = 'high';
+  const z = Math.min(100 / bw, 100 / bh, 92 / Math.hypot(bw, bh) * 1.12); q.drawImage(c, x0, y0, bw, bh, 60 - bw * z / 2, 60 - bh * z / 2, bw * z, bh * z);   // พอดีในวงกลม
+  return { d: o.toDataURL('image/png'), ar: bw / bh };
+}
+/* รูปรวมโลโก้ที่มีชื่อย่อหุ้นเขียนไว้ใต้รูป → หาโลโก้เหนือชื่อแต่ละตัว */
+function logoSheetFind(bm, W, lines, hs) {
+  const k = bm.width / W, c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; const g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bm, 0, 0);
+  const p = g.getImageData(0, 0, c.width, c.height).data, at = (x, y) => { const i = (Math.round(y) * c.width + Math.round(x)) * 4; return [p[i], p[i + 1], p[i + 2]]; }, far = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]), out = [], seen = {};
+  lines.forEach(l => (l.words || []).forEach(w => {
+    const h = hs.find(x => (x.type === 'us' || x.type === 'th') && x.symbol === w[0]); if (!h || seen[h.rowId]) return;
+    const cx = (w[1] + w[3]) / 2 * k, top = w[2] * k, t = (w[4] - w[2]) * k, y = top - t * .5; if (y < 4) return; const bg = at(cx, y);
+    let L = cx, Q = cx, U = y; while (L > 1 && far(at(L - 1, y), bg) < 14) L--; while (Q < c.width - 2 && far(at(Q + 1, y), bg) < 14) Q++; const ex = L + Math.min(t * 1.4, (Q - L) * .12); while (U > 1 && far(at(ex, U - 1), bg) < 14) U--;
+    const m = (y - U) * .07, n = (Q - L) * .06, f = Q - L > t * 2 && y - U > t * 2 ? logoFit(bm, L + n, U + m, Q - L - 2 * n, y - U - m) : null; if (!f) return; seen[h.rowId] = 1;
+    const key = holdKey(h); out.push({ k: key, name: h.symbol, cur: logoOf(key), d: f.d, wide: f.ar > 2.2, on: !(f.ar > 2.2 && logoOf(key)) });
+  }));
+  return out;
+}
+function logoSheet(k, name) {
+  const back = openSheet(`<h4>โลโก้ ${esc(name)}</h4><div class="lg-ed" style="justify-content:center;margin-top:14px;">${logoIcon(k, 'pf-av', '')}<button type="button" data-l="pick">เลือกรูป</button>${logoOf(k) ? '<button type="button" class="x" data-l="del">ลบโลโก้</button>' : ''}</div><p>รูปทรงสี่เหลี่ยมจัตุรัสหรือวงกลมจะเห็นชัดที่สุด เก็บในเครื่องนี้เท่านั้น</p>`);
+  back.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; if (b.dataset.l === 'pick') logoPick(k, () => closeSheet(back)); else { logoSet(logoRaw('my:' + k) ? 'my:' + k : k, ''); closeSheet(back); renderAssets(); if (state.portId) renderPortfolio(); toast('ลบโลโก้แล้ว', 'ok'); } });
+}
+function logoPick(k, done) {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.style.display = 'none'; document.body.appendChild(inp); inp.id = 'logoFile';
+  inp.onchange = async () => { const f = inp.files[0]; inp.remove(); if (!f) return;
+    try { const bm = await createImageBitmap(f), x = logoFit(bm, 0, 0, bm.width, bm.height); if (!x) throw 0; if (!logoSet('my:' + k, x.d)) { toast('พื้นที่ในเครื่องเต็ม เก็บรูปไม่ได้', 'err'); return; } toast('เปลี่ยนโลโก้แล้ว', 'ok'); renderAssets(); if (state.portId) renderPortfolio(); if (done) done(); } catch (_) { toast('ใช้รูปนี้ไม่ได้ ลองรูปอื่น', 'err'); } };
+  document.querySelectorAll('#logoFile').forEach(x => { if (x !== inp) x.remove(); }); inp.click();
+}
+/* ในหน้า Dime ทุกอย่างวัดจากขอบซ้าย: ชื่อย่อเริ่มที่ 64.5pt โลโก้เป็นวงกลมกลางที่ 40pt */
+function dmLogos(bm, W, rows) {
+  const k = bm.width / W; let n = 0;
+  rows.forEach(r => { if (!r.sure || !r.box) return; const b = r.box, s = b[0] * k / 64.5, t = bm.width / s; if (t < 330 || t > 480) return; const cy = (b[1] + b[3]) / 2 * k + 12.7 * s, R = 15.4 * s, x = 40 * s - R, y = cy - R; if (x < 0 || y < 0 || y + 2 * R > bm.height) return; const d = logoCut(bm, x, y, 2 * R); if (d) { r.logo = d; n++; } });
+  return n;
+}
+
+/* ---------- ราคาทองสด: Google Finance ไม่มีราคาทอง → ถาม XAUS แล้วสำรองด้วย MetalCharts (ไม่ส่งข้อมูลของเราไป) ---------- */
+let goldP = null, goldAt = 0, goldRun = null;
+function goldPull() {
+  if (!(state.holdings || []).some(h => h.type === 'gold')) return Promise.resolve();
+  if (goldP && Date.now() - goldAt < 300000) return Promise.resolve();
+  if (goldRun) return goldRun;
+  const ask = async (u, pick) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 7000); try { const r = await fetch(u, { signal: c.signal, credentials: 'omit', referrerPolicy: 'no-referrer' }), p = r.ok ? Number(pick(await r.json())) : 0; return p > 500 && p < 50000 ? p : 0; } catch (_) { return 0; } finally { clearTimeout(t); } };
+  goldRun = (async () => {
+    const p = await ask('https://xaus.com/api/v1/spot', j => j.stale ? 0 : j.spot_usd_oz) || await ask('https://api.metalcharts.org/v1/gold', j => j.currency === 'USD' && j.unit === 'toz' && !j.stale ? j.price : 0);
+    if (p) { goldP = Math.round(p * 100) / 100; goldAt = Date.now(); addPrices({}); if (state.portId) renderPortfolio(); renderAssets(); }
+  })().finally(() => { goldRun = null; });
+  return goldRun;
+}
+/* วันที่ของราคาที่มาจากรูป/ใส่เอง */
+function pxDay(v) { const m = String(v || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? `${+m[1]} ${TH_MONTH[+m[2] - 1]}` : 'ใส่เอง'; }
+/* รวมราคาใหม่: ตัวที่ยังไม่มีราคาไม่ทับของเดิม · ทองใช้ราคาสด */
+function addPrices(p) {
+  const o = Object.assign({}, state.assetPrices || {}); Object.keys(p || {}).forEach(k => { if (p[k] && (p[k].price > 0 || !o[k])) o[k] = p[k]; });
+  if (goldP) o['gold:XAU'] = { price: goldP, live: true, at: '' }; state.assetPrices = o;
+}
 
 /* ============================================================
    9c. อัปเดตพอร์ตจากรูปหน้าจอ Dime (อ่านในเครื่อง รูปไม่ถูกส่งหรือเก็บ)
@@ -5395,14 +5482,15 @@ function dmNums(s) {
 function dmPctOk(v, g, p) { const c = v - g, x = c > 0 ? Math.abs(g) / c * 100 : -1; return x >= 0 && [p, p / 100, p / 10].some((q, i) => Math.abs(x - q) < (i ? .006 : .02)); }   // จุดทศนิยมหายก็ยังเทียบได้
 /* บรรทัดจากรูปหนึ่ง → { rows, cash } */
 function dmParse(lines) {
-  const rows = [], txt = lines.map(l => String(l.text || l).replace(/[−–—]/g, '-').replace(/\s+/g, ' ').trim()); let cur = null;
-  txt.forEach(s => {
+  const rows = [], head = [], txt = lines.map(l => String(l.text || l).replace(/[−–—]/g, '-').replace(/\s+/g, ' ').trim()); let cur = null;
+  txt.forEach((s, li) => {
     const m = s.match(/(?:^|[^A-Za-z0-9])([A-Z][A-Z0-9.\-]{0,11})\s+(\d[\d,]*\.\d{2})(?![\d%.,])(.*)$/);
     if (m && !/^(USD|THB|EB|B)$/.test(m[1]) && !/^\s*(USD|THB)/.test(m[3])) {
       const v = Number(m[2].replace(/,/g, '')), rest = dmNums(m[3]);
-      if (v > 0) { cur = { sym: m[1].replace(/[.\-]+$/, ''), v: v, g: null, cur: '', thb: null, share: null, pct: [], px: [], n: 0, nums: [], gram: null }; rest.forEach(x => /^\s*%/.test(x.end) ? cur.pct.push(x.v) : cur.px.push(x.v)); rows.push(cur); return; }
+      if (v > 0) { cur = { sym: m[1].replace(/[.\-]+$/, ''), v: v, g: null, cur: '', thb: null, share: null, pct: [], px: [], n: 0, nums: [], gram: null }; rest.forEach(x => /^\s*%/.test(x.end) ? cur.pct.push(x.v) : cur.px.push(x.v)); const w = ((lines[li] || {}).words || []).find(q => q[0].indexOf(cur.sym) >= 0); if (w) cur.box = w.slice(1); rows.push(cur); return; }
     }
-    if (!cur || ++cur.n > 12) return;
+    if (!cur) { const q = s.match(/([+\-])\s?(\d[\d,]*\.\d{2})\s*(USD|THB)/); if (q) head.push([(q[1] === '-' ? -1 : 1) * Number(q[2].replace(/,/g, '')), q[3]]); return; }
+    if (++cur.n > 12) return;
     const g = s.match(/([+\-])\s?(\d[\d,]*\.\d{2})\s*(USD|THB)/); if (g && cur.g === null) { cur.g = (g[1] === '-' ? -1 : 1) * Number(g[2].replace(/,/g, '')); cur.cur = g[3]; }
     const gm = s.match(/(\d+\.\d{3,5})\s?g\b/); if (gm) cur.gram = Number(gm[1]);
     dmNums(s).forEach(x => {
@@ -5411,11 +5499,12 @@ function dmParse(lines) {
       if (!/^\s*(USD|THB)/.test(x.end)) cur.nums.push(x);
     });
   });
+  if (rows.length === 1 && rows[0].g === null && head.length === 1) { rows[0].g = head[0][0]; rows[0].cur = head[0][1]; }   // มีตัวเดียว: ใช้กำไรจากหัวหน้าได้
   rows.forEach(r => {
-    r.type = /GOLD|XAU/.test(r.sym) ? 'gold' : r.cur === 'THB' || (!r.cur && r.thb === null) ? 'th' : 'us';
+    r.type = /G[O0]LD|XAU/.test(r.sym) ? 'gold' : r.cur === 'THB' || (!r.cur && r.thb === null) ? 'th' : 'us';
     r.cost = r.g === null ? null : Math.round((r.v - r.g) * 100) / 100;
     const near = r.nums.find(x => x.dec === 2 && r.cost !== null && Math.abs(x.v - r.cost) < .025); if (near) r.cost = near.v;   // มีต้นทุนรวมในรูป ใช้ตัวนั้น (กำไรในรูปปัดเศษแล้ว)
-    r.sure = r.cost !== null && r.cost > 0 && r.pct.some(p => dmPctOk(r.v, r.g, p));   // เช็กไขว้: มูลค่า กำไร และ % ต้องลงตัวกัน
+    r.sure = r.cost !== null && r.cost > 0 && (!!near || r.pct.some(p => dmPctOk(r.v, r.g, p)));   // เช็กไขว้: มูลค่า กำไร และ % ต้องลงตัวกัน
   });
   let cash = null;
   if (!rows.length && txt.some(s => /ime!?\s*(Save|USD)/i.test(s))) { const t = txt.map(s => s.match(/(\d[\d,]*\.\d{2})\s*THB/)).filter(Boolean).map(m => Number(m[1].replace(/,/g, ''))); if (t.length && t[0] >= Math.max(...t) - .005) cash = t[0]; }
@@ -5442,8 +5531,9 @@ function dmPlan(rows, cash, assetId) {
     const pool = hs.filter(h => h.type === r.type && !used[h.rowId]);
     const h = r.type === 'gold' ? pool[0] : pool.find(x => x.symbol === r.sym) || pool.find(x => syms.indexOf(x.symbol) < 0 && dmClose(x.symbol, r.sym));
     if (h) used[h.rowId] = 1;
-    const sym = r.type === 'gold' ? 'XAU' : h ? h.symbol : r.sym, pr = (state.assetPrices || {})[r.type === 'gold' ? 'gold:XAU' : r.type + ':' + sym], man = h && h.manualPrice != null, px = man ? h.manualPrice : pr && pr.price ? pr.price : null;
-    const it = { h: h || null, type: r.type, sym: sym, name: r.type === 'gold' ? (h ? h.name : r.sym) : sym, v: r.v, cost: r.cost, g: r.g, share: r.share, manual: man ? h.manualPrice : null, on: true, est: false };
+    const sym = r.type === 'gold' ? 'XAU' : h ? h.symbol : r.sym, pr = (state.assetPrices || {})[r.type === 'gold' ? 'gold:XAU' : r.type + ':' + sym], live = pr && pr.price > 0 ? pr.price : null, man = !!h && h.manualPrice != null && !(r.type === 'gold' && live), px = man ? h.manualPrice : live;
+    if (r.logo) logoSet(r.type === 'gold' ? 'gold:XAU' : r.type + ':' + sym, r.logo);
+    const it = { h: h || null, type: r.type, sym: sym, name: r.type === 'gold' ? (h ? h.name : r.sym) : sym, v: r.v, cost: r.cost, g: r.g, share: r.share, manual: man ? h.manualPrice : null, live: live, on: true, est: false };
     items.push(it);
     if (!r.sure) { it.st = 'bad'; it.on = false; return; }
     const q = dmQty(r, px), sameCost = h && Math.abs(h.cost - r.cost) <= .03;
@@ -5455,10 +5545,11 @@ function dmPlan(rows, cash, assetId) {
       if (h && Math.abs(e / h.qty - 1) < .02 && !(dv * dc > 0 && Math.abs(dv) > Math.abs(dc) * .35 && Math.abs(dv) < Math.abs(dc) * 2.8)) it.qty = h.qty;
       else { it.qty = r.type === 'th' ? Math.round(e) : Math.round(e * 1e7) / 1e7; it.est = true; }
     }
-    if (man && it.qty) it.manual = Math.round(r.v / it.qty * 1e4) / 1e4;
+    if (r.type === 'gold' && live) it.manual = null;
+    else if (it.qty && (man || (!live && r.type !== 'us'))) { const p = r.px.concat(r.nums.map(x => x.v)).find(x => x > 0 && x !== it.qty && Math.abs(x * it.qty / r.v - 1) < .0006); it.manual = p || Math.round(r.v / it.qty * 1e4) / 1e4; }
     if (!it.qty) { it.st = 'need'; return; }
     const dq = h ? it.qty / h.qty - 1 : 0;
-    it.st = !h ? 'new' : Math.abs(dq) > 1e-6 ? (dq > 0 ? 'buy' : 'sell') : !sameCost ? 'cost' : man && Math.abs(it.manual / h.manualPrice - 1) > .0005 ? 'price' : 'same';
+    it.st = !h ? 'new' : Math.abs(dq) > 1e-6 ? (dq > 0 ? 'buy' : 'sell') : !sameCost ? 'cost' : (it.manual == null) !== (h.manualPrice == null) || (it.manual != null && Math.abs(it.manual / h.manualPrice - 1) > .0005) ? 'price' : 'same';
   });
   if (cash !== null) { const h = hs.find(x => x.type === 'cash'); if (h) used[h.rowId] = 1; items.push({ h: h || null, type: 'cash', sym: 'CASH', name: 'เงินสด', v: cash, cost: cash, qty: cash, manual: 1, on: true, st: h ? (Math.abs(h.qty - cash) < .005 ? 'same' : 'cash') : cash > 0 ? 'new' : 'same' }); }
   // ขายหมด: เฉพาะประเภทที่เห็นครบทั้งหน้า (สัดส่วนรวมได้ 100%) และให้ผู้ใช้ติ๊กเองเท่านั้น
@@ -5468,32 +5559,33 @@ function dmPlan(rows, cash, assetId) {
 
 /* ---------- หน้าต่าง ---------- */
 let dm = null;
-const DM_ST = { buy: ['ซื้อเพิ่ม', 'up'], sell: ['ขายบางส่วน', 'dn'], cost: ['ต้นทุนเปลี่ยน', ''], price: ['ราคาใหม่', ''], new: ['ตัวใหม่', 'up'], need: ['ต้องใส่จำนวน', 'dn'], bad: ['อ่านไม่ชัด', 'dn'], gone: ['ไม่เจอในรูป', 'dn'], cash: ['เปลี่ยน', ''] };
+const DM_ST = { buy: ['ซื้อเพิ่ม', 'up'], sell: ['ขายบางส่วน', 'dn'], cost: ['ต้นทุนเปลี่ยน', ''], price: ['อัปเดตราคา', ''], new: ['ตัวใหม่', 'up'], need: ['ต้องใส่จำนวน', 'dn'], bad: ['อ่านไม่ชัด', 'dn'], gone: ['ไม่เจอในรูป', 'dn'], cash: ['เปลี่ยน', ''] };
 const dmQ = (n) => String(Math.round(n * 1e4) / 1e4);
 function dmPick(inp) {
   const files = [...inp.files].slice(0, 8), id = state.portId; inp.value = ''; if (!files.length || !id) return;
   if (ocrTick) { toast('กำลังอ่านรูปอื่นอยู่ รอสักครู่', 'info'); return; }
   if (dm && dm.back.isConnected) closeSheet(dm.back);
   const back = openSheet('<div id="dmBox"></div>', 'tall'), me = dm = { back: back, id: id, n: files.length, k: 0, pct: 3, items: null, err: '' };
-  back.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b || dm !== me) return; const a = b.dataset.d; if (a === 'close') closeSheet(back); else if (a === 'save') dmSave(me); else if (a === 'again') $('dmFile').click(); else if (a === 't') { const it = me.items[+b.dataset.i]; if (!me.busy) { it.on = !it.on; dmDraw(me); } } });
+  back.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b || dm !== me) return; const a = b.dataset.d; if (a === 'close') closeSheet(back); else if (a[0] === 'l') dmLogoAct(me, a, +b.dataset.i); else if (a === 'save') dmSave(me); else if (a === 'again') $('dmFile').click(); else if (a === 't') { const it = me.items[+b.dataset.i]; if (!me.busy) { it.on = !it.on; dmDraw(me); } } });
   back.addEventListener('input', e => { const i = e.target.dataset.q; if (i === undefined) return; me.items[+i].typed = e.target.value; dmFoot(me); });
   dmDraw(me); dmRead(me, files);
 }
 async function dmRead(me, files) {
   const live = () => dm === me && me.back.isConnected;
   // ขอราคาล่าสุดไปพร้อมกัน จำนวนที่คิดจากราคาจะได้ใกล้ความจริงที่สุด (ไม่มาใน 8 วินาทีก็ใช้ราคาเดิม)
-  const fresh = Promise.race([new Promise(ok => RUN().withSuccessHandler(r => { const p = (r && r.prices) || {}; Object.keys(p).forEach(k => { if (p[k] && p[k].price > 0) state.assetPrices[k] = p[k]; }); ok(); }).withFailureHandler(ok).refreshPrices(false)), new Promise(ok => setTimeout(ok, 8000))]);
+  const fresh = Promise.race([Promise.all([goldPull(), new Promise(ok => RUN().withSuccessHandler(r => { addPrices(r && r.prices); ok(); }).withFailureHandler(ok).refreshPrices(false))]), new Promise(ok => setTimeout(ok, 9000))]);
   try {
     ocrTick = m => { const v = m.status === 'recognizing text' ? 20 + 80 * (me.k + m.progress) / files.length : Math.min(20, me.pct + 2); if (v > me.pct + 1) { me.pct = v; const g = $('dmBar'); if (g) g.style.width = v + '%'; } };
     const w = await ocrLoad(), rows = []; let cash = null, blank = 0;
     for (; me.k < files.length; me.k++) {
       const t = $('dmStep'); if (t) t.innerText = `รูปที่ ${me.k + 1} จาก ${files.length}`;
       const cv = await ocrCanvas(files[me.k]), r = await w.recognize(cv, {}, { text: false, blocks: true }), ls = [];
-      (r.data.blocks || []).forEach(b => b.paragraphs.forEach(g => g.lines.forEach(l => ls.push({ text: l.text })))); cv.width = cv.height = 1;
+      (r.data.blocks || []).forEach(b => b.paragraphs.forEach(g => g.lines.forEach(l => ls.push({ text: l.text, words: (l.words || []).map(q => [q.text, q.bbox.x0, q.bbox.y0, q.bbox.x1, q.bbox.y1]) })))); const W = cv.width; cv.width = cv.height = 1;
       if (!live()) return;
-      const p = dmParse(ls); rows.push(...p.rows); if (p.cash !== null) cash = p.cash; if (!p.rows.length && p.cash === null) blank++;
+      const p = dmParse(ls); if (!p.rows.length && p.cash === null) { try { const bm = await createImageBitmap(files[me.k]); logoSheetFind(bm, W, ls, holdingsOf(me.id)).forEach(x => { (me.lg = me.lg || []).push(x); }); if (bm.close) bm.close(); } catch (_) {} }
+      if (p.rows.length) { try { const bm = await createImageBitmap(files[me.k]); dmLogos(bm, W, p.rows); if (bm.close) bm.close(); } catch (_) {} } rows.push(...p.rows); if (p.cash !== null) cash = p.cash; if (!p.rows.length && p.cash === null && !(me.lg || []).length) blank++;
     }
-    if (!rows.length && cash === null) throw new Error('ไม่เจอรายการในรูปนี้ แคปหน้า "สินทรัพย์" ของ Dime ที่เห็นชื่อหุ้นและกำไรขาดทุน แล้วลองใหม่');
+    if (!rows.length && cash === null && !me.lg) throw new Error('ไม่เจอรายการในรูปนี้ แคปหน้า "สินทรัพย์" ของ Dime ที่เห็นชื่อหุ้นและกำไรขาดทุน แล้วลองใหม่');
     await fresh; if (!live()) return;
     me.blank = blank; me.items = dmPlan(rows, cash, me.id);
   } catch (e) { me.err = (e && e.message) || 'อ่านรูปไม่สำเร็จ ลองใหม่อีกครั้ง'; }
@@ -5513,17 +5605,30 @@ function dmFoot(me) {
     ${me.busy ? `<button type="button" class="btn btn-doe btn-block" disabled><span class="spin"></span> กำลังบันทึก ${me.at} จาก ${me.of}</button>` :  ''}
     ${me.busy ? '' : `<button type="button" class="btn btn-quiet" data-d="${n ? 'again' : 'close'}">${n ? 'เปลี่ยนรูป' : 'ปิด'}</button>`}${n && !me.busy ? `<button type="button" class="btn btn-doe" data-d="save">อัปเดต ${n} รายการ</button>` : ''}`;
 }
+/* เลือกว่าจะใช้โลโก้ไหนจากรูปรวม */
+function dmLogoDraw(me, box) {
+  const n = me.lg.filter(x => x.on).length, wide = me.lg.some(x => x.wide && x.cur);
+  box.innerHTML = `<h4>เจอโลโก้ ${me.lg.length} ตัว</h4><div class="sub-h">แตะเพื่อเลือกตัวที่อยากใช้</div>${me.lg.map((x, i) => `<div class="dm-r${x.on ? ' on' : ''}"><button type="button" class="dm-h" data-d="lt" data-i="${i}" aria-pressed="${x.on}"><i class="ck">${x.on ? '✓' : ''}</i><span class="t"><b>${esc(x.name)}</b>${x.wide ? '<em>โลโก้ยาว ย่อแล้วอ่านยาก</em>' : ''}</span>${x.cur ? `<span class="pf-av lg"><img src="${x.cur}" alt="ตอนนี้"></span><span aria-hidden="true">→</span>` : ''}<span class="pf-av lg"><img src="${x.d}" alt="ใหม่"></span></button></div>`).join('')}
+    <div class="dm-f"><button type="button" class="btn btn-quiet" data-d="lx">${me.items && me.items.length ? 'ข้าม' : 'ปิด'}</button>${n ? `<button type="button" class="btn btn-doe" data-d="ls">ใช้ ${n} โลโก้</button>` : ''}</div>`;
+}
+function dmLogoAct(me, a, i) {
+  if (a === 'lt') { me.lg[i].on = !me.lg[i].on; dmDraw(me); return; }
+  let bad = false; if (a === 'ls') me.lg.filter(x => x.on).forEach(x => { if (!logoSet('my:' + x.k, x.d)) bad = true; });
+  if (a === 'ls') toast(bad ? 'พื้นที่ในเครื่องเต็ม เก็บได้ไม่ครบ' : 'เปลี่ยนโลโก้แล้ว', bad ? 'err' : 'ok'); me.lg = null; if (state.portId) renderPortfolio(); renderAssets();
+  if (me.items && me.items.length) dmDraw(me); else closeSheet(me.back);
+}
 function dmDraw(me) {
   const box = me.back.querySelector('#dmBox'); if (!box) return;
   if (me.err) { box.innerHTML = `<div class="dm-wait"><i class="tz-f"></i><b>อ่านไม่ได้</b><p>${esc(me.err)}</p></div><button type="button" class="btn btn-amber btn-block" data-d="again">เลือกรูปใหม่</button><button type="button" class="btn btn-quiet btn-block" data-d="close" style="margin-top:8px;">ปิด</button>`; return; }
+  if (me.lg) { dmLogoDraw(me, box); return; }
   if (!me.items) { box.innerHTML = `<div class="dm-wait"><i class="tz-f"></i><b>ไททันกำลังอ่านรูป</b><p><span id="dmStep">รูปที่ 1 จาก ${me.n}</span> · ครั้งแรกอาจนานหน่อย</p><div class="tz-pg"><i id="dmBar" style="width:${me.pct}%"></i></div><p>อ่านในเครื่องนี้ รูปไม่ถูกส่งไปไหน</p></div><button type="button" class="btn btn-quiet btn-block" data-d="close">ยกเลิก</button>`; return; }
   const sh = me.back.querySelector('.sheet'), y = sh.scrollTop, same = me.items.filter(x => x.st === 'same'), ch = me.items.map((x, i) => [x, i]).filter(p => p[0].st !== 'same');
   const F = (t) => HOLD_TYPE[t].cur === 'USD' ? u2 : (n) => '฿' + moneyS(n), unit = { us: 'หุ้น', th: 'หุ้น', gold: 'oz' };
   box.innerHTML = `<h4>${ch.length ? `เจอ ${ch.length} รายการที่เปลี่ยน` : 'ตรงกับ Dime แล้ว 🎉'}</h4>
     <div class="sub-h">อ่านได้ ${me.items.filter(x => x.st !== 'gone').length} รายการจาก ${me.n} รูป${me.blank ? ` · ${me.blank} รูปไม่มีรายการ` : ''}${ch.length ? ' · แตะเพื่อเลือก' : ''}</div>
     ${ch.map(([x, i]) => { const f = F(x.type), t = DM_ST[x.st] || ['', ''], h = x.h, ar = (a, b) => a === b ? `<b>${b}</b>` : `${a} → <b>${b}</b>`, lock = x.st === 'bad';
-      const d = x.st === 'bad' ? 'ตัวเลขไม่ลงตัวกัน ลองแคปรูปนี้ใหม่' : x.st === 'gone' ? 'ขายหมดแล้วใช่ไหม ติ๊กเพื่อลบออกจากพอร์ต' : x.type === 'cash' ? '' : `${x.st === 'need' ? '' : `<span>จำนวน ${h ? ar(dmQ(h.qty), dmQ(x.qty)) : `<b>${dmQ(x.qty)}</b>`} ${unit[x.type]}${x.est ? ' <em>ประมาณ</em>' : ''}</span>`}<span>ต้นทุน ${h ? ar(M(f(h.cost)), M(f(x.cost))) : `<b>${M(f(x.cost))}</b>`}</span>`;
-      return `<div class="dm-r${x.on ? ' on' : ''}${x.done ? ' ok' : ''}"><button type="button" class="dm-h" ${lock ? 'disabled' : `data-d="t" data-i="${i}"`} aria-pressed="${!!x.on}"><i class="ck">${x.done ? '✓' : x.on ? '✓' : ''}</i><span class="t"><b>${esc(x.name)}</b><em class="${t[1]}">${t[0]}</em></span><span class="v">${x.st === 'gone' ? M(f(holdCalc(h).value)) : M(f(x.v))}</span></button>${d ? `<div class="d">${d}</div>` : ''}${x.st === 'need' ? `<label class="dm-q">จำนวนที่ถือ<input type="text" inputmode="decimal" data-q="${i}" value="${esc(x.typed || '')}" placeholder="0" autocomplete="off" enterkeyhint="done"></label>` : ''}</div>`; }).join('')}
+      const d = x.st === 'bad' ? 'ตัวเลขไม่ลงตัวกัน ลองแคปรูปนี้ใหม่' : x.st === 'gone' ? 'ขายหมดแล้วใช่ไหม ติ๊กเพื่อลบออกจากพอร์ต' : x.type === 'cash' ? '' : `${x.st === 'need' ? '' : `<span>จำนวน ${h ? ar(dmQ(h.qty), dmQ(x.qty)) : `<b>${dmQ(x.qty)}</b>`} ${unit[x.type]}${x.est ? ' <em>ประมาณ</em>' : ''}</span>`}<span>ต้นทุน ${h ? ar(M(f(h.cost)), M(f(x.cost))) : `<b>${M(f(x.cost))}</b>`}</span>${x.manual != null && (!h || x.manual !== h.manualPrice) ? `<span>ราคา <b>${x.manual.toLocaleString('en-US', { maximumFractionDigits: 4 })}</b> จากรูป</span>` : ''}`;
+      return `<div class="dm-r${x.on ? ' on' : ''}${x.done ? ' ok' : ''}"><button type="button" class="dm-h" ${lock ? 'disabled' : `data-d="t" data-i="${i}"`} aria-pressed="${!!x.on}"><i class="ck">${x.done ? '✓' : x.on ? '✓' : ''}</i>${logoIcon(x.type === 'gold' ? 'gold:XAU' : x.type + ':' + x.sym, 'dm-lg', '')}<span class="t"><b>${esc(x.name)}</b><em class="${t[1]}">${t[0]}</em></span><span class="v">${x.st === 'gone' ? M(f(holdCalc(h).value)) : M(f(x.v))}</span></button>${d ? `<div class="d">${d}</div>` : ''}${x.st === 'need' ? `<label class="dm-q">จำนวนที่ถือ<input type="text" inputmode="decimal" data-q="${i}" value="${esc(x.typed || '')}" placeholder="0" autocomplete="off" enterkeyhint="done"></label>` : ''}</div>`; }).join('')}
     ${same.length ? `<div class="dm-s">ตรงอยู่แล้ว ${same.length} รายการ: ${same.map(x => esc(x.name)).join(', ')}</div>` : ''}
     ${ch.some(p => p[0].est) ? '<div class="dm-n">"ประมาณ" = คิดจากมูลค่า ÷ ราคาล่าสุด ถ้าอยากได้จำนวนตรงเป๊ะ ให้แตะหุ้นตัวนั้นใน Dime ให้กางออกก่อนแคป</div>' : ''}
     <div id="dmFoot" class="dm-f"></div>`;
@@ -5566,6 +5671,7 @@ function openHoldingForm(assetId, holdId) {
     <div class="field" style="margin-top:14px;"><label id="hfMpL">ราคาปัจจุบัน (ใส่เองถ้าดึงไม่ได้ · ไม่บังคับ)</label><input type="number" inputmode="decimal" step="any" id="hfMp" placeholder="เว้นว่าง = ใช้ราคาจาก Google Finance" value="${h && h.manualPrice != null ? h.manualPrice : ''}"></div>
     <div class="rf-prev ok" id="hfPrev"></div>
     <div class="acts" style="margin-top:12px;"><button type="button" class="btn btn-doe" id="hfSave">${h ? 'บันทึก' : 'เพิ่มเข้าพอร์ต'}</button>
+      ${h && h.type !== 'cash' ? `<button type="button" class="btn btn-quiet" id="hfLogo">🖼️ ${logoOf(holdKey(h)) ? 'เปลี่ยนโลโก้' : 'ใส่โลโก้จากรูป'}</button>` : ''}
       ${h ? `<button type="button" class="btn btn-ghost-danger" id="hfDel">${ICON_DEL} ลบออกจากพอร์ต</button>` : ''}</div>`);
   const draw = () => {
     const cur = HOLD_TYPE[type].cur, gold = type === 'gold', cash = type === 'cash';
@@ -5590,6 +5696,7 @@ function openHoldingForm(assetId, holdId) {
   back.addEventListener('click', (e) => {
     const tb = e.target.closest('#hfType button');
     if (tb) { type = tb.dataset.t; $('hfType').querySelectorAll('button').forEach(b => b.classList.toggle('on', b === tb)); draw(); return; }
+    if (e.target.closest('#hfLogo')) { closeSheet(back); logoSheet(holdKey(h), h.type === 'gold' ? (h.name || 'ทองคำ') : h.symbol); return; }
     if (e.target.closest('#hfDel')) {
       closeSheet(back);
       confirmSheet('ลบออกจากพอร์ต?', h.type === 'cash' ? 'เงินสด' : h.type === 'gold' ? (h.name || 'ทองคำ') : h.symbol, true).then(ok => {
@@ -9083,8 +9190,8 @@ function prefetchPages() {
    - ไฟล์เดียวกันใช้ได้ทั้งใน Apps Script (google.script.run) และบน GitHub (เรียกหลังบ้านผ่าน doPost)
    - เข้าสู่ระบบด้วย Google → หลังบ้านตรวจกับ Google + เช็กอีเมลใน USERS → ได้เซสชัน 90 วัน (จำไว้ในเครื่อง)
    ============================================================ */
-const APP_VERSION = '6.13.0';
-const APP_NOTE = 'อัปเดตพอร์ตจากรูปหน้าจอ Dime ได้';
+const APP_VERSION = '6.14.0';
+const APP_NOTE = 'โลโก้หุ้นจริง และราคาทองสด';
 const API_URL = 'https://script.google.com/macros/s/AKfycbw4z96Q9C6W16o_bqyQvCQDGS5zMUO0SDi92Il2j-mM2eEJJsGOjs6UYCX7MJGLpqDZ/exec';   // ลิงก์ /exec ของ Deployment "Titan app (GitHub)"
 const GOOGLE_CLIENT_ID = '473298709144-nfs9utf24dmoruofuf83gg2ou05cvtfv.apps.googleusercontent.com';
 const IS_GAS = !!(typeof google !== 'undefined' && google.script && google.script.run);
