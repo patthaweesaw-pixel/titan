@@ -2276,15 +2276,16 @@ input[type=checkbox] { accent-color:var(--amber-500); }
 #logList .group-label { padding:14px 16px 7px; border-top:1px solid var(--line-2); } #logList .group-label + .lr { border-top:0; } #logList .lr-h + .group-label { padding-top:10px; }
 @media (max-width:380px) { .lr { grid-template-columns:26px minmax(0,1fr) var(--cw) var(--cw); gap:7px; padding-left:10px; padding-right:12px; font-size:.86rem; } .lr > i { font-size:1.2rem; } .lbx-h { padding:11px 12px; gap:9px; } .lbx-h .m { font-size:1rem; } }
 
-/* ===== 6.16.0 กราฟหุ้น ===== */
+/* ===== 6.18.0 กราฟหุ้น ===== */
 .kc { --cw:#fff; --cr:#FF6B73; --cb:#62A8FF; --cg:#5FD98A; --cv:#C48BFF; --cost:#fff; --cost-t:#1B1D22; --now:#FFD23F; --pu:#6FE08F; --pd:#FF7D85; --pt:#13201A; --cu:#4FB374; --cd:#D4616A; -webkit-user-select:none; user-select:none; }
 @media (prefers-color-scheme:light) { .kc { --cw:#4A3A2C; --cr:#C9303E; --cb:#1F66C9; --cg:#1B7A3A; --cv:#7A3DB8; --cost:#2B2320; --cost-t:#fff; --now:#E0A100; --pu:#1B7A3A; --pd:#C22740; --pt:#fff; --cu:#2E8B57; --cd:#C94A56; } }
 .kc-t { display:flex; align-items:center; gap:12px; margin-bottom:12px; } .kc-t .n { flex:1; min-width:0; } .kc-t h4 { margin:0; font-size:1.15rem; line-height:1.3; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .kc-t small { display:block; font-size:.86rem; color:var(--ink-2); white-space:nowrap; } .kc-t .r { text-align:right; } .kc-t .r b { font-size:1.12rem; font-weight:600; font-variant-numeric:tabular-nums; } .kc-t .r .up,.kc-i .up { color:var(--doe); } .kc-t .r .dn,.kc-i .dn { color:var(--red-600,#C22740); }
 @media (prefers-color-scheme:dark) { .kc-t .r .dn,.kc-i .dn { color:#FF8A92; } } @media (prefers-color-scheme:light) { .kc { --doe:#177A3B; } }
+.kc-rs { display:flex; gap:8px; } .kc-rs .kc-r { flex:1 1 0; min-width:0; } .kc-rs .kd { flex:0 0 auto; } .kc-rs .kd button { padding:0 11px; flex:0 0 auto; }
 .kc-r { display:flex; gap:2px; background:var(--bg-sunken); border-radius:16px; padding:3px; } .kc-r button { flex:1; min-height:44px; border:0; border-radius:13px; background:none; font:inherit; font-size:.9rem; color:var(--ink-2); padding:0; } .kc-r .on { background:linear-gradient(160deg,var(--g1),var(--g2)); color:var(--gi); font-weight:600; }
 .kc-i { min-height:24px; margin:9px 2px 5px; font-size:.84rem; line-height:24px; color:var(--ink-2); font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .kc-i b { font-weight:600; }
 #kcSvg,.kc-one { display:block; touch-action:pan-y; overflow:hidden; font-family:inherit; -webkit-touch-callout:none; } #kcSvg.hold { touch-action:none; }
-.kc svg .gr { stroke:var(--line); stroke-width:1; } .kc svg .cu { stroke:var(--cu); fill:var(--cu); stroke-width:1; } .kc svg .cd { stroke:var(--cd); fill:var(--cd); stroke-width:1; } .kc svg rect.cu,.kc svg rect.cd { stroke:none; } .kc svg .pl { fill:none; stroke:var(--cb); stroke-width:2.4; stroke-linejoin:round; stroke-linecap:round; } .kc svg .ax { font-size:12px; fill:var(--ink-2); }
+.kc svg .gr { stroke:var(--line); stroke-width:1; } .kc svg .cu { stroke:var(--cu); fill:var(--cu); stroke-width:1; } .kc svg .cd { stroke:var(--cd); fill:var(--cd); stroke-width:1; } .kc svg .wk { fill:none; } .kc svg .bo { stroke:none; } .kc svg .pl { fill:none; stroke:var(--cb); stroke-width:2.4; stroke-linejoin:round; stroke-linecap:round; } .kc svg .ax { font-size:12px; fill:var(--ink-2); text-anchor:middle; font-variant-numeric:tabular-nums; } .kc svg .ax.b { font-weight:600; fill:var(--ink); } .kc svg .ax.p { font-size:11.5px; font-weight:500; fill:var(--ink); } .kc svg .gv { stroke-dasharray:1 4; stroke:var(--ink-2); opacity:.62; } .kc svg .gv.yr { stroke-dasharray:none; opacity:.4; }
 .kc svg .cost { stroke:var(--cost); stroke-width:2; stroke-dasharray:6 5; } .kc svg .now { stroke:var(--now); stroke-width:2; } .kc svg .hv { stroke:var(--ink-2); stroke-width:1; stroke-dasharray:2 3; } .kc svg .hc { fill:var(--ink); stroke:var(--bg-elev); stroke-width:2; }
 .kc svg .pu { --k:var(--pu); } .kc svg .pd { --k:var(--pd); } .kc svg .zz { fill:var(--k); opacity:.26; } .kc svg :is(.pu,.pd) line { stroke:var(--k); stroke-width:3; } .kc svg :is(.pu,.pd) path,.kc svg .lb { fill:var(--k); } .kc svg :is(.pu,.pd) text { fill:var(--pt); font-size:13.5px; font-weight:700; text-anchor:middle; } .kc svg .big { font-size:26px !important; }
 .kc .cw { --k:var(--cw); } .kc .cr { --k:var(--cr); } .kc .cb { --k:var(--cb); } .kc .cg { --k:var(--cg); } .kc .cv { --k:var(--cv); } .kc svg .ul { stroke:var(--k); stroke-width:2.6; stroke-linecap:round; } .kc svg .ul.on { stroke-width:3.4; } .kc svg .hd { fill:var(--bg-elev); stroke:var(--k); stroke-width:3; }
@@ -2292,6 +2293,17 @@ input[type=checkbox] { accent-color:var(--amber-500); }
 .kc-k { display:flex; align-items:center; gap:8px; min-height:48px; margin-top:8px; } .kc-k > button { flex:1; min-height:48px; display:flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:16px; background:var(--bg-sunken); color:var(--ink); font:inherit; font-size:.95rem; font-weight:500; padding:0 10px; } .kc-k > .k { flex:none; min-width:56px; padding:0 14px; } .kc-k > .del { color:var(--pd); font-weight:600; } .kc-k > button:disabled { opacity:.4; } .kc-k svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; flex:none; } .kc-k svg circle { fill:currentColor; stroke:none; }
 .kc-h { flex:1; font-size:.92rem; color:var(--amber-700); font-weight:500; line-height:1.35; } .kc-cs { flex:1; display:flex; min-width:0; } .kc-c { flex:1; min-width:0; height:48px; border:0; background:none; display:grid; place-items:center; padding:0; } .kc-c i { width:26px; height:26px; border-radius:50%; } .kc-c.w i { background:var(--cw); } .kc-c.r i { background:var(--cr); } .kc-c.b i { background:var(--cb); } .kc-c.g i { background:var(--cg); } .kc-c.v i { background:var(--cv); } .kc-c.on i { box-shadow:0 0 0 3px var(--bg-elev),0 0 0 5px var(--ink); }
 .kc-note { margin:8px 2px 0; font-size:.84rem; line-height:1.45; color:var(--ink-2); text-align:center; } .kc-note button { border:0; background:none; font:inherit; font-weight:600; color:var(--amber-700); min-height:44px; padding:0 8px; } .kc-w { min-height:230px; display:flex; align-items:center; justify-content:center; gap:10px; color:var(--ink-2); font-size:.95rem; } .kc-e { width:100%; margin-top:12px; }
+.kc svg .th rect { fill:var(--ink); } @media (max-width:374px) { .kc-rs { gap:5px; } .kc-rs .kd button { padding:0 7px; font-size:.82rem; } .kc-r button { font-size:.82rem; } }
+
+/* ข้อความแจ้งเตือนต้องอยู่เหนือแผ่นหน้าต่าง (เดิมถูกบังจนอ่านไม่ออก) */
+#toasts { z-index:130; }
+
+/* ===== 6.17.0 ทรัพย์สินปัจจุบัน / สำรอง ===== */
+.as-jar.two { gap:24px; } .as-jar.two button { max-width:116px; } .as-jar.two .j { max-width:90px; } .as-jar b { white-space:nowrap; } .as-jar b.s { font-size:.78rem; line-height:1.72; letter-spacing:-.02em; } @media (max-width:374px) { .as-jar b { font-size:.86rem; } .as-jar b.s { font-size:.68rem; line-height:1.9; } }
+.as-rs { padding:18px 0 8px; } .as-rs .tp { display:flex; align-items:center; gap:13px; padding:0 16px; } .as-rs .tp > i { font-style:normal; width:56px; height:56px; border-radius:19px; display:grid; place-items:center; font-size:1.65rem; flex:none; background:color-mix(in srgb,var(--ac5) 20%,var(--bg-elev)); } .as-rs .tp small { display:block; font-size:.94rem; color:var(--ink-2); } .as-rs .tp b { display:block; font-size:clamp(1.5rem,7.4vw,1.9rem); font-weight:700; line-height:1.22; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.as-rs .br { display:flex; gap:4px; height:14px; margin:15px 16px 0; } .as-rs .br span { border-radius:7px; min-width:10px; } .as-rs p { margin:11px 16px 14px; font-size:.86rem; line-height:1.45; color:var(--ink-2); }
+.as-rs .g { border-top:1px solid var(--line-2); padding-bottom:4px; } .as-rs .lh { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px 4px; } .as-rs h3 { margin:0; font-size:1.02rem; font-weight:600; display:flex; align-items:center; gap:7px; } .as-rs h3 u { width:10px; height:10px; border-radius:4px; } .as-rs .lh span { font-size:.95rem; font-weight:600; font-variant-numeric:tabular-nums; }
+.ar.fu { align-items:flex-start; } .ar.fu .t small { white-space:normal; overflow:visible; overflow-wrap:anywhere; } .ar.fu .t .d2 { margin-top:1px; }
 </style>
 <script>
 /* โหมดสว่าง/มืด: เปิด/ปิดกฎ @media (prefers-color-scheme) ตามที่เลือก · ไม่เลือก = ตามเครื่อง */
@@ -5103,8 +5115,8 @@ const ASSET_CATS = [
   { v: 'บัญชีลงทุน', icon: '📈', col: 'var(--ac2)' },
   { v: 'กองทุน', icon: '🛡️', col: 'var(--ac3)' },
   { v: 'คริปโต', icon: '🪙', col: 'var(--ac4)' },
-  { v: 'ประกันชีวิต', icon: '💗', col: 'var(--ac5)' },
-  { v: 'อื่นๆ', icon: '📦', col: 'var(--ac6)' }
+  { v: 'ประกันชีวิต', icon: '💗', col: 'var(--ac5)', rsv: true },
+  { v: 'อื่นๆ', icon: '📦', col: 'var(--ac6)', rsv: true }
 ];
 const HOLD_TYPE = { us: { label: 'หุ้นสหรัฐ', flag: '🇺🇸', cur: 'USD' }, th: { label: 'หุ้นไทย', flag: '🇹🇭', cur: 'THB' }, gold: { label: 'ทองคำ', flag: '🥇', cur: 'USD' }, cash: { label: 'เงินสด', flag: '💵', cur: 'THB' } };
 const OZ_G = 31.1035;
@@ -5227,18 +5239,18 @@ function renderAssets() {
   const data = (state.assets || []).filter(a => a.owner === owner);
   $('assetEye').innerText = state.hideAmt ? '🙈' : '👁️'; $('assetEye').setAttribute('aria-pressed', !!state.hideAmt);
   $('assetOther').innerHTML = `<i class="av av-${pk ? 'd' : 'p'}"></i>ดูของ ${oth}`; $('assetOther').setAttribute('onclick', `switchAssetTab('${oth}')`);
-  let total = 0, pl = 0, unknown = 0, wait = 0, hasPort = false;
+  let total = 0, rsv = 0, pl = 0, unknown = 0, rsvUn = 0, wait = 0, hasPort = false;   // rsv = ทรัพย์สินสำรอง (ประกัน, อื่นๆ) ไม่รวมในยอดบนป้าย
   const byCat = {};
   data.forEach(a => {
     const c = assetCalc(a);
     if (c.wait) { wait++; if (!c.value) return; }
-    if (c.value == null) { unknown++; return; }
-    total += c.value; pl += c.pl; if (c.port && !c.wait) hasPort = true;
+    if (c.value == null) { if (catOf(a).rsv) rsvUn++; else unknown++; return; }
+    if (catOf(a).rsv) rsv += c.value; else total += c.value; pl += c.pl; if (c.port && !c.wait) hasPort = true;
     const k = catOf(a).v; byCat[k] = (byCat[k] || 0) + c.value;
   });
   const v = state.hideAmt ? '฿ ••••••' : b0(total);
   $('assetTotal').innerText = v; $('assetTotal').className = 'y' + (v.length > 11 ? ' lg' : '');
-  $('assetWho').innerText = `${owner} มีทั้งหมด`; $('assetSayTx').innerText = assetSayText();
+  $('assetWho').innerText = `ทรัพย์สินปัจจุบันของ ${owner}`; $('assetSayTx').innerText = assetSayText();
   const subs = [];
   if (hasPort) subs.push(`ลงทุน${pl >= 0 ? 'กำไร' : 'ขาดทุน'} <b class="${pl >= 0 ? 'up' : 'dn'}">${state.hideAmt ? '••••' : (pl >= 0 ? '+' : '−') + b0(Math.abs(pl))}</b>`);
   if (wait) subs.push('รออัตราแลกเปลี่ยน');
@@ -5246,27 +5258,32 @@ function renderAssets() {
   if (ro) subs.push('ดูได้อย่างเดียว');
   $('assetSub').innerHTML = subs.join(' · ');
   // โหลแก้ว: เต็มตามสัดส่วนเงินเทียบกับหมวดที่มากที่สุด (ซ่อนยอด = เต็มเท่ากันหมด)
-  const cats = ASSET_CATS.map((c, i) => ({ c: c, i: i, n: data.filter(a => catOf(a).v === c.v).length, s: byCat[c.v] || 0 })).filter(x => x.n), mx = Math.max(1, ...cats.map(x => x.s)), pc = pct100(cats.map(x => x.s));
-  const jar = $('assetJar'), short = { 'บัญชีลงทุน': 'ลงทุน', 'ประกันชีวิต': 'ประกัน' };
-  jar.className = 'as-jar' + (cats.length > 4 ? ' m' : '');
-  jar.innerHTML = cats.map((x, k) => `<button type="button" onclick="assetGo(${x.i})" aria-label="${esc(x.c.v)} ${state.hideAmt ? '' : pc[k] + '%'}"><span class="j"><i style="height:${state.hideAmt ? 40 : x.s > 0 ? Math.max(10, x.s / mx * 74).toFixed(0) : 0}px;background:${x.c.col}"></i><span>${x.c.icon}</span></span><b>${state.hideAmt ? '••' : x.s > 0 ? (pc[k] ? pc[k] + '%' : '<1%') : '–'}</b>${esc(short[x.c.v] || x.c.v)}</button>`).join('');
+  const cats = ASSET_CATS.map((c, i) => ({ c: c, i: i, n: data.filter(a => catOf(a).v === c.v).length, s: byCat[c.v] || 0 })).filter(x => x.n), now = cats.filter(x => !x.c.rsv), res = cats.filter(x => x.c.rsv), mx = Math.max(1, ...now.map(x => x.s)), pc = pct100(now.map(x => x.s));
+  const jar = $('assetJar'), short = { 'บัญชีลงทุน': 'ลงทุน', 'ประกันชีวิต': 'ประกัน', 'อื่นๆ': 'อื่น ๆ' };
+  jar.className = 'as-jar' + (now.length < 3 ? ' two' : '');
+  jar.innerHTML = now.map((x, k) => `<button type="button" onclick="assetGo(${x.i})" aria-label="${esc(x.c.v)} ${state.hideAmt ? '' : pc[k] + '%'}"><span class="j"><i style="height:${state.hideAmt ? 40 : x.s > 0 ? Math.max(10, x.s / mx * 74).toFixed(0) : 0}px;background:${x.c.col}"></i><span>${x.c.icon}</span></span><b${x.s >= 1e6 ? ' class="s"' : ''}>${state.hideAmt ? '••••' : x.s > 0 ? b0(x.s) : '–'}</b>${esc(short[x.c.v] || x.c.v)}</button>`).join('');
 
   const host = $('assetsHost');
   if (!data.length) { host.innerHTML = `<div class="card">${emptyBlock(ro ? 'ยังไม่มีรายการทรัพย์สิน' : 'ยังไม่มีรายการ แตะ "เพิ่มบัญชี / ทรัพย์สิน" ด้านล่าง')}</div>`; return; }
-  host.innerHTML = cats.map(x => `<div class="card as-l" id="asg-${x.i}"><div class="lh"><h3>${x.c.icon} ${esc(x.c.v)}</h3><span>${x.s > 0 ? M(b0(x.s)) : ''}</span></div>${data.filter(a => catOf(a).v === x.c.v).map(a => assetRowHTML(a, ro)).join('')}</div>`).join('');
+  const list = (x, full) => data.filter(a => catOf(a).v === x.c.v).map(a => assetRowHTML(a, ro, full)).join('');
+  const rcard = !res.length ? '' : `<div class="card as-rs"><div class="tp"><i>🛡️</i><div><small>ทรัพย์สินสำรอง</small><b>${M(b0(rsv))}</b></div></div>
+    ${rsv > 0 && !state.hideAmt && res.filter(x => x.s > 0).length > 1 ? `<div class="br" aria-hidden="true">${res.filter(x => x.s > 0).map(x => `<span style="flex:${Math.max(4, x.s / rsv * 100).toFixed(1)};background:${x.c.col}"></span>`).join('')}</div>` : ''}
+    <p>เงินที่ยังไม่ได้ใช้ตอนนี้ ไม่รวมในยอดบนป้าย${rsvUn ? ` · ${rsvUn} รายการยังไม่ใส่ยอด` : ''}</p>
+    ${res.map(x => `<div class="g" id="asg-${x.i}"><div class="lh"><h3><u style="background:${x.c.col}"></u>${x.c.icon} ${esc(x.c.v)}</h3><span>${x.s > 0 ? M(b0(x.s)) : ''}</span></div>${list(x, true)}</div>`).join('')}</div>`;
+  host.innerHTML = now.map(x => `<div class="card as-l" id="asg-${x.i}"><div class="lh"><h3>${x.c.icon} ${esc(x.c.v)}</h3><span>${x.s > 0 ? M(b0(x.s)) : ''}</span></div>${list(x)}</div>`).join('') + rcard;
 }
 /* แถวบัญชี: มีหุ้น/ทองคำ → เปิดหน้าพอร์ต · ไม่มี → แผ่นตัวเลือก */
-function assetRowHTML(a, ro) {
+function assetRowHTML(a, ro, full) {
   const av = avatarOf(a.name), c = assetCalc(a), id = esc(a.rowId), hs = holdingsOf(a.rowId);
   const kinds = Object.keys(HOLD_TYPE).map(t => { const n = hs.filter(h => h.type === t).length; return n ? `${HOLD_TYPE[t].label} ${n}` : ''; }).filter(Boolean).join(' · ');
   const old = a.valueAt && dmyDate(a.valueAt) && Date.now() - dmyDate(a.valueAt) > 45 * 864e5, upd = a.valueAt ? `อัปเดต ${esc(thD(dmyDate(a.valueAt), true))}` : '';
-  let right;
+  let right; const d2 = full && a.detail1 && a.detail2 ? `<small class="d2">${esc(a.detail2)}</small>` : '';   // การ์ดสำรอง: รายละเอียดเต็ม ไม่ตัด
   if (c.wait && !c.value) right = '<div class="r"><b>…</b><small>รอเรตเงิน</small></div>';
-  else if (c.value != null) right = `<div class="r"><b>${M(b0(c.value))}</b>${c.port ? (state.hideAmt ? '' : `<small class="${c.pl >= 0 ? 'up' : 'dn'}">${c.pl >= 0 ? '▲' : '▼'} ${Math.abs(c.plPct).toFixed(2)}%</small>`) : a.detail1 && a.detail2 && !old ? `<small>${esc(a.detail2)}</small>` : upd ? `<small>${upd}</small>` : ''}</div>`;
+  else if (c.value != null) right = `<div class="r"><b>${M(b0(c.value))}</b>${c.port ? (state.hideAmt ? '' : `<small class="${c.pl >= 0 ? 'up' : 'dn'}">${c.pl >= 0 ? '▲' : '▼'} ${Math.abs(c.plPct).toFixed(2)}%</small>`) : a.detail1 && a.detail2 && !old && !full ? `<small>${esc(a.detail2)}</small>` : upd ? `<small>${upd}</small>` : ''}</div>`;
   else right = ro ? '' : `<button type="button" class="sv" onclick="event.stopPropagation();openAssetForm('${id}', true)">ใส่ยอด</button>`;
-  return `<div class="ar" role="button" tabindex="0" id="asset-row-${id}" onclick="${c.port ? `openPortfolio('${id}')` : `openAssetSheet('${id}')`}" onkeydown="if (event.key === 'Enter' &amp;&amp; event.target === this) this.click()">
+  return `<div class="ar${full ? ' fu' : ''}" role="button" tabindex="0" id="asset-row-${id}" onclick="${c.port ? `openPortfolio('${id}')` : `openAssetSheet('${id}')`}" onkeydown="if (event.key === 'Enter' &amp;&amp; event.target === this) this.click()">
     ${logoIcon('acc:' + a.rowId, 'i', `<span class="i" style="background:color-mix(in srgb,${av.col} 84%,#000)">${esc(av.ch)}</span>`)}
-    <div class="t"><b>${esc(a.name)}</b>${a.detail1 || kinds || a.detail2 ? `<small>${esc(a.detail1 || kinds || a.detail2)}</small>` : ''}</div>
+    <div class="t"><b>${esc(a.name)}</b>${a.detail1 || kinds || a.detail2 ? `<small>${esc(a.detail1 || kinds || a.detail2)}</small>` : ''}${d2}</div>
     ${a.detail1 ? `<button type="button" class="cp" onclick="event.stopPropagation();copyAsset('${id}')" aria-label="คัดลอก ${esc(a.detail1)}">${ICON_COPY}</button>` : ''}${right}</div>`;
 }
 
@@ -5716,7 +5733,7 @@ async function dmSave(me) {
    หุ้นสหรัฐจากหลังบ้าน (getChart) · ทองจาก XAUS · ตัวที่ไม่มีราคาย้อนหลังแสดงแท่งกำไรแท่งเดียว
    ============================================================ */
 const KC_KEY = 'titan.chart', KC_LINE = 'titan.lines', KC_R = { '1m': ['1 ด.', 31], '3m': ['3 ด.', 92], '6m': ['6 ด.', 183], '1y': ['1 ปี', 366], '5y': ['5 ปี', 1830] }, KC_COL = ['w', 'r', 'b', 'g', 'v'], KC_COLN = ['ขาว', 'แดง', 'ฟ้า', 'เขียว', 'ม่วง'];
-let kc = null, kcRange = '1y';
+let kc = null, kcRange = '1y', kcKind = 'w';   // kcKind: d = แท่งละวัน, w = แท่งละสัปดาห์
 const kcLoad = k => { try { const o = JSON.parse(localStorage.getItem(k) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (_) { return {}; } };
 const kcPut = (k, id, v) => { const o = kcLoad(k); if (v) o[id] = v; else delete o[id]; try { localStorage.setItem(k, JSON.stringify(o)); } catch (_) {} };
 const kcDay = ymd => Date.UTC(Math.floor(ymd / 1e4), Math.floor(ymd / 100) % 100 - 1, ymd % 100) / 864e5;
@@ -5724,7 +5741,11 @@ const kcDate = (d, y) => { const x = new Date(Math.round(d) * 864e5); return `${
 const kcPx = v => Math.abs(v) >= 10000 ? Math.round(v).toLocaleString('en-US') : v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 /* แถวราคา → { t: วันที่, o, h, l, c } ทิ้งแถวที่ใช้ไม่ได้ */
 function kcBars(a) { return (Array.isArray(a) ? a : []).filter(b => Array.isArray(b) && b[0] > 19000101 && b.slice(1, 5).every(v => Number(v) > 0)).map(b => ({ t: kcDay(b[0]), o: +b[1], h: +b[2], l: +b[3], c: +b[4] })).sort((x, y) => x.t - y.t); }
-function kcGroup(b, days) { if (days <= 1) return b; const out = []; let k = null; b.forEach(x => { const d = new Date(x.t * 864e5), g = days > 7 ? d.getUTCFullYear() * 12 + d.getUTCMonth() : Math.floor((x.t + 3) / 7), q = out[out.length - 1]; if (g === k) { q.h = Math.max(q.h, x.h); q.l = Math.min(q.l, x.l); q.c = x.c; q.t = x.t; } else { out.push(Object.assign({}, x)); k = g; } }); return out; }
+function kcWeeks(b) { const out = []; let k = null; b.forEach(x => { const g = Math.floor((x.t + 3) / 7), q = out[out.length - 1]; if (g === k) { q.h = Math.max(q.h, x.h); q.l = Math.min(q.l, x.l); q.c = x.c; q.t = x.t; } else { out.push(Object.assign({}, x)); k = g; } }); return out; }
+/* ส่วนที่เป็นรายวันจริง (หลังบ้านส่งราคาเก่ากว่า 400 วันมาเป็นรายสัปดาห์) */
+function kcDays(b) { let i = b.length - 1; while (i > 0 && b[i].t - b[i - 1].t < 6) i--; return b.slice(i); }
+/* แท่งชุดที่กำลังแสดง คำนวณใหม่เมื่อข้อมูลหรือชนิดแท่งเปลี่ยน */
+function kcSet(me) { const k = me.log ? 'l' : kcKind, m = me.memo; if (m && m.k === k && m.src === me.bars) return m.v; const v = k === 'l' ? me.bars : k === 'w' ? kcWeeks(me.bars) : kcDays(me.bars); me.memo = { k, src: me.bars, v }; return v; }
 
 function openChart(assetId, holdId) {
   const h = (state.holdings || []).find(x => x.rowId === holdId); if (!h || h.type === 'cash') { openHoldingForm(assetId, holdId); return; }
@@ -5739,7 +5760,8 @@ function openChart(assetId, holdId) {
   back.addEventListener('click', e => {
     if (kc !== me) return; const b = e.target.closest('[data-c]'); if (!b) return; const a = b.dataset.c;
     if (a === 'edit') { kcFlush(me); closeSheet(back); openHoldingForm(assetId, holdId); }
-    else if (a === 'range') { kcRange = b.dataset.v; me.sel = -1; kcDraw(me); }
+    else if (a === 'range') { kcRange = b.dataset.v; if (kcRange === '5y') kcKind = 'w'; if (kcRange === '1m') kcKind = 'd'; me.sel = -1; me.hov = null; me.win = null; kcDraw(me); }
+    else if (a === 'kind') { kcSetKind(me, b.dataset.v); }
     else if (a === 'l' || a === 'h') { me.mode = a; me.sel = -1; kcDraw(me); }
     else if (a === 'no') { me.mode = ''; me.sel = -1; me.tmp = null; kcDraw(me); }
     else if (a === 'col' && me.lines[me.sel]) { kcKeep(me); me.lines[me.sel].c = +b.dataset.v; kcSave(me); kcDraw(me); }
@@ -5782,64 +5804,97 @@ function kcFlush(me) {
 }
 
 /* ---------- วาด ---------- */
-function kcView(me) {
-  const R = KC_R[kcRange][1], end = me.bars.length ? me.bars[me.bars.length - 1].t : 0, v = me.bars.filter(b => b.t > end - R);
-  return kcGroup(v.length > 1 ? v : me.bars.slice(-2), kcRange === '1y' ? 7 : kcRange === '5y' ? 31 : 1);
+const KC_MIN = 8;   // ซูมเข้าสุดเห็น 8 แท่ง
+/* ช่วงที่เห็น: win = [แท่งแรก, แท่งสุดท้าย] เป็นเลขทศนิยมได้ · null = ตามปุ่มช่วงเวลา */
+function kcWin(me, v) {
+  const n = v.length - 1; let a, b;
+  if (me.win) [a, b] = me.win; else { const from = v[n].t - KC_R[kcRange][1]; b = n; a = v.findIndex(x => x.t > from); a = Math.max(0, Math.min(a, n - Math.min(n, KC_MIN))); }
+  const s = Math.min(n, Math.max(Math.min(n, KC_MIN), b - a)); if (b - a !== s) { const m = (a + b) / 2; a = m - s / 2; b = m + s / 2; }
+  if (b > n) { a -= b - n; b = n; } if (a < 0) { b -= a; a = 0; } return [Math.max(0, a), Math.min(n, b)];
+}
+function kcSetKind(me, k) {
+  if (k === kcKind) return; const g = me.g, t0 = g && g.tOf(g.a), t1 = g && g.tOf(g.b); kcKind = k; me.hov = null; const v = kcSet(me); if (v.length < 2) { kcKind = k === 'd' ? 'w' : 'd'; toast('ยังไม่มีราคารายวันของตัวนี้', 'info'); return; }
+  if (g && me.win) { const f = kcScale(v); me.win = [f.iOf(t0), f.iOf(t1)]; } else if (g && t0 < v[0].t - 3) toast('รายวันดูย้อนได้ราว 1 ปี ไกลกว่านั้นใช้สัปดาห์', 'info');
+  kcDraw(me);
+}
+/* วันที่ ↔ ลำดับแท่ง (ต่อออกไปนอกข้อมูลได้ เส้นที่ลากไปอนาคตจะไม่เพี้ยน) */
+function kcScale(v) {
+  const n = v.length - 1, dd = n > 0 ? (v[n].t - v[0].t) / n || 1 : 1;
+  return { iOf: t => { if (t <= v[0].t) return (t - v[0].t) / dd; if (t >= v[n].t) return n + (t - v[n].t) / dd; let a = 0, b = n; while (b - a > 1) { const m = (a + b) >> 1; if (v[m].t <= t) a = m; else b = m; } return a + (t - v[a].t) / (v[b].t - v[a].t); },
+    tOf: i => { if (i <= 0) return v[0].t + i * dd; if (i >= n) return v[n].t + (i - n) * dd; const a = Math.floor(i); return v[a].t + (i - a) * (v[a + 1].t - v[a].t); } };
 }
 function kcGeo(me) {
-  const W = Math.max(240, Math.round($('kcBody').clientWidth)), H = Math.round(Math.min(380, Math.max(270, innerHeight * .4))), G = 64, Z = me.cost && me.now ? 48 : 14, v = kcView(me), n = v.length, P = v.flatMap(b => [b.h, b.l]).concat([me.cost, me.now].filter(x => x > 0));
-  let lo = Math.min(...P), hi = Math.max(...P); const pad = (hi - lo || hi * .1) * .09; lo -= pad; hi += pad;
-  const T = 14, B = 26, X0 = 6, X1 = W - G - Z - 6, st = (X1 - X0) / Math.max(1, n - 1), dd = n > 1 ? (v[n - 1].t - v[0].t) / (n - 1) || 1 : 1;
-  const x = i => X0 + i * st, y = p => T + (hi - p) / (hi - lo) * (H - T - B), pOf = yy => hi - (yy - T) / (H - T - B) * (hi - lo);
-  const xd = t => { if (t <= v[0].t) return x(0) + (t - v[0].t) / dd * st; if (t >= v[n - 1].t) return x(n - 1) + (t - v[n - 1].t) / dd * st; let a = 0, b = n - 1; while (b - a > 1) { const m = (a + b) >> 1; if (v[m].t <= t) a = m; else b = m; } return x(a) + (t - v[a].t) / (v[b].t - v[a].t) * st; };
-  const dOf = xx => { const i = (xx - X0) / st; if (i <= 0) return v[0].t + i * dd; if (i >= n - 1) return v[n - 1].t + (i - n + 1) * dd; const a = Math.floor(i); return v[a].t + (i - a) * (v[a + 1].t - v[a].t); };
-  return { W, H, G, Z, T, B, v, n, st, x, y, pOf, xd, dOf, PW: W - G, lo, hi };
+  const v = kcSet(me), W = Math.max(240, Math.round($('kcBody').clientWidth)), H = Math.round(Math.min(430, Math.max(290, innerHeight * .44))), G = 64, Z = me.cost && me.now ? 48 : 14, T = 14, B = 40, PW = W - G, X0 = 6, X1 = PW - Z - 6, [a, b] = kcWin(me, v), st = (X1 - X0) / Math.max(.001, b - a), i0 = Math.max(0, Math.floor(a)), i1 = Math.min(v.length - 1, Math.ceil(b));
+  let lo = Infinity, hi = -Infinity; for (let i = i0; i <= i1; i++) { lo = Math.min(lo, v[i].l); hi = Math.max(hi, v[i].h); }
+  /* ดึงต้นทุนกับราคาตอนนี้เข้ามาในจอเท่าที่แท่งเทียนยังไม่แบน ไกลกว่านั้นป้ายจะเกาะขอบ */
+  const S = kcScale(v), R = hi - lo || hi * .02, f = me.win ? Math.max(.3, Math.min(1.6, 1.6 * (S.tOf(b) - S.tOf(a)) / KC_R[kcRange][1])) : 1.6, l0 = lo - R * f, h0 = hi + R * f;   // ยิ่งซูมเข้า ยิ่งให้ที่แท่งเทียน
+  [me.cost, me.now].forEach(p => { if (p > 0) { lo = Math.min(lo, Math.max(p, l0)); hi = Math.max(hi, Math.min(p, h0)); } });
+  const pad = (hi - lo || hi * .1) * .08; lo -= pad; hi += pad; const x = i => X0 + (i - a) * st, y = p => T + (hi - p) / (hi - lo) * (H - T - B);
+  return { W, H, G, Z, T, B, PW, X0, X1, v, a, b, i0, i1, st, lo, hi, x, y, pOf: yy => hi - (yy - T) / (H - T - B) * (hi - lo), iAt: xx => a + (xx - X0) / st, xd: t => x(S.iOf(t)), dOf: xx => S.tOf(a + (xx - X0) / st), tOf: S.tOf };
 }
 const kcLn = (a, b, c, x) => `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" class="${c}" ${x || ''}/>`;
 function kcDraw(me) {
   const box = $('kcBody'); if (!box || kc !== me) return;
   const few = me.bars.length < (me.log ? 5 : 2), why = { nokey: 'ยังไม่ได้ใส่รหัส Tiingo ใน Apps Script', badkey: 'รหัส Tiingo ไม่ถูกต้อง', limit: 'วันนี้ดึงราคาครบโควตาแล้ว ลองใหม่ภายหลัง', none: 'ยังไม่มีราคาย้อนหลังของตัวนี้', old: 'ต้องวาง Code.gs ตัวใหม่ก่อน กราฟย้อนหลังถึงจะขึ้น', err: 'ดึงราคาย้อนหลังไม่ได้ตอนนี้' }[me.note] || (me.log ? 'หุ้นไทยเก็บราคาจากรูป Dime ทีละวัน ครบ 5 วันแล้วกราฟจะขึ้น' : '');
-  if (few) { box.innerHTML = me.wait ? '<div class="kc-w"><span class="spin"></span> กำลังดึงราคาย้อนหลัง</div>' : kcBar(me) + `<p class="kc-note">${esc(why)}${me.note === 'err' ? ' <button type="button" data-c="retry">ลองใหม่</button>' : ''}</p>`; return; }
+  if (few) { me.g = null; box.innerHTML = me.wait ? '<div class="kc-w"><span class="spin"></span> กำลังดึงราคาย้อนหลัง</div>' : kcBar(me) + `<p class="kc-note">${esc(why)}${me.note === 'err' ? ' <button type="button" data-c="retry">ลองใหม่</button>' : ''}</p>`; return; }
+  if (!me.log && kcSet(me).length < 2) kcKind = kcKind === 'd' ? 'w' : 'd';
   const g = me.g = kcGeo(me), L = me.lines[me.sel];
-  me.out = me.lines.filter(l => l.t === 'h' ? l.a[1] < g.lo || l.a[1] > g.hi : Math.max(g.xd(l.a[0]), g.xd(l.b[0])) < 0 || Math.min(l.a[1], l.b[1]) > g.hi || Math.max(l.a[1], l.b[1]) < g.lo).length;
   const tools = me.mode ? `<div class="kc-h">${me.mode === 'l' ? 'แตะค้างแล้วลากจากจุดเริ่มไปจุดจบ' : 'แตะแล้วเลื่อนไปที่ราคาที่ต้องการ'}</div><button type="button" class="k" data-c="no">ยกเลิก</button>`
     : L ? `<div class="kc-cs">${KC_COL.map((c, i) => `<button type="button" class="kc-c ${c} ${L.c === i ? 'on' : ''}" data-c="col" data-v="${i}" aria-label="สี${KC_COLN[i]}"><i></i></button>`).join('')}</div><button type="button" class="k del" data-c="del">ลบ</button><button type="button" class="k" data-c="no">เสร็จ</button>`
     : `<button type="button" data-c="l"><svg viewBox="0 0 24 24"><path d="M5 19L19 5"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/></svg>เส้นเฉียง</button><button type="button" data-c="h"><svg viewBox="0 0 24 24"><path d="M3 12h18"/></svg>เส้นนอน</button><button type="button" class="k" data-c="undo" ${me.undo.length ? '' : 'disabled'} aria-label="ย้อนกลับ"><svg viewBox="0 0 24 24"><path d="M9 6L4 11l5 5M4 11h10a6 6 0 010 12h-2" transform="translate(0 -2.5)"/></svg></button>`;
-  box.innerHTML = `<div class="kc-r">${Object.keys(KC_R).map(k => `<button type="button" data-c="range" data-v="${k}" class="${k === kcRange ? 'on' : ''}">${KC_R[k][0]}</button>`).join('')}</div>
+  box.innerHTML = `<div class="kc-rs"><div class="kc-r" id="kcRs">${Object.keys(KC_R).map(k => `<button type="button" data-c="range" data-v="${k}" class="${k === kcRange && !me.win ? 'on' : ''}">${KC_R[k][0]}</button>`).join('')}</div>${me.log ? '' : `<div class="kc-r kd" role="group" aria-label="ชนิดแท่งเทียน">${[['d', 'วัน'], ['w', 'สัปดาห์']].map(k => `<button type="button" data-c="kind" data-v="${k[0]}" aria-pressed="${kcKind === k[0]}" class="${kcKind === k[0] ? 'on' : ''}">${k[1]}</button>`).join('')}</div>`}</div>
     <div class="kc-i" id="kcInfo"></div>
-    <svg id="kcSvg" class="${me.mode || L ? 'hold' : ''}" width="${g.W}" height="${g.H}" viewBox="0 0 ${g.W} ${g.H}" role="img" aria-label="กราฟราคา ${esc(me.h.symbol)}">${kcBase(me, g)}<g id="kcOver"></g></svg>
-    <div class="kc-k">${tools}</div>
-    ${me.note && why ? `<p class="kc-note">${esc(why)} แสดงข้อมูลล่าสุดที่มี</p>` : ''}`;
-  kcOver(me); kcInfo(me); kcTouch(me);
+    <svg id="kcSvg" class="${me.mode || L ? 'hold' : ''}" width="${g.W}" height="${g.H}" viewBox="0 0 ${g.W} ${g.H}" role="img" aria-label="กราฟราคา ${esc(me.h.symbol)}"><g id="kcBase"></g><g id="kcOver"></g></svg>
+    <div class="kc-k">${tools}</div>${me.note && why ? `<p class="kc-note">${esc(why)} แสดงข้อมูลล่าสุดที่มี</p>` : ''}`;
+  kcPaint(me, true); kcTouch(me);
+}
+/* วาดเฉพาะตัวกราฟ (ใช้ตอนซูม/เลื่อน ไม่แตะปุ่ม) */
+function kcPaint(me, keep) {
+  if (!keep) me.g = kcGeo(me); const g = me.g; $('kcBase').innerHTML = kcBase(me, g);
+  me.out = me.lines.filter(l => l.t === 'h' ? l.a[1] < g.lo || l.a[1] > g.hi : Math.max(g.xd(l.a[0]), g.xd(l.b[0])) < 0 || Math.min(g.xd(l.a[0]), g.xd(l.b[0])) > g.PW || Math.min(l.a[1], l.b[1]) > g.hi || Math.max(l.a[1], l.b[1]) < g.lo).length;
+  kcOver(me); kcInfo(me); if (!keep && $('kcRs')) $('kcRs').querySelectorAll('.on').forEach(b => { if (me.win) b.classList.remove('on'); });
+}
+/* เส้นราคาแนวนอนเป็นเลขกลม ๆ */
+function kcTicks(lo, hi, n) { const r = (hi - lo) / n, p = Math.pow(10, Math.floor(Math.log10(r))), s = [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= r) || p * 10, o = []; for (let v = Math.ceil(lo / s) * s; v <= hi; v += s) o.push(Number(v.toPrecision(10))); return o; }
+/* เส้นเวลาแนวตั้ง: เลือกหน่วยให้ห่างกันพอดี (วัน → 1/2/3/6 เดือน → ปี) */
+function kcTimes(g) {
+  const v = g.v, day = 864e5, D = i => new Date(v[i].t * day), ym = i => D(i).getUTCFullYear() * 12 + D(i).getUTCMonth(), key = [null, ym, i => Math.floor(ym(i) / 2), i => D(i).getUTCFullYear() * 4 + Math.floor(D(i).getUTCMonth() / 3), i => D(i).getUTCFullYear() * 2 + Math.floor(D(i).getUTCMonth() / 6), i => D(i).getUTCFullYear()], gap = 40, px = g.st * (v.length - 1) / Math.max(1, v[v.length - 1].t - v[0].t);   // px ต่อวัน
+  const u = px * 30 >= gap * 1.9 ? 0 : px * 30 >= gap ? 1 : px * 60 >= gap ? 2 : px * 91 >= gap ? 3 : px * 182 >= gap ? 4 : 5, o = [];
+  if (!u) { const k = Math.max(1, Math.ceil(gap / g.st)); for (let i = Math.ceil(g.i0 / k) * k; i <= g.i1; i += k) o.push([i, kcDate(v[i].t)]); }
+  else for (let i = Math.max(1, g.i0); i <= g.i1; i++) if (key[u](i) !== key[u](i - 1)) { const d = D(i), jan = u === 5 || d.getUTCFullYear() !== D(i - 1).getUTCFullYear(); o.push([i, jan ? String(d.getUTCFullYear()) : TH_MONTH[d.getUTCMonth()], jan]); }
+  return o.filter(t => { const x = g.x(t[0]); return x >= 16 && x <= g.X1 + 10; });
 }
 function kcBase(me, g) {
-  let s = ''; const w = Math.max(1.2, Math.min(9, g.st * .62));
-  for (let i = 0; i < 4; i++) { const y = g.T + i * (g.H - g.T - g.B) / 3; s += kcLn([0, y], [g.PW, y], 'gr'); }
-  const line = me.log; if (line) s += `<path class="pl" d="${g.v.map((b, i) => (i ? 'L' : 'M') + g.x(i).toFixed(1) + ' ' + g.y(b.c).toFixed(1)).join('')}"/>`;
-  else g.v.forEach((b, i) => { const c = b.c >= b.o ? 'cu' : 'cd', x = g.x(i).toFixed(1), a = g.y(Math.max(b.o, b.c)), z = g.y(Math.min(b.o, b.c)); s += `<line x1="${x}" x2="${x}" y1="${g.y(b.h).toFixed(1)}" y2="${g.y(b.l).toFixed(1)}" class="${c}"/><rect x="${(g.x(i) - w / 2).toFixed(1)}" y="${a.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1.2, z - a).toFixed(1)}" class="${c}"/>`; });
-  const N = Math.min(4, g.n), d5 = kcRange === '5y', step = (g.n - 1) / N, seen = {}; for (let i = 0; i < N; i++) { const k = Math.round(i * step), D = new Date(g.v[k].t * 864e5), t = d5 ? String(D.getUTCFullYear()) : kcRange === '1m' || kcRange === '3m' ? kcDate(g.v[k].t) : TH_MONTH[D.getUTCMonth()]; if (seen[t]) continue; seen[t] = 1; s += `<text class="ax" x="${Math.max(2, g.x(k) - (i ? 12 : 0)).toFixed(1)}" y="${g.H - 7}">${t}</text>`; }
-  return s;
+  let s = '', wu = '', wd = '', bu = '', bd = ''; const w = Math.max(.9, Math.min(13, g.st * .64)), v = g.v, F = n => n.toFixed(1);
+  g.pt = kcTicks(g.lo, g.hi, 5); g.pt.forEach(p => { const y = g.y(p); s += kcLn([0, y], [g.PW, y], 'gr'); });
+  let lastX = -99; kcTimes(g).forEach(t => { const x = g.x(t[0]), c = kcPx(v[t[0]].c); s += kcLn([x, g.T - 6], [x, g.H - g.B + 4], 'gr gv' + (t[2] ? ' yr' : '')); if (x - lastX < 39) return; lastX = x; s += `<text class="ax${t[2] ? ' b' : ''}" x="${F(x)}" y="${g.H - 22}">${t[1]}</text><text class="ax p" x="${F(x)}" y="${g.H - 7}">${c}</text>`; });
+  s += `<clipPath id="kcC2"><rect x="0" y="0" width="${g.PW - g.Z + 2}" height="${g.H - g.B + 4}"/></clipPath><g clip-path="url(#kcC2)">`;
+  if (me.log) s += `<path class="pl" d="${v.map((b, i) => (i ? 'L' : 'M') + F(g.x(i)) + ' ' + F(g.y(b.c))).join('')}"/>`;
+  else { for (let i = g.i0; i <= g.i1; i++) { const b = v[i], u = b.c >= b.o, x = g.x(i), a = g.y(Math.max(b.o, b.c)), z = Math.max(a + 1, g.y(Math.min(b.o, b.c))), k = `M${F(x)} ${F(g.y(b.h))}V${F(g.y(b.l))}`, r = `M${(x - w / 2).toFixed(2)} ${F(a)}h${w.toFixed(2)}V${F(z)}h-${w.toFixed(2)}Z`; if (u) { wu += k; bu += r; } else { wd += k; bd += r; } } s += `<path class="cu wk" d="${wu}"/><path class="cd wk" d="${wd}"/><path class="cu bo" d="${bu}"/><path class="cd bo" d="${bd}"/>`; }
+  return s + '</g>';
 }
 /* ชั้นบน: ลูกศรกำไร เส้นที่ตีเอง เส้นต้นทุน/ราคาตอนนี้ และป้ายราคาด้านขวา */
 function kcOver(me) {
-  const g = me.g, el = $('kcOver'); if (!el || !g) return; const tags = [], P = me.cost && me.now ? (me.now - me.cost) / me.cost * 100 : null, up = P >= 0, yc = me.cost ? g.y(me.cost) : 0, yn = me.now ? g.y(me.now) : 0; let s = '';
-  if (P !== null) { const m = g.PW - 25, h = Math.abs(yc - yn), k = up ? 1 : -1, c = up ? 'pu' : 'pd', t = `${up ? '+' : '−'}${Math.abs(P).toFixed(Math.abs(P) >= 100 ? 0 : 2)}%`, w = t.length * 7.6 + 14, cx = Math.min(m, g.PW - 3 - w / 2), ly = Math.max(13, Math.min(g.H - g.B - 13, up ? yn - 18 : yn + 18));
-    s += `<g class="${c}"><rect class="zz" x="${m - 19}" y="${Math.min(yc, yn).toFixed(1)}" width="38" height="${h.toFixed(1)}" rx="4"/>${h > 12 ? `<line x1="${m}" x2="${m}" y1="${yc.toFixed(1)}" y2="${(yn + k * 7).toFixed(1)}"/><path d="M${m - 6} ${(yn + k * 9).toFixed(1)}L${m} ${(yn + k).toFixed(1)}L${m + 6} ${(yn + k * 9).toFixed(1)}Z"/>` : ''}</g>`; me.lab = `<g class="${c}"><rect class="lb" x="${(cx - w / 2).toFixed(1)}" y="${(ly - 12).toFixed(1)}" width="${w.toFixed(1)}" height="24" rx="12"/><text x="${cx.toFixed(1)}" y="${(ly + 4.8).toFixed(1)}">${t}</text></g>`; } else me.lab = '';
-  if (me.cost) { s += kcLn([0, yc], [g.PW, yc], 'cost'); tags.push({ y: yc, h: 32, c: 'tc', a: 'ต้นทุน', t: kcPx(me.cost) }); }
-  if (me.now) { s += kcLn([0, yn], [g.PW, yn], 'now'); tags.push({ y: yn, h: 32, c: 'tn', a: 'ตอนนี้', t: kcPx(me.now) }); }
-  const all = me.lines.concat(me.tmp ? [me.tmp] : []); let u = '';
-  all.forEach((l, i) => { const on = i === me.sel || l === me.tmp, p = kcEnds(l, g), c = 'ul c' + KC_COL[l.c] + (on ? ' on' : ''); u += kcLn(p[0], p[1], c); if (on) (l.t === 'h' ? [[g.PW / 2, p[0][1]]] : p).forEach(q => { u += `<circle class="hd c${KC_COL[l.c]}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="8"/>`; }); if (l.t === 'h' && p[0][1] > 0 && p[0][1] < g.H - g.B) tags.push({ y: p[0][1], h: 21, c: 'c' + KC_COL[l.c], t: kcPx(l.a[1]) }); });
+  const g = me.g, el = $('kcOver'); if (!el || !g) return; const tags = [], P = me.cost && me.now ? (me.now - me.cost) / me.cost * 100 : null, up = P >= 0, y0 = g.T - 6, y1 = g.H - g.B + 2, cl = y => Math.max(y0, Math.min(y1, y)), ry = me.cost ? g.y(me.cost) : 0, rn = me.now ? g.y(me.now) : 0, yc = cl(ry), yn = cl(rn); let s = '', lab = '';
+  if (P !== null) { const m = g.PW - 25, h = Math.abs(yc - yn), k = up ? 1 : -1, c = up ? 'pu' : 'pd', t = `${up ? '+' : '−'}${Math.abs(P).toFixed(Math.abs(P) >= 100 ? 0 : 2)}%`, w = t.length * 7.6 + 14, cx = Math.min(m, g.PW - 3 - w / 2), ly = Math.max(13, Math.min(y1 - 13, up ? yn - 18 : yn + 18));
+    s += `<g class="${c}"><rect class="zz" x="${m - 19}" y="${Math.min(yc, yn).toFixed(1)}" width="38" height="${h.toFixed(1)}" rx="4"/>${h > 12 ? `<line x1="${m}" x2="${m}" y1="${yc.toFixed(1)}" y2="${(yn + k * 7).toFixed(1)}"/><path d="M${m - 6} ${(yn + k * 9).toFixed(1)}L${m} ${(yn + k).toFixed(1)}L${m + 6} ${(yn + k * 9).toFixed(1)}Z"/>` : ''}</g>`; lab = `<g class="${c}"><rect class="lb" x="${(cx - w / 2).toFixed(1)}" y="${(ly - 12).toFixed(1)}" width="${w.toFixed(1)}" height="24" rx="12"/><text x="${cx.toFixed(1)}" y="${(ly + 4.8).toFixed(1)}">${t}</text></g>`; }
+  const far = r => r < y0 ? ' ↑' : r > y1 ? ' ↓' : '';
+  if (me.cost) { if (!far(ry)) s += kcLn([0, yc], [g.PW, yc], 'cost'); tags.push({ y: yc, h: 32, c: 'tc', a: 'ต้นทุน' + far(ry), t: kcPx(me.cost) }); }
+  if (me.now) { if (!far(rn)) s += kcLn([0, yn], [g.PW, yn], 'now'); tags.push({ y: yn, h: 32, c: 'tn', a: 'ตอนนี้' + far(rn), t: kcPx(me.now) }); }
+  let u = ''; me.lines.concat(me.tmp ? [me.tmp] : []).forEach((l, i) => { const on = i === me.sel || l === me.tmp, p = kcEnds(l, g), c = 'ul c' + KC_COL[l.c] + (on ? ' on' : ''); u += kcLn(p[0], p[1], c); if (on) (l.t === 'h' ? [[g.PW / 2, p[0][1]]] : p).forEach(q => { u += `<circle class="hd c${KC_COL[l.c]}" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="8"/>`; }); if (l.t === 'h' && p[0][1] > 0 && p[0][1] < g.H - g.B) tags.push({ y: p[0][1], h: 21, c: 'c' + KC_COL[l.c], t: kcPx(l.a[1]) }); });
+  let hv = ''; if (me.hov) { const b = g.v[me.hov.i], x = b ? g.x(me.hov.i) : -1; if (b && x >= 0 && x <= g.X1 + 4) { const y = g.y(b.c); hv = kcLn([x, g.T - 6], [x, g.H - g.B + 4], 'hv') + kcLn([0, y], [g.PW, y], 'hv') + `<circle class="hc" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5"/>`; tags.push({ y, h: 21, c: 'th', t: kcPx(b.c) }); } }
   /* ป้ายไม่ทับกัน */
   tags.sort((a, b) => a.y - b.y); tags.forEach((t, i) => { const q = tags[i - 1]; t.p = Math.max(t.y, q ? q.p + (q.h + t.h) / 2 + 2 : t.h / 2); }); for (let i = tags.length - 1, m = g.H - 2; i >= 0; i--) { const t = tags[i]; t.p = Math.min(t.p, m - t.h / 2); m = t.p - t.h / 2 - 2; }
-  const X = g.PW + 3, w = g.G - 3; const tg = tags.map(t => `<g class="tg ${t.c}"><rect x="${X}" y="${(t.p - t.h / 2).toFixed(1)}" width="${w}" height="${t.h}" rx="8"/>${t.a ? `<text class="s" x="${X + w / 2}" y="${(t.p - 3).toFixed(1)}">${t.a}</text>` : ''}<text x="${X + w / 2}" y="${(t.p + (t.a ? 11.5 : 4.8)).toFixed(1)}">${t.t}</text></g>`).join('');
-  el.innerHTML = `<clipPath id="kcClip"><rect x="0" y="0" width="${g.PW}" height="${g.H - g.B + 4}"/></clipPath>${s}${me.lab}<g clip-path="url(#kcClip)">${u}</g>${me.hov ? kcLn([me.hov.x, g.T], [me.hov.x, g.H - g.B], 'hv') + `<circle class="hc" cx="${me.hov.x.toFixed(1)}" cy="${g.y(me.hov.b.c).toFixed(1)}" r="4.5"/>` : ''}${tg}`;
+  const X = g.PW + 3, w = g.G - 3, tg = tags.map(t => `<g class="tg ${t.c}"><rect x="${X}" y="${(t.p - t.h / 2).toFixed(1)}" width="${w}" height="${t.h}" rx="8"/>${t.a ? `<text class="s" x="${X + w / 2}" y="${(t.p - 3).toFixed(1)}">${t.a}</text>` : ''}<text x="${X + w / 2}" y="${(t.p + (t.a ? 11.5 : 4.8)).toFixed(1)}">${t.t}</text></g>`).join('');
+  const ax = g.pt.filter(p => { const y = g.y(p); return y < g.H - g.B + 6 && !tags.some(t => Math.abs(t.p - y) < t.h / 2 + 8); }).map(p => `<text class="ax r" x="${X + w / 2}" y="${(g.y(p) + 4).toFixed(1)}">${kcPx(p)}</text>`).join('');
+  el.innerHTML = `<clipPath id="kcClip"><rect x="0" y="0" width="${g.PW}" height="${g.H - g.B + 4}"/></clipPath>${s}${lab}<g clip-path="url(#kcClip)">${u}</g>${hv}${ax}${tg}`;
 }
 function kcEnds(l, g) { return l.t === 'h' ? [[0, g.y(l.a[1])], [g.PW, g.y(l.a[1])]] : [[g.xd(l.a[0]), g.y(l.a[1])], [g.xd(l.b[0]), g.y(l.b[1])]]; }
 function kcInfo(me) {
-  const el = $('kcInfo'); if (!el) return; const yy = l => me.g.W > 370 && new Date(l.a[0] * 864e5).getUTCFullYear() !== new Date(l.b[0] * 864e5).getUTCFullYear(); const l = me.tmp || me.lines[me.sel], p = v => me.cur + kcPx(v), pc = (a, b) => `<b class="${b >= a ? 'up' : 'dn'}">${b >= a ? '+' : '−'}${Math.abs((b - a) / a * 100).toFixed(1)}%</b>`; let t;
+  const el = $('kcInfo'), g = me.g; if (!el || !g) return; const yy = l => g.W > 370 && new Date(l.a[0] * 864e5).getUTCFullYear() !== new Date(l.b[0] * 864e5).getUTCFullYear(); const l = me.tmp || me.lines[me.sel], p = v => me.cur + kcPx(v), pc = (a, b) => `<b class="${b >= a ? 'up' : 'dn'}">${b >= a ? '+' : '−'}${Math.abs((b - a) / a * 100).toFixed(1)}%</b>`, h = me.hov && g.v[me.hov.i]; let t;
   if (l) t = l.t === 'h' ? `เส้นที่ ${p(l.a[1])}${me.now ? ` · ห่างจากตอนนี้ ${pc(me.now, l.a[1])}` : ''}` : `${kcDate(l.a[0], yy(l))} ${p(l.a[1])} → ${kcDate(l.b[0], yy(l))} ${p(l.b[1])}${l.a[1] > 0 ? ' ' + pc(l.a[1], l.b[1]) : ''}`;
-  else if (me.hov) t = `${kcDate(me.hov.b.t, 1)} · ปิด ${p(me.hov.b.c)}${me.cost ? ` · ${pc(me.cost, me.hov.b.c)} จากต้นทุน` : ''}`;
-  else t = (me.log ? 'ราคาจากรูป Dime' : `แท่งละ 1 ${kcRange === '1y' ? 'สัปดาห์' : kcRange === '5y' ? 'เดือน' : 'วัน'}`) + ' · ' + (me.out ? `มี ${me.out} เส้นอยู่นอกช่วงนี้` : me.lines.length ? 'แตะเส้นเพื่อย้ายหรือลบ' : 'แตะค้างบนกราฟเพื่อดูราคา');
+  else if (h) t = `${kcDate(h.t, 1)} · ปิด ${p(h.c)}${me.cost ? ` · ${pc(me.cost, h.c)} จากต้นทุน` : ''}`;
+  else t = me.out ? `มี ${me.out} เส้นอยู่นอกจอ · สองนิ้วซูมออก` : me.win ? `${kcDate(g.tOf(g.a), 1)} – ${kcDate(g.tOf(g.b), 1)}` : me.log ? 'ราคาจากรูป Dime แต่ละวัน' : 'สองนิ้วซูม · ลากเลื่อน · แตะดูราคา';
   el.innerHTML = t;
 }
 /* แท่งเดียว: ตัวที่ยังไม่มีราคาย้อนหลัง */
@@ -5855,30 +5910,48 @@ function kcHit(me, x, y) {
   let best = null, bd = 16; me.lines.forEach((l, i) => { const e = kcEnds(l, g), d = D([x, y], e[0], e[1]); if (d < bd) { bd = d; best = { i, end: '' }; } }); return best;
 }
 function kcTouch(me) {
-  const el = $('kcSvg'), g = me.g, pt = e => { const r = el.getBoundingClientRect(); return [Math.max(0, Math.min(g.PW, (e.clientX - r.left) * g.W / r.width)), Math.max(2, Math.min(g.H - g.B, (e.clientY - r.top) * g.H / r.height))]; };
-  const val = p => [g.dOf(p[0]), g.pOf(p[1])]; let s = null;
-  const hov = p => { const i = Math.max(0, Math.min(g.n - 1, Math.round((p[0] - g.x(0)) / g.st))); me.hov = { x: g.x(i), b: g.v[i] }; };
+  const el = $('kcSvg'), at = e => { const g = me.g, r = el.getBoundingClientRect(); return [(e.clientX - r.left) * g.W / r.width, (e.clientY - r.top) * g.H / r.height]; }, lim = p => [Math.max(0, Math.min(me.g.PW, p[0])), Math.max(2, Math.min(me.g.H - me.g.B, p[1]))];
+  const val = p => { const q = lim(p); return [me.g.dOf(q[0]), me.g.pOf(q[1])]; }, pts = new Map(); let s = null, z = null, raf = 0, hold = 0;
+  const paint = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (kc === me && el.isConnected) kcPaint(me); }); };
+  const hov = p => { const g = me.g; me.hov = { i: Math.max(g.i0, Math.min(g.i1, Math.round(g.iAt(p[0])))) }; };
+  const drop = () => { clearTimeout(hold); if (s && s.l) me.lines = JSON.parse(s.o); me.tmp = null; s = null; };
+  /* สองนิ้ว: ซูมรอบจุดกึ่งกลางนิ้ว และเลื่อนตามนิ้วไปด้วย */
+  const pinch = () => { const q = [...pts.values()], d = Math.max(24, Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1])), m = (q[0][0] + q[1][0]) / 2; return { d, m }; };
+  const zoomTo = (span, iMid, xMid) => { const g = me.g, n = g.v.length - 1; span = Math.min(n, Math.max(Math.min(n, KC_MIN), span)); const a = iMid - (xMid - g.X0) / (g.X1 - g.X0) * span; me.win = kcWin({ win: [a, a + span] }, g.v); paint(); };
   el.onpointerdown = e => {
-    if (e.button || s) return; const p = pt(e); s = { p, id: e.pointerId, m: false }; try { el.setPointerCapture(e.pointerId); } catch (_) {}
-    if (me.mode) { const v = val(p); me.tmp = { t: me.mode, c: me.mode === 'h' ? 1 : 0, a: v, b: v.slice() }; }
-    else { s.hit = kcHit(me, p[0], p[1]); if (s.hit && s.hit.i === me.sel) { s.o = JSON.stringify(me.lines); s.l = JSON.parse(JSON.stringify(me.lines[me.sel])); } else if (!s.hit) hov(p); }
-    kcOver(me); kcInfo(me);
+    if (e.button) return; const p = at(e); pts.set(e.pointerId, p); try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    if (pts.size === 2) { drop(); me.hov = null; const c = pinch(); z = { d: c.d, i: me.g.iAt(c.m), span: me.g.b - me.g.a }; kcOver(me); return; }
+    if (pts.size > 2 || z) return; s = { p, id: e.pointerId, m: false, a: me.g.a, b: me.g.b, st: me.g.st, t: Date.now() };
+    if (me.mode) { const v = val(p); me.tmp = { t: me.mode, c: me.mode === 'h' ? 1 : 0, a: v, b: v.slice() }; kcOver(me); kcInfo(me); return; }
+    s.hit = kcHit(me, p[0], p[1]); if (s.hit && s.hit.i === me.sel) { s.o = JSON.stringify(me.lines); s.l = JSON.parse(JSON.stringify(me.lines[me.sel])); s.g = me.g; }
+    else hold = setTimeout(() => { if (s && !s.m && el.isConnected) { s.cross = true; hov(s.p); kcOver(me); kcInfo(me); } }, 320);   // แตะค้าง = เลื่อนดูราคา
   };
   el.onpointermove = e => {
-    if (!s || e.pointerId !== s.id) return; const p = pt(e); if (!s.m && Math.hypot(p[0] - s.p[0], p[1] - s.p[1]) < 5) return; s.m = true;
+    if (!pts.has(e.pointerId)) return; const p = at(e); pts.set(e.pointerId, p);
+    if (z) { if (pts.size > 1) { const c = pinch(); zoomTo(z.span * z.d / c.d, z.i, c.m); } return; }
+    if (!s || e.pointerId !== s.id) return; if (!s.m && Math.hypot(p[0] - s.p[0], p[1] - s.p[1]) < 6) return; s.m = true;
     if (me.tmp) { const v = val(p); me.tmp.b = v; if (me.tmp.t === 'h') me.tmp.a = v.slice(); }
-    else if (s.l) { const l = me.lines[me.sel]; if (l.t === 'h') { l.a = val([p[0], g.y(s.l.a[1]) + p[1] - s.p[1]]); l.b = l.a.slice(); } else if (s.hit.end) l[s.hit.end] = val(p); else ['a', 'b'].forEach(k => { l[k] = val([g.xd(s.l[k][0]) + p[0] - s.p[0], g.y(s.l[k][1]) + p[1] - s.p[1]]); }); }
-    else if (!s.hit) hov(p);
+    else if (s.l) { const g = s.g, l = me.lines[me.sel]; if (l.t === 'h') { l.a = val([p[0], g.y(s.l.a[1]) + p[1] - s.p[1]]); l.b = l.a.slice(); } else if (s.hit.end) l[s.hit.end] = val(p); else ['a', 'b'].forEach(k => { l[k] = [g.dOf(g.xd(s.l[k][0]) + p[0] - s.p[0]), g.pOf(g.y(s.l[k][1]) + p[1] - s.p[1])]; }); }
+    else if (s.cross) hov(p);
+    else { clearTimeout(hold); const d = (p[0] - s.p[0]) / s.st, w = kcWin({ win: [s.a - d, s.b - d] }, me.g.v); if (!me.win && Math.abs(w[0] - s.a) < .01) return; me.win = w; me.hov = null; paint(); return; }
     kcOver(me); kcInfo(me);
   };
   const end = (e, bad) => {
-    if (!s || e.pointerId !== s.id) return; const q = s; s = null; me.hov = null;
-    if (me.tmp) { const l = me.tmp; me.tmp = null; const a = kcEnds(l, g); if (bad || (l.t === 'l' && Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) < 14)) { if (!bad) toast('แตะค้างแล้วลากไปอีกจุดครับ', 'info'); kcOver(me); kcInfo(me); return; } if (me.lines.length >= 30) { toast('ตีได้ไม่เกิน 30 เส้นต่อหุ้น ลบเส้นเก่าก่อน', 'err'); me.mode = ''; kcDraw(me); return; } kcKeep(me); me.lines.push(l); me.sel = me.lines.length - 1; me.mode = ''; kcSave(me); kcDraw(me); return; }
+    if (!pts.delete(e.pointerId)) return; clearTimeout(hold); if (z) { if (!pts.size) z = null; return; } if (!s || e.pointerId !== s.id) return; const q = s, g = me.g; s = null;
+    if (me.tmp) { const l = me.tmp; me.tmp = null; const a = kcEnds(l, g); if (bad || (l.t === 'l' && Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) < 14)) { if (!bad) toast('แตะค้างแล้วลากไปอีกจุดครับ', 'info'); kcOver(me); kcInfo(me); return; } if (me.lines.length >= 30) { toast('ตีได้ไม่เกิน 30 เส้นต่อหุ้น ลบเส้นเก่าก่อน', 'err'); me.mode = ''; kcDraw(me); return; } kcKeep(me); me.lines.push(l); me.sel = me.lines.length - 1; me.mode = ''; me.hov = null; kcSave(me); kcDraw(me); return; }
     if (q.l) { if (bad) me.lines = JSON.parse(q.o); else if (q.m) { me.undo.push(q.o); kcSave(me); } kcDraw(me); return; }
-    if (!q.m && !bad) { const n = q.hit ? q.hit.i : -1; if (n !== me.sel) { me.sel = n; kcDraw(me); return; } }
+    if (!q.m && !bad && !q.cross) {   // แตะสั้น: เลือกเส้น / ดูราคาแท่งนั้น / แตะแท่งเดิมซ้ำ = ปิด
+      const n = q.hit ? q.hit.i : -1; if (n !== me.sel) { me.sel = n; me.hov = null; kcDraw(me); return; }
+      const o = me.hov && me.hov.i; hov(q.p); if (o === me.hov.i) me.hov = null;
+    }
     kcOver(me); kcInfo(me);
   };
   el.onpointerup = e => end(e); el.onpointercancel = e => end(e, true);
+  /* กันเบราว์เซอร์แย่งท่าสองนิ้วไปซูม/เลื่อนทั้งหน้า */
+  el.addEventListener('touchstart', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  el.addEventListener('touchmove', e => { if ((z || (s && (s.m || s.cross || me.tmp))) && e.cancelable) e.preventDefault(); }, { passive: false });
+  el.addEventListener('gesturestart', e => e.preventDefault());
+  el.addEventListener('wheel', e => { e.preventDefault(); const g = me.g, x = Math.min(g.X1, at(e)[0]); me.hov = null; if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { me.win = kcWin({ win: [g.a + e.deltaX / g.st, g.b + e.deltaX / g.st] }, g.v); paint(); } else zoomTo((g.b - g.a) * Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .006), g.iAt(x), x); }, { passive: false });
 }
 let kcTm = 0; window.addEventListener('resize', () => { clearTimeout(kcTm); kcTm = setTimeout(() => { if (kc && kc.back.isConnected && kc.g && !kc.tmp) kcDraw(kc); }, 150); });
 
@@ -9415,8 +9488,8 @@ function prefetchPages() {
    - ไฟล์เดียวกันใช้ได้ทั้งใน Apps Script (google.script.run) และบน GitHub (เรียกหลังบ้านผ่าน doPost)
    - เข้าสู่ระบบด้วย Google → หลังบ้านตรวจกับ Google + เช็กอีเมลใน USERS → ได้เซสชัน 90 วัน (จำไว้ในเครื่อง)
    ============================================================ */
-const APP_VERSION = '6.16.0';
-const APP_NOTE = 'แตะหุ้นในพอร์ตดูกราฟ ต้นทุน กำไร และตีเส้นเองได้';
+const APP_VERSION = '6.18.0';
+const APP_NOTE = 'กราฟซูมได้ แยกแท่งวัน/สัปดาห์ · แยกทรัพย์สินปัจจุบันกับสำรอง';
 const API_URL = 'https://script.google.com/macros/s/AKfycbw4z96Q9C6W16o_bqyQvCQDGS5zMUO0SDi92Il2j-mM2eEJJsGOjs6UYCX7MJGLpqDZ/exec';   // ลิงก์ /exec ของ Deployment "Titan app (GitHub)"
 const GOOGLE_CLIENT_ID = '473298709144-nfs9utf24dmoruofuf83gg2ou05cvtfv.apps.googleusercontent.com';
 const IS_GAS = !!(typeof google !== 'undefined' && google.script && google.script.run);
